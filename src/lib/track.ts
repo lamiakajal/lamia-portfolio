@@ -1,0 +1,143 @@
+// ==========================================
+// Visitor activity log + statistics (server only).
+// Collection: events  (old events are deleted automatically after 90 days)
+// No IP address is stored. Visitors are counted with a random id kept in their browser.
+// ==========================================
+
+import { ObjectId } from "mongodb";
+import { db } from "@/lib/mongodb";
+import type { ActivityItem, EventType } from "@/lib/track-types";
+
+interface EventDoc {
+  type: EventType;
+  path: string;
+  visitorId: string;
+  userId: string | null;
+  userName: string | null;
+  country: string | null;
+  city: string | null;
+  device: string;
+  browser: string;
+  referrer: string | null;
+  platform: string | null;
+  createdAt: Date;
+}
+
+const events = () => db.collection<EventDoc>("events");
+
+let indexReady: Promise<unknown> | null = null;
+function ensureIndexes() {
+  indexReady ??= Promise.all([
+    events().createIndex({ createdAt: -1 }),
+    events().createIndex({ type: 1, createdAt: -1 }),
+    // delete events older than 90 days automatically
+    events().createIndex({ createdAt: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 }),
+  ]).catch(() => {
+    indexReady = null;
+  });
+  return indexReady;
+}
+
+export async function recordEvent(input: Omit<EventDoc, "createdAt">) {
+  await ensureIndexes();
+  await events().insertOne({ ...input, createdAt: new Date() });
+}
+
+const toItem = (d: EventDoc & { _id: ObjectId }): ActivityItem => ({
+  id: d._id.toHexString(),
+  type: d.type,
+  path: d.path,
+  who: d.userName ?? "Visitor",
+  loggedIn: Boolean(d.userId),
+  country: d.country,
+  city: d.city,
+  device: d.device,
+  browser: d.browser,
+  referrer: d.referrer,
+  platform: d.platform,
+  createdAt: d.createdAt.toISOString(),
+});
+
+export async function getActivityFeed(limit = 150): Promise<ActivityItem[]> {
+  await ensureIndexes();
+  const docs = await events().find({}).sort({ createdAt: -1 }).limit(limit).toArray();
+  return docs.map(toItem);
+}
+
+interface Counted {
+  _id: string | null;
+  count: number;
+}
+
+export async function getTrafficStats() {
+  await ensureIndexes();
+  const now = Date.now();
+  const since = (days: number) => new Date(now - days * 24 * 60 * 60 * 1000);
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+
+  const visitsSince = (from: Date) => ({ type: "visit" as const, createdAt: { $gte: from } });
+  const top = (field: string, from: Date, extra: object = {}) =>
+    events()
+      .aggregate<Counted>([
+        { $match: { ...extra, createdAt: { $gte: from } } },
+        { $group: { _id: `$${field}`, count: { $sum: 1 } } },
+        { $sort: { count: -1 } },
+        { $limit: 6 },
+      ])
+      .toArray();
+
+  const [
+    visitsToday,
+    visits7,
+    visits30,
+    uniqueToday,
+    unique7,
+    unique30,
+    logins7,
+    signups7,
+    shares7,
+    pages,
+    countries,
+    devices,
+    referrers,
+    shareBy,
+    daily,
+  ] = await Promise.all([
+    events().countDocuments(visitsSince(startOfToday)),
+    events().countDocuments(visitsSince(since(7))),
+    events().countDocuments(visitsSince(since(30))),
+    events().distinct("visitorId", visitsSince(startOfToday)),
+    events().distinct("visitorId", visitsSince(since(7))),
+    events().distinct("visitorId", visitsSince(since(30))),
+    events().countDocuments({ type: "login", createdAt: { $gte: since(7) } }),
+    events().countDocuments({ type: "signup", createdAt: { $gte: since(7) } }),
+    events().countDocuments({ type: "share", createdAt: { $gte: since(7) } }),
+    top("path", since(7), { type: "visit" }),
+    top("country", since(30), { type: "visit", country: { $ne: null } }),
+    top("device", since(30), { type: "visit" }),
+    top("referrer", since(30), { type: "visit", referrer: { $ne: null } }),
+    top("platform", since(30), { type: "share" }),
+    events()
+      .aggregate<Counted>([
+        { $match: { type: "visit", createdAt: { $gte: since(14) } } },
+        { $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } }, count: { $sum: 1 } } },
+        { $sort: { _id: 1 } },
+      ])
+      .toArray(),
+  ]);
+
+  return {
+    visits: { today: visitsToday, week: visits7, month: visits30 },
+    unique: { today: uniqueToday.length, week: unique7.length, month: unique30.length },
+    logins7,
+    signups7,
+    shares7,
+    pages,
+    countries,
+    devices,
+    referrers,
+    shareBy,
+    daily,
+  };
+}

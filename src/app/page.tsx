@@ -5,13 +5,16 @@
 // ==========================================
 
 import React from "react";
+import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
-import Education from "@/components/sections/Qualification";
-import Projects from "@/components/sections/Projects";
-import Testimonials from "@/components/sections/Testimonials";
-import Contact from "@/components/sections/Contact";
+const Education = dynamic(() => import("@/components/sections/Qualification"));
+const Projects = dynamic(() => import("@/components/sections/Projects"));
+const Testimonials = dynamic(
+  () => import("@/components/sections/Testimonials"),
+);
+const Contact = dynamic(() => import("@/components/sections/Contact"));
 
 export default function Home() {
   return (

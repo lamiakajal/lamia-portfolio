@@ -10,6 +10,7 @@ import React, { useState } from "react";
 import { Check, Link2, Share2 } from "lucide-react";
 import { FaFacebookF, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
+import { trackEvent } from "@/components/ui/SiteTracker";
 import { useToast } from "@/components/ui/ToastProvider";
 
 interface ShareButtonsProps {
@@ -24,17 +25,44 @@ export default function ShareButtons({ url, title }: ShareButtonsProps) {
   const t = encodeURIComponent(title);
 
   const targets = [
-    { name: "Facebook", color: "#1877F2", icon: FaFacebookF, href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
-    { name: "X", color: "var(--fg-strong)", icon: FaXTwitter, href: `https://twitter.com/intent/tweet?url=${u}&text=${t}` },
-    { name: "LinkedIn", color: "#0A66C2", icon: FaLinkedinIn, href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
-    { name: "WhatsApp", color: "#25D366", icon: FaWhatsapp, href: `https://wa.me/?text=${t}%20${u}` },
+    {
+      key: "facebook",
+      name: "Facebook",
+      color: "#1877F2",
+      icon: FaFacebookF,
+      href: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+    },
+    {
+      key: "x",
+      name: "X",
+      color: "var(--fg-strong)",
+      icon: FaXTwitter,
+      href: `https://twitter.com/intent/tweet?url=${u}&text=${t}`,
+    },
+    {
+      key: "linkedin",
+      name: "LinkedIn",
+      color: "#0A66C2",
+      icon: FaLinkedinIn,
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+    },
+    {
+      key: "whatsapp",
+      name: "WhatsApp",
+      color: "#25D366",
+      icon: FaWhatsapp,
+      href: `https://wa.me/?text=${t}%20${u}`,
+    },
   ];
 
   const copyLink = async () => {
+    trackEvent("share", { platform: "copy" });
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
-      toast.success("Link copied. Paste it anywhere to share.", { title: "Copied" });
+      toast.success("Link copied. Paste it anywhere to share.", {
+        title: "Copied",
+      });
       setTimeout(() => setCopied(false), 1800);
     } catch {
       /* clipboard can be blocked: the other buttons still work */
@@ -43,6 +71,7 @@ export default function ShareButtons({ url, title }: ShareButtonsProps) {
 
   // Opens the phone's own share menu (Instagram, Messenger, Telegram ...) where available
   const nativeShare = async () => {
+    trackEvent("share", { platform: "more" });
     if (typeof navigator.share === "function") {
       try {
         await navigator.share({ title, url });
@@ -72,6 +101,7 @@ export default function ShareButtons({ url, title }: ShareButtonsProps) {
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent("share", { platform: s.key })}
             aria-label={`Share on ${s.name}`}
             title={`Share on ${s.name}`}
             className={base}
@@ -93,7 +123,11 @@ export default function ShareButtons({ url, title }: ShareButtonsProps) {
         title="Copy link"
         className={`${base} bg-card border-line text-slate-300 hover:text-pink-400 hover:border-pink-500/50`}
       >
-        {copied ? <Check size={18} className="text-emerald-500" /> : <Link2 size={18} />}
+        {copied ? (
+          <Check size={18} className="text-emerald-500" />
+        ) : (
+          <Link2 size={18} />
+        )}
       </button>
 
       <button

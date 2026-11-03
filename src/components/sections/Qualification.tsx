@@ -364,7 +364,7 @@ export default function Education() {
         {/* ------------------------------------------------------------------
             2. CERTIFICATES
         ------------------------------------------------------------------ */}
-        <div>
+        <div id="certificates" className="scroll-mt-24">
           <Reveal direction="left">
             <GroupHeading icon={Award} title="Certificates" />
           </Reveal>

@@ -10,7 +10,18 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowRight, Code2, Sparkles } from "lucide-react";
+import {
+  Menu,
+  X,
+  ArrowRight,
+  Code2,
+  Sparkles,
+  ChevronDown,
+  Wrench,
+  GraduationCap,
+  Award,
+  type LucideIcon,
+} from "lucide-react";
 import { Outfit } from "next/font/google";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import AuthButton from "@/components/auth/AuthButton";
@@ -21,21 +32,152 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const links = [
+// A link can have a drop-down with sub-links (used by "Skills": skills, education, certificates)
+interface SubLink {
+  id: string;
+  label: string;
+  hint: string;
+  icon: LucideIcon;
+}
+interface NavLink {
+  id: string;
+  label: string;
+  href?: string;
+  children?: SubLink[];
+}
+
+const links: NavLink[] = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
+  {
+    id: "skills",
+    label: "Skills",
+    children: [
+      {
+        id: "skills",
+        label: "Tech Skills",
+        hint: "Tools and technologies I use",
+        icon: Wrench,
+      },
+      {
+        id: "education",
+        label: "Education",
+        hint: "Learning and academic journey",
+        icon: GraduationCap,
+      },
+      {
+        id: "certificates",
+        label: "Certificates",
+        hint: "Courses I completed",
+        icon: Award,
+      },
+    ],
+  },
   { id: "projects", label: "Projects" },
   { id: "blog", label: "Blog", href: "/blog" },
   { id: "contact", label: "Contact" },
 ];
+
+// Every section id the scroll-spy should watch
+const allIds = links.flatMap((l) => [
+  l.id,
+  ...(l.children?.map((c) => c.id) ?? []),
+]);
+
+// Desktop drop-down (opens on hover, click or keyboard; closes with Esc)
+function NavDropdown({ link, active }: { link: NavLink; active: string }) {
+  const [open, setOpen] = useState(false);
+  const groupActive =
+    active === link.id || (link.children ?? []).some((c) => c.id === active);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+          setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className={`relative py-1 inline-flex items-center gap-1 transition-colors duration-300 ${
+          groupActive ? "text-pink-300" : "text-slate-400 hover:text-pink-400"
+        }`}
+      >
+        {link.label}
+        <ChevronDown
+          size={14}
+          className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+        />
+        <span
+          className={`absolute left-0 -bottom-0.5 h-0.5 w-full origin-left rounded-full bg-linear-to-r from-pink-500 to-fuchsia-400 transition-transform duration-300 ${
+            groupActive ? "scale-x-100" : "scale-x-0"
+          }`}
+        />
+      </button>
+
+      <div
+        role="menu"
+        className={`absolute left-1/2 top-full w-72 -translate-x-1/2 pt-4 transition-all duration-200 ${
+          open
+            ? "translate-y-0 opacity-100 pointer-events-auto"
+            : "translate-y-2 opacity-0 pointer-events-none"
+        }`}
+      >
+        <div className="rounded-2xl bg-drawer border border-pink-500/30 p-2 shadow-2xl shadow-pink-500/20 backdrop-blur-xl">
+          {(link.children ?? []).map((c) => {
+            const Icon = c.icon;
+            return (
+              <Link
+                key={c.id}
+                href={`/#${c.id}`}
+                role="menuitem"
+                tabIndex={open ? 0 : -1}
+                onClick={() => setOpen(false)}
+                className={`group/item flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-pink-500/10 ${
+                  active === c.id ? "bg-pink-500/10" : ""
+                }`}
+              >
+                <span className="w-9 h-9 shrink-0 rounded-lg bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400 transition-transform duration-300 group-hover/item:scale-110 group-hover/item:-rotate-6">
+                  <Icon size={17} />
+                </span>
+                <span className="min-w-0">
+                  <span
+                    className={`block text-sm font-semibold ${active === c.id ? "text-pink-300" : "text-strong"}`}
+                  >
+                    {c.label}
+                  </span>
+                  <span className="block text-xs text-slate-400 truncate">
+                    {c.hint}
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [spyActive, setSpyActive] = useState("home");
+  const [skillsOpen, setSkillsOpen] = useState(false);
   const pathname = usePathname();
 
   // Multi-page site: on any page except the landing page, links go to "/#section"
@@ -70,8 +212,8 @@ export default function Navbar() {
 
   /* Scroll-spy: highlight the section currently in view */
   useEffect(() => {
-    const sections = links
-      .map((l) => document.getElementById(l.id))
+    const sections = allIds
+      .map((id) => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];
     if (!sections.length) return;
 
@@ -170,6 +312,8 @@ export default function Navbar() {
           className="hidden lg:flex items-center space-x-5 xl:space-x-8 text-sm font-medium"
         >
           {links.map((l) => {
+            if (l.children)
+              return <NavDropdown key={l.id} link={l} active={active} />;
             const isActive = active === l.id;
             return (
               <Link
@@ -243,26 +387,78 @@ export default function Navbar() {
       >
         <div className="overflow-hidden">
           <div className="bg-drawer border-t border-pink-500/20 px-6 py-6 space-y-1 text-sm backdrop-blur-2xl shadow-2xl">
-            {links.map((l, i) => (
-              <Link
-                key={l.id}
-                href={l.href ?? `/#${l.id}`}
-                onClick={closeMenu}
-                tabIndex={isOpen ? 0 : -1}
-                style={{ transitionDelay: isOpen ? `${i * 55}ms` : "0ms" }}
-                className={`block py-2.5 border-l-2 pl-4 transition-all duration-500 ${
+            {links.map((l, i) => {
+              const rowClass = (on: boolean) =>
+                `flex w-full items-center justify-between py-2.5 border-l-2 pl-4 text-left transition-all duration-500 ${
                   isOpen
                     ? "opacity-100 translate-x-0"
                     : "opacity-0 -translate-x-4"
                 } ${
-                  active === l.id
+                  on
                     ? "border-pink-500 text-pink-300"
                     : "border-transparent text-slate-300 hover:text-pink-400 hover:border-pink-500/50"
-                }`}
-              >
-                {l.id === "education" ? "Education & Experience" : l.label}
-              </Link>
-            ))}
+                }`;
+              const delay = { transitionDelay: isOpen ? `${i * 55}ms` : "0ms" };
+
+              if (l.children) {
+                const groupActive = l.children.some((c) => c.id === active);
+                return (
+                  <div key={l.id}>
+                    <button
+                      type="button"
+                      onClick={() => setSkillsOpen((o) => !o)}
+                      aria-expanded={skillsOpen}
+                      tabIndex={isOpen ? 0 : -1}
+                      style={delay}
+                      className={rowClass(groupActive)}
+                    >
+                      {l.label}
+                      <ChevronDown
+                        size={16}
+                        className={`mr-2 transition-transform duration-300 ${skillsOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    <div
+                      className={`grid transition-[grid-template-rows] duration-300 ${skillsOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                    >
+                      <div className="overflow-hidden">
+                        {l.children.map((c) => {
+                          const Icon = c.icon;
+                          return (
+                            <Link
+                              key={c.id}
+                              href={`/#${c.id}`}
+                              onClick={closeMenu}
+                              tabIndex={isOpen && skillsOpen ? 0 : -1}
+                              className={`ml-4 flex items-center gap-3 border-l-2 py-2 pl-4 transition-colors ${
+                                active === c.id
+                                  ? "border-pink-500 text-pink-300"
+                                  : "border-pink-500/20 text-slate-400 hover:text-pink-400"
+                              }`}
+                            >
+                              <Icon size={15} /> {c.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={l.id}
+                  href={l.href ?? `/#${l.id}`}
+                  onClick={closeMenu}
+                  tabIndex={isOpen ? 0 : -1}
+                  style={delay}
+                  className={rowClass(active === l.id)}
+                >
+                  {l.label}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </div>

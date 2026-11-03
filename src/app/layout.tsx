@@ -14,7 +14,8 @@ import CursorSpotlight from "@/components/ui/CursorSpotlight";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { Analytics } from "@vercel/analytics/next";
-import { contactInfo, socialLinks } from "@/data/portfolioData";
+import SiteTracker from "@/components/ui/SiteTracker";
+import { contactInfo, siteImages, socialLinks } from "@/data/portfolioData";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -36,6 +37,7 @@ const personJsonLd = {
   name: "Lamia Kajal",
   jobTitle: "Full Stack Developer",
   url: contactInfo.website,
+  image: `${contactInfo.website}${siteImages.hero.src}`,
   email: `mailto:${contactInfo.email}`,
   sameAs: socialLinks
     .map((s) => s.href)
@@ -131,6 +133,7 @@ export default function RootLayout({
         </ToastProvider>
         {/* Visitor statistics (Vercel Analytics) */}
         <Analytics />
+        <SiteTracker />
       </body>
     </html>
   );
