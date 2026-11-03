@@ -2,7 +2,7 @@
 // Page: One blog post  (/blog/[slug])
 // ==========================================
 
-import React from "react";
+import React, { cache } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -11,12 +11,8 @@ import { Outfit } from "next/font/google";
 import { ArrowLeft, Clock, Calendar, User } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import ShareButtons from "@/components/blog/ShareButtons";
-import PostEngagement from "@/components/blog/PostEngagement";
 import ViewTracker from "@/components/blog/ViewTracker";
-import MessageMe from "@/components/blog/MessageMe";
-import { getSession, isAdminUser } from "@/lib/session";
-import { getEngagement, listComments } from "@/lib/engagement";
-import { emptyCounts } from "@/lib/engagement-types";
+import PostExtras from "@/components/blog/PostExtras";
 import { formatDate } from "@/components/blog/BlogCard";
 import { getPublishedPostBySlug } from "@/lib/blog";
 import { renderMarkdown } from "@/lib/markdown";
@@ -28,7 +24,12 @@ const outfit = Outfit({
   display: "swap",
 });
 
-export const dynamic = "force-dynamic";
+// The article is cached for 5 minutes (and refreshed instantly when you publish or edit),
+// so it opens very fast. Reactions and comments load separately (see PostExtras).
+export const revalidate = 300;
+
+// One database call per request, shared by generateMetadata and the page
+const getPost = cache((slug: string) => getPublishedPostBySlug(slug));
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -37,7 +38,7 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   try {
-    const post = await getPublishedPostBySlug(slug);
+    const post = await getPost(slug);
     if (!post) return { title: "Article not found" };
     return {
       title: `${post.title} | Lamia Kajal`,
@@ -57,28 +58,34 @@ export async function generateMetadata({
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = await getPublishedPostBySlug(slug).catch(() => null);
+  const post = await getPost(slug).catch(() => null);
   if (!post) notFound();
 
-  // Reactions, saves and comments (the page still opens if this part fails)
-  const session = await getSession().catch(() => null);
-  const userId = session?.user?.id ?? null;
-  const [engagement, comments] = await Promise.all([
-    getEngagement(post.id, userId).catch(() => ({
-      counts: emptyCounts(),
-      mine: null,
-      saved: false,
-      commentCount: 0,
-    })),
-    listComments(post.id).catch(() => []),
-  ]);
-
   const url = `${contactInfo.website}/blog/${post.slug}`;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt || undefined,
+    image: post.coverImage || undefined,
+    datePublished: post.publishedAt ?? post.createdAt,
+    dateModified: post.updatedAt,
+    author: {
+      "@type": "Person",
+      name: post.authorName,
+      url: contactInfo.website,
+    },
+    mainEntityOfPage: url,
+  };
   const html = renderMarkdown(post.content);
 
   return (
     <article className="relative w-full pt-6 pb-20 sm:pb-28 overflow-hidden">
       <ViewTracker postId={post.id} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <div className="absolute top-20 right-0 translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-pink-600/10 blur-[130px] pointer-events-none rounded-full animate-pulse-glow" />
 
       <div className="w-full max-w-3xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10">
@@ -137,7 +144,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <div className="relative aspect-video w-full rounded-3xl overflow-hidden border border-line shadow-2xl shadow-pink-500/15 mb-10">
               <Image
                 src={post.coverImage}
-                alt={post.title}
+                alt={`${post.title} - blog by Lamia Kajal`}
                 fill
                 unoptimized
                 priority
@@ -162,34 +169,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
         </Reveal>
 
-        <Reveal direction="up">
-          <div className="mt-10">
-            <PostEngagement
-              postId={post.id}
-              slug={post.slug}
-              initial={engagement}
-              initialComments={comments}
-              user={
-                session
-                  ? {
-                      id: session.user.id,
-                      name: session.user.name || "Reader",
-                      isAdmin: isAdminUser(session.user),
-                    }
-                  : null
-              }
-            />
-          </div>
-        </Reveal>
-
-        <Reveal direction="up">
-          <div className="mt-12">
-            <MessageMe
-              loggedIn={Boolean(session)}
-              loginUrl={`/login?next=${encodeURIComponent(`/blog/${post.slug}`)}`}
-            />
-          </div>
-        </Reveal>
+        <PostExtras postId={post.id} slug={post.slug} />
       </div>
     </article>
   );

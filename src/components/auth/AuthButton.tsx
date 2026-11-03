@@ -6,7 +6,12 @@
 
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Link from "next/link";
 import {
   LogIn,
@@ -19,9 +24,31 @@ import {
   UserRound,
   LayoutDashboard,
   MessageSquare,
+  Activity,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { trackEvent } from "@/components/ui/SiteTracker";
 import { useToast } from "@/components/ui/ToastProvider";
+
+// Remembers (in this browser) whether the visitor was logged in last time.
+// It lets the Navbar show the right button INSTANTLY instead of waiting for the server.
+const HINT_KEY = "auth-hint";
+const HINT_EVENT = "auth-hint-change";
+const subscribeHint = (callback: () => void) => {
+  window.addEventListener("storage", callback);
+  window.addEventListener(HINT_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(HINT_EVENT, callback);
+  };
+};
+const getHint = () => {
+  try {
+    return localStorage.getItem(HINT_KEY);
+  } catch {
+    return null;
+  }
+};
 
 export default function AuthButton() {
   const { data: session, isPending } = authClient.useSession();
@@ -31,6 +58,7 @@ export default function AuthButton() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const toast = useToast();
+  const hint = useSyncExternalStore(subscribeHint, getHint, () => null);
   const userName = session?.user?.name;
   const userId = session?.user?.id;
 
@@ -80,6 +108,7 @@ export default function AuthButton() {
     try {
       if (userId && sessionStorage.getItem("auth-welcome")) {
         sessionStorage.removeItem("auth-welcome");
+        trackEvent("login");
         toast.success(
           `Welcome${userName ? `, ${userName}` : ""}! You are now signed in.`,
           {
@@ -97,7 +126,23 @@ export default function AuthButton() {
     }
   }, [isPending, userId, userName, toast]);
 
-  if (isPending) {
+  // Save the real answer for the next visit
+  useEffect(() => {
+    if (isPending) return;
+    const value = session ? "in" : "out";
+    try {
+      if (localStorage.getItem(HINT_KEY) !== value) {
+        localStorage.setItem(HINT_KEY, value);
+        window.dispatchEvent(new Event(HINT_EVENT));
+      }
+    } catch {
+      /* storage blocked: nothing to remember */
+    }
+  }, [isPending, session]);
+
+  // Only people who were logged in last time see a placeholder circle while we check.
+  // Everybody else sees the Login button immediately.
+  if (isPending && hint === "in") {
     return (
       <span
         className="w-10 h-10 rounded-full bg-card border border-line animate-pulse"
@@ -212,6 +257,13 @@ export default function AuthButton() {
                 className={item}
               >
                 <LayoutDashboard size={16} /> Dashboard
+              </Link>
+              <Link
+                href="/admin/activity"
+                onClick={() => setOpen(false)}
+                className={item}
+              >
+                <Activity size={16} /> Visitor activity
               </Link>
               <Link
                 href="/admin/blog/new"

@@ -309,20 +309,22 @@ export const techStack: string[] = [
 ];
 
 // ==========================================
-// SITE PHOTOS - to change a picture: put the new file in /public/assets/
+// SITE PHOTOS - name the files like "lamia-kajal-full-stack-developer.webp" (your name + what the
+// picture shows) and keep a clear `alt`: Google Images uses both to find your pictures.
+// To change a picture: put the new file in /public/assets/
 // and change the `src` below. `position` decides which part is kept when the
 // photo is cropped ("50% 30%" = centre horizontally, 30% from the top).
 // ==========================================
 export const siteImages = {
   hero: {
-    src: "/assets/lamiakajal-hero.webp",
-    alt: "Lamia Kajal",
+    src: "/assets/lamia-kajal-full-stack-developer.webp",
+    alt: "Lamia Kajal, Full Stack Developer",
     position: "50% 30%",
     zoom: 1.35,
   },
   about: {
-    src: "/assets/lamiakajal-about.webp",
-    alt: "Lamia Kajal - Full Stack Developer",
+    src: "/assets/lamia-kajal-web-developer-portrait.webp",
+    alt: "Lamia Kajal working as a Full Stack Developer",
     position: "50% 68%",
   },
 };

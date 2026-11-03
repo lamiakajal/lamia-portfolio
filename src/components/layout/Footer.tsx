@@ -250,11 +250,8 @@ export default function Footer() {
           </p>
 
           <div className="flex items-center space-x-6 flex-wrap justify-center">
-            <Link href="/#home" className="hover:text-pink-400 transition">
-              Privacy Policy
-            </Link>
-            <Link href="/#home" className="hover:text-pink-400 transition">
-              Terms of Service
+            <Link href="/privacy" className="hover:text-pink-400 transition">
+              Privacy
             </Link>
             <a
               href="https://github.com"
