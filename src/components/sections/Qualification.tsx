@@ -2,9 +2,9 @@
 // Component: Education Section
 // Description: Animated education section with four parts (in this order):
 //              1) Professional learning (Programming Hero course, self-learning)
-//              2) Certificates (click one to open it full size)
-//              3) Academic timeline (BBA, HSC, SSC, Primary, Pre-school)
-//              4) Co-curricular & cultural education (Music & Fine Arts)
+//              2) Academic timeline (BBA, HSC, SSC, Primary, Pre-school)
+//              3) Co-curricular & cultural education (Music & Fine Arts)
+//              4) Certificates (click one to open it full size)
 //              The centre line draws itself, cards slide in from alternating sides
 //              and every animation replays when you scroll back (up & down).
 // Theme: dark (default) and light via the CSS tokens in globals.css
@@ -298,12 +298,9 @@ export default function Education() {
     if (openCert === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpenCert(null);
-      if (e.key === "ArrowRight")
-        setOpenCert((i) => (i === null ? i : (i + 1) % certificates.length));
+      if (e.key === "ArrowRight") setOpenCert((i) => (i === null ? i : (i + 1) % certificates.length));
       if (e.key === "ArrowLeft")
-        setOpenCert((i) =>
-          i === null ? i : (i - 1 + certificates.length) % certificates.length,
-        );
+        setOpenCert((i) => (i === null ? i : (i - 1 + certificates.length) % certificates.length));
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -362,69 +359,7 @@ export default function Education() {
         </div>
 
         {/* ------------------------------------------------------------------
-            2. CERTIFICATES
-        ------------------------------------------------------------------ */}
-        <div id="certificates" className="scroll-mt-24">
-          <Reveal direction="left">
-            <GroupHeading icon={Award} title="Certificates" />
-          </Reveal>
-          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {certificates.map((cert, i) => (
-              <Reveal key={cert.title} direction="up" delay={i * 110}>
-                <button
-                  type="button"
-                  onClick={() => setOpenCert(i)}
-                  aria-label={`Open certificate: ${cert.title}`}
-                  className="glow-card loop-bob group relative w-full h-full flex flex-col text-left rounded-2xl bg-card border border-line overflow-hidden"
-                  style={
-                    {
-                      "--bob-delay": `${i * 0.5}s`,
-                      "--bob-dur": "7s",
-                    } as React.CSSProperties
-                  }
-                >
-                  <div className="relative aspect-4/3 w-full overflow-hidden bg-white">
-                    <Image
-                      src={cert.imageSmall}
-                      alt={`${cert.title} certificate`}
-                      fill
-                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 22vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <span className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/35 transition-colors duration-300">
-                      <ZoomIn
-                        size={30}
-                        className="text-white opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300"
-                      />
-                    </span>
-                    {cert.featured && (
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-linear-to-r from-pink-600 to-fuchsia-500 text-[10px] font-bold uppercase tracking-widest text-white shadow-lg">
-                        Core skill
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex flex-col flex-1 p-4">
-                    <h4
-                      className={`text-sm sm:text-base font-bold text-strong leading-snug mb-2 ${outfit.className}`}
-                    >
-                      {cert.title}
-                    </h4>
-                    <p className="mt-auto flex items-center justify-between gap-2 text-xs text-slate-400">
-                      <span className="flex items-center gap-1.5 font-medium text-pink-300">
-                        <Building2 size={13} className="shrink-0" />
-                        {cert.issuer}
-                      </span>
-                      <span>{cert.date}</span>
-                    </p>
-                  </div>
-                </button>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-
-        {/* ------------------------------------------------------------------
-            3. ACADEMIC TIMELINE
+            2. ACADEMIC TIMELINE
         ------------------------------------------------------------------ */}
         <div>
           <Reveal direction="left">
@@ -477,14 +412,11 @@ export default function Education() {
         </div>
 
         {/* ------------------------------------------------------------------
-            4. CO-CURRICULAR & CULTURAL EDUCATION
+            3. CO-CURRICULAR & CULTURAL EDUCATION
         ------------------------------------------------------------------ */}
         <div>
           <Reveal direction="left">
-            <GroupHeading
-              icon={Music}
-              title="Co-Curricular & Cultural Education"
-            />
+            <GroupHeading icon={Music} title="Co-Curricular & Cultural Education" />
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {cultural.map((item, i) => (
@@ -494,6 +426,66 @@ export default function Education() {
             ))}
           </div>
         </div>
+        {/* ------------------------------------------------------------------
+            4. CERTIFICATES
+        ------------------------------------------------------------------ */}
+        <div id="certificates" className="scroll-mt-24">
+          <Reveal direction="left">
+            <GroupHeading icon={Award} title="Certificates" />
+          </Reveal>
+          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {certificates.map((cert, i) => (
+              <Reveal key={cert.title} direction="up" delay={i * 110}>
+                <button
+                  type="button"
+                  onClick={() => setOpenCert(i)}
+                  aria-label={`Open certificate: ${cert.title}`}
+                  className="glow-card loop-bob group relative w-full h-full flex flex-col text-left rounded-2xl bg-card border border-line overflow-hidden"
+                  style={
+                    {
+                      "--bob-delay": `${i * 0.5}s`,
+                      "--bob-dur": "7s",
+                    } as React.CSSProperties
+                  }
+                >
+                  <div className="relative aspect-4/3 w-full overflow-hidden bg-white">
+                    <Image
+                      src={cert.imageSmall}
+                      alt={`${cert.title} certificate`}
+                      fill
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 22vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/35 transition-colors duration-300">
+                      <ZoomIn
+                        size={30}
+                        className="text-white opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300"
+                      />
+                    </span>
+                    {cert.featured && (
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-linear-to-r from-pink-600 to-fuchsia-500 text-[10px] font-bold uppercase tracking-widest text-white shadow-lg">
+                        Core skill
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-col flex-1 p-4">
+                    <h4 className={`text-sm sm:text-base font-bold text-strong leading-snug mb-2 ${outfit.className}`}>
+                      {cert.title}
+                    </h4>
+                    <p className="mt-auto flex items-center justify-between gap-2 text-xs text-slate-400">
+                      <span className="flex items-center gap-1.5 font-medium text-pink-300">
+                        <Building2 size={13} className="shrink-0" />
+                        {cert.issuer}
+                      </span>
+                      <span>{cert.date}</span>
+                    </p>
+                  </div>
+                </button>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
       </div>
 
       {/* Full-size certificate viewer */}
@@ -502,13 +494,10 @@ export default function Education() {
           role="dialog"
           aria-modal="true"
           aria-label={current.title}
-          className="animate-fadeIn fixed inset-0 z-90 flex items-center justify-center bg-black/85 p-3 sm:p-8"
+          className="animate-fadeIn fixed inset-0 z-[90] flex items-center justify-center bg-black/85 p-3 sm:p-8"
           onClick={() => setOpenCert(null)}
         >
-          <div
-            className="relative w-full max-w-5xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="relative w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
             <Image
               src={current.image}
               alt={`${current.title} certificate`}
@@ -519,8 +508,7 @@ export default function Education() {
               className="w-full h-auto max-h-[80vh] object-contain rounded-xl bg-white shadow-2xl"
             />
             <p className="mt-3 text-center text-sm text-white">
-              <span className="font-semibold">{current.title}</span> •{" "}
-              {current.issuer} • {current.date}
+              <span className="font-semibold">{current.title}</span> • {current.issuer} • {current.date}
             </p>
             <button
               type="button"
@@ -532,13 +520,7 @@ export default function Education() {
             </button>
             <button
               type="button"
-              onClick={() =>
-                setOpenCert((i) =>
-                  i === null
-                    ? i
-                    : (i - 1 + certificates.length) % certificates.length,
-                )
-              }
+              onClick={() => setOpenCert((i) => (i === null ? i : (i - 1 + certificates.length) % certificates.length))}
               aria-label="Previous certificate"
               className="absolute left-1 sm:-left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-pink-600 transition-colors"
             >
@@ -546,11 +528,7 @@ export default function Education() {
             </button>
             <button
               type="button"
-              onClick={() =>
-                setOpenCert((i) =>
-                  i === null ? i : (i + 1) % certificates.length,
-                )
-              }
+              onClick={() => setOpenCert((i) => (i === null ? i : (i + 1) % certificates.length))}
               aria-label="Next certificate"
               className="absolute right-1 sm:-right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-pink-600 transition-colors"
             >

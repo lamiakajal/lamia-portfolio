@@ -32,6 +32,8 @@ export interface CommentItem {
   createdAt: string;
 }
 
+import type { Attachment } from "@/lib/chat-types";
+
 export interface MessageItem {
   id: string;
   name: string;
@@ -40,6 +42,8 @@ export interface MessageItem {
   message: string;
   source: "blog" | "contact";
   read: boolean;
+  attachments: Attachment[];
+  replied: boolean;
   createdAt: string;
 }
 

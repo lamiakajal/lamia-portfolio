@@ -1,6 +1,7 @@
 // PUT /api/blog/[id]    (admin only) -> update a post
 // DELETE /api/blog/[id] (admin only) -> delete a post
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { parsePostInput } from "@/lib/blog-types";
 import { deletePost, updatePost } from "@/lib/blog";
 import { requireAdmin } from "@/lib/session";
@@ -23,6 +24,9 @@ export async function PUT(request: Request, { params }: Context) {
     if (!post) {
       return NextResponse.json({ ok: false, error: "Post not found." }, { status: 404 });
     }
+    revalidatePath("/blog");
+    revalidatePath("/blog/[slug]", "page");
+    revalidatePath("/sitemap.xml");
     return NextResponse.json({ ok: true, post });
   } catch {
     return NextResponse.json({ ok: false, error: "Could not save the post." }, { status: 500 });
@@ -36,6 +40,9 @@ export async function DELETE(_request: Request, { params }: Context) {
   const { id } = await params;
   try {
     const deleted = await deletePost(id);
+    revalidatePath("/blog");
+    revalidatePath("/blog/[slug]", "page");
+    revalidatePath("/sitemap.xml");
     return deleted
       ? NextResponse.json({ ok: true })
       : NextResponse.json({ ok: false, error: "Post not found." }, { status: 404 });

@@ -13,6 +13,7 @@ import {
   type MessageItem,
   type ReactionType,
 } from "@/lib/engagement-types";
+import type { Attachment } from "@/lib/chat-types";
 
 interface ReactionDoc { postId: string; userId: string; type: ReactionType; createdAt: Date }
 interface SaveDoc { postId: string; userId: string; createdAt: Date }
@@ -25,6 +26,8 @@ interface MessageDoc {
   userId: string | null;
   source: "blog" | "contact";
   read: boolean;
+  attachments?: Attachment[];
+  replied?: boolean;
   createdAt: Date;
 }
 
@@ -156,6 +159,8 @@ const toMessage = (d: MessageDoc & { _id: ObjectId }): MessageItem => ({
   message: d.message,
   source: d.source,
   read: d.read,
+  attachments: d.attachments ?? [],
+  replied: d.replied ?? false,
   createdAt: d.createdAt.toISOString(),
 });
 
@@ -166,9 +171,10 @@ export async function addMessage(input: {
   message: string;
   userId: string | null;
   source: "blog" | "contact";
+  attachments?: Attachment[];
 }) {
   await ensureIndexes();
-  await messages().insertOne({ ...input, read: false, createdAt: new Date() });
+  await messages().insertOne({ ...input, read: false, replied: false, createdAt: new Date() });
 }
 
 export async function listMessages(): Promise<MessageItem[]> {
@@ -191,4 +197,15 @@ export async function deleteMessage(id: string): Promise<boolean> {
   if (!ObjectId.isValid(id)) return false;
   const result = await messages().deleteOne({ _id: new ObjectId(id) });
   return result.deletedCount === 1;
+}
+
+export async function getMessage(id: string): Promise<MessageItem | null> {
+  if (!ObjectId.isValid(id)) return null;
+  const doc = await messages().findOne({ _id: new ObjectId(id) });
+  return doc ? toMessage(doc) : null;
+}
+
+export async function markReplied(id: string): Promise<void> {
+  if (!ObjectId.isValid(id)) return;
+  await messages().updateOne({ _id: new ObjectId(id) }, { $set: { replied: true, read: true } });
 }

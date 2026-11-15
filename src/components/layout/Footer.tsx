@@ -139,9 +139,10 @@ export default function Footer() {
               </Link>
             </div>
             <p className="text-sm text-slate-300 max-w-md mx-auto md:mx-0 leading-relaxed font-normal wrap-break-word">
-              Full Stack Developer building fast, responsive and beautifully
-              animated web applications with Next.js, TypeScript, React, Node.js
-              and MongoDB. Open to work, freelance projects and collaboration.
+              Full Stack Developer building fast, responsive and beautifully animated web applications with Next.js, TypeScript, React, Node.js and MongoDB. Open to work, freelance projects and collaboration.
+            </p>
+            <p className="mt-3 text-xs text-slate-500">
+              Name on documents: Lamia Kajal (লামিয়া কাজল) &bull; Birth name: Farhana Shahid (ফারহানা শাহিদ)
             </p>
           </div>
 
@@ -254,12 +255,11 @@ export default function Footer() {
               Privacy
             </Link>
             <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/resume.pdf"
+              download="Lamia-Kajal-Resume.pdf"
               className="inline-flex items-center gap-1 hover:text-pink-400 transition"
             >
-              MIT License <ArrowUpRight size={12} />
+              Resume <ArrowUpRight size={12} />
             </a>
           </div>
         </div>

@@ -2,10 +2,21 @@
 // Chat (inbox) and profile types + validation. Safe for server AND browser.
 // ==========================================
 
+export type AttachmentKind = "image" | "video" | "audio" | "file" | "link";
+
+/** A file, voice message or link attached to a message */
+export interface Attachment {
+  url: string;
+  name: string;
+  kind: AttachmentKind;
+  size?: number;
+}
+
 export interface ChatMessage {
   id: string;
   from: "user" | "admin";
   text: string;
+  attachments: Attachment[];
   createdAt: string;
 }
 
@@ -57,3 +68,38 @@ export function parseProfileInput(
 }
 
 export const MAX_CHAT_LENGTH = 2000;
+
+const KINDS: AttachmentKind[] = ["image", "video", "audio", "file", "link"];
+export const MAX_ATTACHMENTS = 5;
+
+/**
+ * Checks attachments sent by the browser. Uploaded files must live on our Cloudinary account;
+ * "link" attachments (Google Drive, YouTube ...) can be any https address.
+ */
+export function parseAttachments(raw: unknown, cloudName: string | undefined): Attachment[] {
+  if (!Array.isArray(raw)) return [];
+  const out: Attachment[] = [];
+  for (const item of raw.slice(0, MAX_ATTACHMENTS)) {
+    if (!item || typeof item !== "object") continue;
+    const a = item as Record<string, unknown>;
+    const url = typeof a.url === "string" ? a.url.trim() : "";
+    const kind = a.kind as AttachmentKind;
+    if (!KINDS.includes(kind) || !/^https:\/\/\S+$/i.test(url) || url.length > 500) continue;
+    if (kind !== "link") {
+      const ok = cloudName && url.startsWith(`https://res.cloudinary.com/${cloudName}/`);
+      if (!ok) continue;
+    }
+    const name = (typeof a.name === "string" ? a.name : "file").trim().slice(0, 120) || "file";
+    const size = typeof a.size === "number" && a.size > 0 ? a.size : undefined;
+    out.push({ url, kind, name, size });
+  }
+  return out;
+}
+
+/** Short text for the conversation list when a message has no words */
+export function previewOf(text: string, attachments: Attachment[]): string {
+  if (text.trim()) return text.length > 90 ? `${text.slice(0, 90)}...` : text;
+  if (attachments.some((a) => a.kind === "audio")) return "Voice message";
+  if (attachments.length) return `Attachment: ${attachments[0].name}`;
+  return "";
+}

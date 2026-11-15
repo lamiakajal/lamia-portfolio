@@ -8,7 +8,7 @@
 import React, { useEffect, useState } from "react";
 import { useToast } from "@/components/ui/ToastProvider";
 import ChatPanel from "@/components/chat/ChatPanel";
-import type { ChatMessage } from "@/lib/chat-types";
+import type { Attachment, ChatMessage } from "@/lib/chat-types";
 
 export default function UserChat({ initial }: { initial: ChatMessage[] }) {
   const toast = useToast();
@@ -33,12 +33,12 @@ export default function UserChat({ initial }: { initial: ChatMessage[] }) {
     };
   }, []);
 
-  const send = async (text: string) => {
+  const send = async (text: string, attachments: Attachment[]) => {
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text, attachments }),
       });
       const data = (await res.json().catch(() => ({}))) as { message?: ChatMessage; error?: string };
       if (!res.ok || !data.message) throw new Error(data.error ?? "Could not send your message.");

@@ -53,24 +53,9 @@ const links: NavLink[] = [
     id: "skills",
     label: "Skills",
     children: [
-      {
-        id: "skills",
-        label: "Tech Skills",
-        hint: "Tools and technologies I use",
-        icon: Wrench,
-      },
-      {
-        id: "education",
-        label: "Education",
-        hint: "Learning and academic journey",
-        icon: GraduationCap,
-      },
-      {
-        id: "certificates",
-        label: "Certificates",
-        hint: "Courses I completed",
-        icon: Award,
-      },
+      { id: "skills", label: "Tech Skills", hint: "Tools and technologies I use", icon: Wrench },
+      { id: "education", label: "Education", hint: "Learning and academic journey", icon: GraduationCap },
+      { id: "certificates", label: "Certificates", hint: "Courses I completed", icon: Award },
     ],
   },
   { id: "projects", label: "Projects" },
@@ -79,16 +64,12 @@ const links: NavLink[] = [
 ];
 
 // Every section id the scroll-spy should watch
-const allIds = links.flatMap((l) => [
-  l.id,
-  ...(l.children?.map((c) => c.id) ?? []),
-]);
+const allIds = links.flatMap((l) => [l.id, ...(l.children?.map((c) => c.id) ?? [])]);
 
 // Desktop drop-down (opens on hover, click or keyboard; closes with Esc)
 function NavDropdown({ link, active }: { link: NavLink; active: string }) {
   const [open, setOpen] = useState(false);
-  const groupActive =
-    active === link.id || (link.children ?? []).some((c) => c.id === active);
+  const groupActive = active === link.id || (link.children ?? []).some((c) => c.id === active);
 
   useEffect(() => {
     if (!open) return;
@@ -103,8 +84,7 @@ function NavDropdown({ link, active }: { link: NavLink; active: string }) {
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null))
-          setOpen(false);
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
       }}
     >
       <button
@@ -117,10 +97,7 @@ function NavDropdown({ link, active }: { link: NavLink; active: string }) {
         }`}
       >
         {link.label}
-        <ChevronDown
-          size={14}
-          className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}
-        />
+        <ChevronDown size={14} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
         <span
           className={`absolute left-0 -bottom-0.5 h-0.5 w-full origin-left rounded-full bg-linear-to-r from-pink-500 to-fuchsia-400 transition-transform duration-300 ${
             groupActive ? "scale-x-100" : "scale-x-0"
@@ -131,9 +108,7 @@ function NavDropdown({ link, active }: { link: NavLink; active: string }) {
       <div
         role="menu"
         className={`absolute left-1/2 top-full w-72 -translate-x-1/2 pt-4 transition-all duration-200 ${
-          open
-            ? "translate-y-0 opacity-100 pointer-events-auto"
-            : "translate-y-2 opacity-0 pointer-events-none"
+          open ? "translate-y-0 opacity-100 pointer-events-auto" : "translate-y-2 opacity-0 pointer-events-none"
         }`}
       >
         <div className="rounded-2xl bg-drawer border border-pink-500/30 p-2 shadow-2xl shadow-pink-500/20 backdrop-blur-xl">
@@ -154,14 +129,10 @@ function NavDropdown({ link, active }: { link: NavLink; active: string }) {
                   <Icon size={17} />
                 </span>
                 <span className="min-w-0">
-                  <span
-                    className={`block text-sm font-semibold ${active === c.id ? "text-pink-300" : "text-strong"}`}
-                  >
+                  <span className={`block text-sm font-semibold ${active === c.id ? "text-pink-300" : "text-strong"}`}>
                     {c.label}
                   </span>
-                  <span className="block text-xs text-slate-400 truncate">
-                    {c.hint}
-                  </span>
+                  <span className="block text-xs text-slate-400 truncate">{c.hint}</span>
                 </span>
               </Link>
             );
@@ -312,8 +283,7 @@ export default function Navbar() {
           className="hidden lg:flex items-center space-x-5 xl:space-x-8 text-sm font-medium"
         >
           {links.map((l) => {
-            if (l.children)
-              return <NavDropdown key={l.id} link={l} active={active} />;
+            if (l.children) return <NavDropdown key={l.id} link={l} active={active} />;
             const isActive = active === l.id;
             return (
               <Link
@@ -321,9 +291,7 @@ export default function Navbar() {
                 href={l.href ?? `/#${l.id}`}
                 aria-current={isActive ? "true" : undefined}
                 className={`relative py-1 transition-colors duration-300 ${
-                  isActive
-                    ? "text-pink-300"
-                    : "text-slate-400 hover:text-pink-400"
+                  isActive ? "text-pink-300" : "text-slate-400 hover:text-pink-400"
                 }`}
               >
                 {l.label}
@@ -390,9 +358,7 @@ export default function Navbar() {
             {links.map((l, i) => {
               const rowClass = (on: boolean) =>
                 `flex w-full items-center justify-between py-2.5 border-l-2 pl-4 text-left transition-all duration-500 ${
-                  isOpen
-                    ? "opacity-100 translate-x-0"
-                    : "opacity-0 -translate-x-4"
+                  isOpen ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
                 } ${
                   on
                     ? "border-pink-500 text-pink-300"
@@ -413,14 +379,9 @@ export default function Navbar() {
                       className={rowClass(groupActive)}
                     >
                       {l.label}
-                      <ChevronDown
-                        size={16}
-                        className={`mr-2 transition-transform duration-300 ${skillsOpen ? "rotate-180" : ""}`}
-                      />
+                      <ChevronDown size={16} className={`mr-2 transition-transform duration-300 ${skillsOpen ? "rotate-180" : ""}`} />
                     </button>
-                    <div
-                      className={`grid transition-[grid-template-rows] duration-300 ${skillsOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
-                    >
+                    <div className={`grid transition-[grid-template-rows] duration-300 ${skillsOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                       <div className="overflow-hidden">
                         {l.children.map((c) => {
                           const Icon = c.icon;

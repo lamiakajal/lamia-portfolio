@@ -837,11 +837,6 @@ html[data-preloading="true"] .nav-drop {
   }
 }
 
-/* Returning visitors skip the loading screen */
-html[data-skip-preloader] .preloader {
-  display: none;
-}
-
 /* Project screenshots: the image scrolls top -> bottom -> top inside its browser frame.
    `100cqh` = height of .shot-frame; `min(0px, ...)` keeps short images still. */
 .shot-frame {

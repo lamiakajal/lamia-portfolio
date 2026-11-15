@@ -5,7 +5,7 @@
 
 import { ObjectId } from "mongodb";
 import { db } from "@/lib/mongodb";
-import type { ChatMessage, ThreadSummary } from "@/lib/chat-types";
+import { previewOf, type Attachment, type ChatMessage, type ThreadSummary } from "@/lib/chat-types";
 
 interface ThreadDoc {
   userId: string;
@@ -22,6 +22,7 @@ interface ChatMsgDoc {
   threadId: string;
   from: "user" | "admin";
   text: string;
+  attachments?: Attachment[];
   createdAt: Date;
 }
 
@@ -44,6 +45,7 @@ const toMessage = (d: ChatMsgDoc & { _id: ObjectId }): ChatMessage => ({
   id: d._id.toHexString(),
   from: d.from,
   text: d.text,
+  attachments: d.attachments ?? [],
   createdAt: d.createdAt.toISOString(),
 });
 
@@ -58,7 +60,6 @@ const toThread = (d: ThreadDoc & { _id: ObjectId }): ThreadSummary => ({
   unreadForAdmin: d.unreadForAdmin,
 });
 
-const preview = (text: string) => (text.length > 90 ? `${text.slice(0, 90)}...` : text);
 
 /* ------------------------------- visitor side ------------------------------- */
 
@@ -78,6 +79,7 @@ export async function getUserChat(userId: string): Promise<ChatMessage[]> {
 export async function sendUserMessage(
   user: { id: string; name: string; email: string; image?: string | null },
   text: string,
+  attachments: Attachment[] = [],
 ): Promise<ChatMessage> {
   await ensureIndexes();
   const now = new Date();
@@ -88,7 +90,7 @@ export async function sendUserMessage(
         userName: user.name,
         userEmail: user.email,
         userImage: user.image ?? null,
-        lastMessage: preview(text),
+        lastMessage: previewOf(text, attachments),
         lastAt: now,
       },
       $inc: { unreadForAdmin: 1 },
@@ -98,7 +100,7 @@ export async function sendUserMessage(
   );
   const thread = await threads().findOne({ userId: user.id });
   const threadId = (thread as { _id: ObjectId })._id.toHexString();
-  const doc: ChatMsgDoc = { threadId, from: "user", text, createdAt: now };
+  const doc: ChatMsgDoc = { threadId, from: "user", text, attachments, createdAt: now };
   const result = await chatMessages().insertOne(doc);
   return toMessage({ ...doc, _id: result.insertedId });
 }
@@ -131,15 +133,19 @@ export async function getThreadMessages(
   return { thread: toThread(thread), messages: docs.map(toMessage) };
 }
 
-export async function sendAdminReply(threadId: string, text: string): Promise<ChatMessage | null> {
+export async function sendAdminReply(
+  threadId: string,
+  text: string,
+  attachments: Attachment[] = [],
+): Promise<ChatMessage | null> {
   if (!ObjectId.isValid(threadId)) return null;
   const now = new Date();
   const result0 = await threads().updateOne(
     { _id: new ObjectId(threadId) },
-    { $set: { lastMessage: `You: ${preview(text)}`, lastAt: now }, $inc: { unreadForUser: 1 } },
+    { $set: { lastMessage: `You: ${previewOf(text, attachments)}`, lastAt: now }, $inc: { unreadForUser: 1 } },
   );
   if (result0.matchedCount !== 1) return null;
-  const doc: ChatMsgDoc = { threadId, from: "admin", text, createdAt: now };
+  const doc: ChatMsgDoc = { threadId, from: "admin", text, attachments, createdAt: now };
   const result = await chatMessages().insertOne(doc);
   return toMessage({ ...doc, _id: result.insertedId });
 }

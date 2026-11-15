@@ -19,6 +19,7 @@ import { NextResponse } from "next/server";
 import { contactInfo } from "@/data/portfolioData";
 import { isDbConfigured } from "@/lib/mongodb";
 import { addMessage } from "@/lib/engagement";
+import { parseAttachments } from "@/lib/chat-types";
 
 export const runtime = "nodejs";
 
@@ -57,6 +58,8 @@ export async function POST(request: Request) {
   const subject = String(body.subject ?? "").trim();
   const message = String(body.message ?? "").trim();
   const website = String(body.website ?? ""); // honeypot field (bots fill it in)
+  // files, voice message and links the visitor attached (uploaded through /api/upload/attachment)
+  const attachments = parseAttachments(body.attachments, process.env.CLOUDINARY_CLOUD_NAME);
 
   // Bots: pretend everything is fine, but send nothing
   if (website) return NextResponse.json({ ok: true });
@@ -67,9 +70,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Please enter a valid email." }, { status: 400 });
   if (subject.length < 2 || subject.length > 150)
     return NextResponse.json({ ok: false, error: "Please enter a subject." }, { status: 400 });
-  if (message.length < 10 || message.length > 5000)
+  if ((message.length < 10 && attachments.length === 0) || message.length > 5000)
     return NextResponse.json(
-      { ok: false, error: "Your message should be 10 to 5000 characters." },
+      { ok: false, error: "Write a message (10 to 5000 characters) or attach a file, link or voice message." },
       { status: 400 },
     );
 
@@ -83,7 +86,7 @@ export async function POST(request: Request) {
   // Keep a copy in the admin inbox (/admin/inbox). Never blocks the email below.
   if (isDbConfigured) {
     try {
-      await addMessage({ name, email, subject, message, userId: null, source: "contact" });
+      await addMessage({ name, email, subject, message, userId: null, source: "contact", attachments });
     } catch {
       /* the email is still sent */
     }
@@ -110,13 +113,20 @@ export async function POST(request: Request) {
         to: [to],
         reply_to: email, // pressing "Reply" answers the visitor directly
         subject: `[Portfolio] ${subject}`,
-        text: `From: ${name} <${email}>\n\n${message}`,
+        text: `From: ${name} <${email}>\n\n${message}\n\n${attachments.map((a) => `${a.name}: ${a.url}`).join("\n")}`,
         html: `<div style="font-family:Arial,sans-serif;line-height:1.6">
           <h2 style="margin:0 0 8px">New message from your portfolio</h2>
           <p><strong>Name:</strong> ${escapeHtml(name)}<br/>
           <strong>Email:</strong> ${escapeHtml(email)}<br/>
           <strong>Subject:</strong> ${escapeHtml(subject)}</p>
-          <p style="white-space:pre-wrap">${escapeHtml(message)}</p>
+          <p style="white-space:pre-wrap">${escapeHtml(message || "(no text, see attachments)")}</p>
+          ${
+            attachments.length
+              ? `<p><strong>Attachments:</strong></p><ul>${attachments
+                  .map((a) => `<li><a href="${escapeHtml(a.url)}">${escapeHtml(a.name)}</a> (${a.kind})</li>`)
+                  .join("")}</ul>`
+              : ""
+          }
         </div>`,
       }),
     });

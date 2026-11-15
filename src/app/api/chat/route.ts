@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { getSession } from "@/lib/session";
 import { getUserChat, sendUserMessage } from "@/lib/chat";
 import { emailAdminNewMessage } from "@/lib/notify";
-import { MAX_CHAT_LENGTH } from "@/lib/chat-types";
+import { MAX_CHAT_LENGTH, parseAttachments } from "@/lib/chat-types";
 
 export const dynamic = "force-dynamic";
 
@@ -32,10 +32,11 @@ export async function POST(request: Request) {
   const session = await getSession();
   if (!session) return NextResponse.json({ ok: false, error: "Please log in to send a message." }, { status: 401 });
 
-  const body = (await request.json().catch(() => null)) as { text?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { text?: unknown; attachments?: unknown } | null;
   const text = typeof body?.text === "string" ? body.text.trim() : "";
-  if (text.length < 2 || text.length > MAX_CHAT_LENGTH) {
-    return NextResponse.json({ ok: false, error: `Messages can be 2 to ${MAX_CHAT_LENGTH} characters.` }, { status: 400 });
+  const attachments = parseAttachments(body?.attachments, process.env.CLOUDINARY_CLOUD_NAME);
+  if (text.length > MAX_CHAT_LENGTH || (text.length < 1 && attachments.length === 0)) {
+    return NextResponse.json({ ok: false, error: `Write a message (up to ${MAX_CHAT_LENGTH} characters) or attach something.` }, { status: 400 });
   }
   if (tooMany(session.user.id)) {
     return NextResponse.json({ ok: false, error: "Too many messages. Please wait a few minutes." }, { status: 429 });
@@ -50,8 +51,9 @@ export async function POST(request: Request) {
         image: session.user.image ?? null,
       },
       text,
+      attachments,
     );
-    void emailAdminNewMessage(session.user.name || "Reader", session.user.email, text);
+    void emailAdminNewMessage(session.user.name || "Reader", session.user.email, text, attachments);
     return NextResponse.json({ ok: true, message });
   } catch {
     return NextResponse.json({ ok: false, error: "Could not send your message." }, { status: 500 });
