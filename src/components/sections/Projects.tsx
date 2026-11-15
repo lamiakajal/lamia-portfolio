@@ -17,6 +17,9 @@ import Reveal from "@/components/ui/Reveal";
 import ProjectCard from "@/components/ui/ProjectCard";
 import { featuredProjects, projectsData } from "@/data/portfolioData";
 
+// How many projects the home page shows (3 on the top row, 3 below). Change 6 to any number.
+const HOME_PROJECT_LIMIT = 6;
+
 const outfit = Outfit({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
@@ -24,7 +27,11 @@ const outfit = Outfit({
 });
 
 export default function Projects() {
-  const hasMore = projectsData.length > featuredProjects.length;
+  // Featured projects in the order they appear in portfolioData.ts, up to the limit
+  const shown = featuredProjects.slice(0, HOME_PROJECT_LIMIT);
+  const hasMore = projectsData.length > shown.length;
+  // Centre the last row when it is not full (for example 5 projects = 3 on top, 2 centred below)
+  const leftover = shown.length % 3;
 
   return (
     <section
@@ -59,9 +66,20 @@ export default function Projects() {
         </Reveal>
 
         {/* Featured cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {featuredProjects.map((project, i) => (
-            <Reveal key={project.id} direction="up" delay={i * 130}>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 sm:gap-8">
+          {shown.map((project, i) => (
+            <Reveal
+              key={project.id}
+              direction="up"
+              delay={i * 130}
+              className={`lg:col-span-2 ${
+                leftover === 2 && i === shown.length - 2
+                  ? "lg:col-start-2"
+                  : leftover === 1 && i === shown.length - 1
+                    ? "lg:col-start-3"
+                    : ""
+              }`}
+            >
               <ProjectCard project={project} index={i} />
             </Reveal>
           ))}

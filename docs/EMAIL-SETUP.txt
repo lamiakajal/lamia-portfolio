@@ -1,0 +1,42 @@
+Email notification আর reply (ধাপে ধাপে)
+=======================================
+
+কী কী email যাবে (সেটিং ঠিক থাকলে)
+  * কেউ Contact form-এ message পাঠালে  -> তোমার email-এ notification (সাথে file/voice/link-এর লিংক)
+  * কোনো logged-in মানুষ Inbox-এ লিখলে   -> তোমার email-এ notification
+  * তুমি Inbox-এ reply দিলে                -> ওই মানুষের email-এও খবর যায় (domain verify করা থাকলে)
+  * Contact form-এর অতিথিকে reply        -> তোমার admin Inbox-এর "Contact form" ট্যাব থেকে email-এ যায়
+
+ধাপ A: notification চালু করা (৫ মিনিট)
+  1. https://resend.com খোলো। যে email-এ notification চাও (যেমন lamiakajal@gmail.com) সেটা দিয়ে account খোলো।
+  2. বাঁ পাশে API Keys -> Create API Key -> নাম দাও -> কপি করো (একবারই দেখাবে)।
+  3. Vercel -> তোমার project -> Settings -> Environment Variables-এ দুটো যোগ করো:
+        RESEND_API_KEY = (কপি করা key)
+        CONTACT_TO     = lamiakajal@gmail.com   (ঠিক যে email দিয়ে Resend-এ account খুলেছ সেটাই)
+  4. Deployments -> সর্বশেষটার পাশে ... -> Redeploy।
+  5. পরীক্ষা: অন্য browser-এ Contact form থেকে নিজেকে একটা message পাঠাও। Gmail-এর Inbox আর Spam দুটোই দেখো।
+  নিজের কম্পিউটারে পরীক্ষা করতে এই দুটো .env.local-এও দাও, তারপর npm run dev আবার চালাও।
+
+ধাপ B: অন্যদের email-এ reply পাঠানো (domain verify)
+  শুরুতে Resend শুধু তোমার নিজের email-এ পাঠাতে দেয় (sandbox)। অন্যকে পাঠাতে হলে:
+  1. Resend -> Domains -> Add Domain -> lamiakajal.com লেখো।
+  2. কিছু DNS record দেখাবে (MX, TXT/SPF, DKIM)। এগুলো কপি করো।
+  3. Vercel -> Domains -> lamiakajal.com -> DNS Records-এ (বা যেখান থেকে domain কিনেছ সেখানে) একটা একটা করে যোগ করো।
+  4. Resend-এ Verify চাপো (কয়েক মিনিট থেকে ঘণ্টা লাগতে পারে)।
+  5. Vercel-এ নতুন Environment Variable:
+        CONTACT_FROM = Lamia Kajal <hello@lamiakajal.com>
+  6. Redeploy।
+
+Reply কীভাবে দেবে
+  1) যারা account খুলে লিখেছে:
+       menu (avatar) -> Dashboard বা Inbox -> /admin/inbox -> "Chats" ট্যাব
+       -> বাঁ পাশে মানুষটার নামে চাপো -> নিচে লিখে Enter চাপো (ছবি/ফাইল/voice-ও পাঠানো যায়)।
+       তার avatar-এ লাল সংখ্যা আসে, তার /inbox পাতায় reply নিজে নিজে দেখা যায়।
+  2) যারা account ছাড়া Contact form থেকে লিখেছে:
+       /admin/inbox -> "Contact form" ট্যাব -> message-এ "Reply" চাপো -> লিখো -> "Send reply by email"।
+       (domain verify না থাকলে "or open my email app" লিংক চাপো, তোমার নিজের email app-এ খুলবে।)
+
+সমস্যা হলে
+  * Email আসছে না: Spam দেখো। Resend -> Logs-এ error দেখাবে। Vercel-এ নামের বানান ঠিক আছে কিনা দেখো।
+  * "Resend only sends..." error: ধাপ B (domain verify) বাকি আছে।
+  * Resend-এর ফ্রি plan-এ দিনে প্রায় ১০০টা email যায়, তোমার জন্য যথেষ্ট।

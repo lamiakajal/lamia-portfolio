@@ -164,7 +164,7 @@ export const projectsData: Project[] = [
     imageSize: [1400, 5768],
     imageSmall: "/projects/lucid-landing-page-sm.webp",
     category: "Landing Pages",
-    featured: false,
+    featured: true,
     techStack: ["Next.js", "React", "Tailwind CSS", "React Icons", "Vercel"],
     shortDescription:
       "A conversion-focused SaaS landing page with a dark blue identity, GPU-accelerated floating components and touch-friendly hover effects.",
@@ -189,7 +189,7 @@ export const projectsData: Project[] = [
     imageSize: [1400, 2509],
     imageSmall: "/projects/devstack-sm.webp",
     category: "Web Apps",
-    featured: false,
+    featured: true,
     techStack: [
       "React",
       "TypeScript",
@@ -368,39 +368,55 @@ export interface Testimonial {
 export const testimonials: Testimonial[] = [
   // ----------------------------- Google reviews -----------------------------
   {
+    name: "Byzid Mahmud",
+    image: "/testimonials/reviewer-12.webp",
+    text: "Working with Lamia Kajal was smooth and stress-free. She delivered exactly what was promised and even added thoughtful touches that improved the final product. Her attention to detail and commitment to quality make her stand out. Highly appreciated!",
+    source: "google",
+    rating: 5,
+    date: "June 2025",
+  },
+  {
     name: "zain hanif",
+    image: "/testimonials/reviewer-11.webp",
+    date: "June 2025",
     text: "I'm really impressed with Lamia Kajal's work. She was very professional, communicated clearly throughout the project, and delivered high-quality results. Everything was done on time and with great attention to detail. Highly satisfied!",
     source: "google",
     rating: 5,
   },
   {
     name: "Zaid khan Paindakhel",
+    image: "/testimonials/reviewer-08.webp",
     text: "We've worked together numerous times. She is always professional and has great communication. The SEO work with this will help my website, especially with the search engines. thanks!",
     source: "google",
     rating: 5,
   },
   {
     name: "Najeeb Ullah",
+    image: "/testimonials/reviewer-10.webp",
     text: "Very professional developer, flexible, and quick delivery. thank you for your good work maam. Great working with Lamia as always! Lamia Kajal suprise me again. Good job! Thank you",
     source: "google",
     rating: 5,
   },
   // ------------------------ LinkedIn recommendations ------------------------
   {
-    name: "Zaid khan Paindakhel",
+    name: "Zaid Khan",
+    image: "/testimonials/reviewer-06.webp",
     text: "Lamia Kajal is an outstanding web developer! Her expertise and professionalism shine through in her flawless work, and she truly goes ABOVE AND BEYOND to deliver on time with a polite and positive attitude. Highly recommended!",
     source: "linkedin",
     date: "June 2025",
   },
   {
     name: "Abul Bassar",
+    image: "/testimonials/reviewer-01.webp",
     role: "Professional Web Developer & WordPress Expert",
     text: "I've had the pleasure of working with Lamia Kajal on multiple web development projects, and let me tell you \u2014 she's the real deal. Lamia brings a rare blend of technical skill, creative design thinking, and a \"get-it-done\" attitude that sets her apart in today's digital space.\n\nWhether it's building responsive WordPress sites, fine-tuning UI/UX details, or turning complex Figma designs into pixel-perfect pages, she handles it all with professionalism and precision.",
     source: "linkedin",
+    url: "https://www.linkedin.com/in/abul-bassar/",
     date: "June 2025",
   },
   {
     name: "Riyadul Islam",
+    image: "/testimonials/reviewer-02.webp",
     role: "Professional WordPress WooCommerce Developer",
     text: "I've had the pleasure of working with Lamia Kajal, and she's an outstanding full-stack developer and WordPress designer. Her front-end work is clean and user-friendly, while her back-end skills ensure strong and reliable performance. Lamia is a quick learner, a great problem-solver, and always delivers high-quality work on time. Highly recommended.",
     source: "linkedin",
@@ -408,6 +424,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Sumon Babu",
+    image: "/testimonials/reviewer-04.webp",
     role: "Professional Web Designer And WordPress Developer",
     text: "Lamia Kajal did an excellent job revamping my website! The communication was great. She always responded quickly and made all changes and updates. She is a pleasure to work with, and she is professional, and I look forward to working with him again on future projects!",
     source: "linkedin",
@@ -415,23 +432,29 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Md Habibur Rahman",
+    image: "/testimonials/reviewer-07.webp",
     role: "WordPress, eCommerce Developer",
     text: "Lamia Kajal is a talented and dedicated web developer with strong skills in WordPress, front-end, back-end, and e-commerce. As a classmate, I've seen her consistently produce smart, user-friendly designs and solve problems with ease. She's reliable, creative, and always willing to help others. I'm happy to recommend her to anyone looking for a skilled developer.",
     source: "linkedin",
+    url: "https://www.linkedin.com/in/hrkhobaev/",
     date: "June 2025",
   },
   {
     name: "Shihab UA",
+    image: "/testimonials/reviewer-05.webp",
     role: "Professional Web Developer & SEO Expert",
     text: "Lamia Kajal is a dedicated and skilled web developer with strong expertise in WordPress, proven through his successful work on Fiverr. He's detail-oriented, a great problem solver, and a reliable team player\u2014an asset to any team",
     source: "linkedin",
+    url: "https://www.linkedin.com/in/shihabua/",
     date: "June 2025",
   },
   {
     name: "Ahmed Emtiaz",
+    image: "/testimonials/reviewer-03.webp",
     role: "Aspiring Web Designer & WordPress Developer",
     text: "She is a wonderful person with strong skills. She has assisted me with many things.",
     source: "linkedin",
+    url: "https://www.linkedin.com/in/ahmed-emtiaz/",
     date: "June 2025",
   },
 ];

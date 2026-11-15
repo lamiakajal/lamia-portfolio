@@ -32,17 +32,7 @@ export default function Preloader() {
   const [phase, setPhase] = useState<Phase>("loading");
 
   useEffect(() => {
-    // Returning visitors in the same browser session never see the loading screen
-    // (the inline script in layout.tsx already hid it)
-    if (document.documentElement.hasAttribute("data-skip-preloader")) {
-      const skip = setTimeout(() => setPhase("done"), 0);
-      return () => clearTimeout(skip);
-    }
-    try {
-      sessionStorage.setItem("pl-seen", "1");
-    } catch {
-      /* storage can be blocked */
-    }
+    // The loading screen shows on every fresh page load (new visit, reload, opening the link)
     document.documentElement.dataset.preloading = "true";
     document.body.style.overflow = "hidden"; // lock scroll while loading
 

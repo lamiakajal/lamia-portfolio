@@ -11,7 +11,7 @@ import { ArrowLeft, MessageSquare } from "lucide-react";
 import { useToast } from "@/components/ui/ToastProvider";
 import ChatPanel from "@/components/chat/ChatPanel";
 import { timeAgo } from "@/lib/engagement-types";
-import type { ChatMessage, ThreadSummary } from "@/lib/chat-types";
+import type { Attachment, ChatMessage, ThreadSummary } from "@/lib/chat-types";
 
 function Avatar({ t }: { t: ThreadSummary }) {
   return t.userImage ? (
@@ -74,13 +74,13 @@ export default function AdminChats({ initial }: { initial: ThreadSummary[] }) {
     void loadConversation(id);
   };
 
-  const reply = async (text: string) => {
+  const reply = async (text: string, attachments: Attachment[]) => {
     if (!selectedId) return false;
     try {
       const res = await fetch(`/api/admin/chat/${selectedId}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text, attachments }),
       });
       const data = (await res.json().catch(() => ({}))) as { message?: ChatMessage; error?: string };
       if (!res.ok || !data.message) throw new Error(data.error ?? "Could not send the reply.");

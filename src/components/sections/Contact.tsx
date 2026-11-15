@@ -42,6 +42,8 @@ import {
 import { FaXTwitter } from "react-icons/fa6";
 import Reveal from "@/components/ui/Reveal";
 import Typewriter from "@/components/ui/Typewriter";
+import { AttachmentPicker } from "@/components/chat/Attachments";
+import type { Attachment } from "@/lib/chat-types";
 import { useToast } from "@/components/ui/ToastProvider";
 import { contactInfo, socialLinks } from "@/data/portfolioData";
 
@@ -150,6 +152,8 @@ const inputClass =
 export default function Contact() {
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState<Status>("idle");
+  const [attachments, setAttachments] = useState<Attachment[]>([]);
+  const [uploading, setUploading] = useState(false);
   const [errorText, setErrorText] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const toast = useToast();
@@ -173,7 +177,7 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (status === "sending") return;
+    if (status === "sending" || uploading) return;
     setStatus("sending");
     setErrorText("");
 
@@ -181,22 +185,22 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, attachments }),
       });
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data.ok) {
         setStatus("success");
-        toast.success("Thank you! I will reply to your email soon.", {
-          title: "Message sent",
-        });
+        toast.success("Thank you! I will reply to your email soon.", { title: "Message sent" });
         setForm(emptyForm);
+        setAttachments([]);
         return;
       }
 
       // Email service not configured yet: open the visitor's email app instead
       if (data.fallback) {
-        const body = `${form.message}\n\n- ${form.name} (${form.email})`;
+        const links = attachments.map((a) => `${a.name}: ${a.url}`).join("\n");
+        const body = `${form.message}\n\n${links}\n\n- ${form.name} (${form.email})`;
         window.location.href = `mailto:${contactInfo.email}?subject=${encodeURIComponent(
           form.subject,
         )}&body=${encodeURIComponent(body)}`;
@@ -205,9 +209,7 @@ export default function Contact() {
       }
 
       setErrorText(data.error ?? "Something went wrong. Please try again.");
-      toast.error(data.error ?? "Something went wrong. Please try again.", {
-        title: "Message not sent",
-      });
+      toast.error(data.error ?? "Something went wrong. Please try again.", { title: "Message not sent" });
       setStatus("error");
     } catch {
       setErrorText(
@@ -464,8 +466,8 @@ export default function Contact() {
                         Message
                       </span>
                       <textarea
-                        required
-                        minLength={10}
+                        required={attachments.length === 0}
+                        minLength={attachments.length === 0 ? 10 : undefined}
                         maxLength={5000}
                         rows={6}
                         placeholder="Tell me about your project or idea..."
@@ -474,6 +476,23 @@ export default function Contact() {
                         className={`${inputClass} resize-y min-h-32`}
                       />
                     </label>
+
+                    {/* Files, links and voice message (optional) */}
+                    <div>
+                      <span className="block text-xs font-semibold text-slate-300 mb-1.5">
+                        Attach files, a link or a voice message (optional)
+                      </span>
+                      <AttachmentPicker
+                        value={attachments}
+                        onAdd={(a) => setAttachments((list) => [...list, a])}
+                        onRemove={(i) => setAttachments((list) => list.filter((_, n) => n !== i))}
+                        onBusyChange={setUploading}
+                      />
+                      <p className="mt-1.5 text-[11px] text-slate-500">
+                        Pictures, videos, PDF or documents up to 10 MB each. For bigger files paste a Google Drive link.
+                        You can also record your requirement as a voice message.
+                      </p>
+                    </div>
 
                     {/* Honeypot: hidden from people, bots fill it in and get ignored */}
                     <input
@@ -512,7 +531,7 @@ export default function Contact() {
 
                     <button
                       type="submit"
-                      disabled={status === "sending"}
+                      disabled={status === "sending" || uploading}
                       className="btn-shine group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-linear-to-r from-pink-600 via-fuchsia-500 to-pink-500 text-white font-semibold text-sm shadow-[0_0_25px_rgba(236,72,153,0.5)] hover:shadow-[0_0_35px_rgba(236,72,153,0.8)] hover:scale-105 active:scale-95 disabled:opacity-70 disabled:hover:scale-100 transition-all duration-300"
                     >
                       {status === "sending" ? (

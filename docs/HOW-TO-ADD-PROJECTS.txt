@@ -1,0 +1,74 @@
+নতুন project যোগ করা, ক্রম বদলানো, home-এ দেখানো  (ধাপে ধাপে)
+==========================================================
+
+কোন file-এ কাজ করবে?
+  src/data/portfolioData.ts          <-- সব project এখানে লেখা (এই file-ই আসল জায়গা)
+  src/components/sections/Projects.tsx  <-- শুধু "home-এ কয়টা দেখাবে" সংখ্যাটা এখানে (HOME_PROJECT_LIMIT)
+
+VS Code-এ file খুলতে: Ctrl + P চাপো, file-এর নাম লেখো (portfolioData), Enter।
+
+
+ধাপ ১: project-এর ছবি (screenshot) তৈরি করো
+  1. Project-এর live website Chrome-এ খোলো, F12 চাপো, Ctrl + Shift + P চাপো।
+  2. লেখো:  Capture full size screenshot  -> Enter। পুরো পাতার ছবি নামবে (PNG)।
+  3. ছবিটা ছোট করো: https://squoosh.app খোলো, ছবি দাও, ডান পাশে WebP বেছে নাও, Resize চালু করে
+     Width = 1400 দাও, Save করো। (এটা "বড় ছবি", detail page-এ লাগবে)
+  4. একই ছবি আবার Width = 720 দিয়ে Save করো। (এটা "ছোট ছবি", কার্ডে লাগবে, তাই site দ্রুত চলে)
+  5. দুটো file-এর নাম দাও, যেমন:  my-shop.webp  আর  my-shop-sm.webp
+  6. দুটোই project-এর  public/projects/  folder-এ রাখো।
+  7. বড় ছবির মাপ জানতে: file-এ right click -> Properties -> Details -> Width আর Height দেখো।
+     (এটাই imageSize-এ লিখবে, যেমন [1400, 5200])
+
+
+ধাপ ২: নতুন project block বসাও
+  1. portfolioData.ts খোলো। একদম উপরে "TEMPLATE (copy this)" লেখা আছে।
+  2. Template-এর block-টা কপি করো (// চিহ্ন বাদ দিয়ে)।
+  3. নিচে  export const projectsData: Project[] = [  লাইন খোঁজো (Ctrl + F)।
+  4. ওই লাইনের ঠিক নিচে (প্রথম  {  এর আগে) block-টা পেস্ট করো। এখন এটা সবার আগে থাকবে।
+  5. সব ঘর ভরো:
+       id            : নতুন যেকোনো লেখা, আগের কোনোটার সাথে মিলবে না  (যেমন "6")
+       slug          : ছোট হাতের ইংরেজি, space নেই, - ব্যবহার করো  (যেমন "my-shop")
+                       এটাই link হবে:  lamiakajal.com/projects/my-shop
+       title         : project-এর নাম
+       image         : "/projects/my-shop.webp"
+       imageSmall    : "/projects/my-shop-sm.webp"
+       imageSize     : [1400, 5200]
+       category      : "Web Apps" / "Landing Pages" / "Full-Stack Apps" (এই নাম দিয়ে filter button হয়)
+       featured      : true  (home-এ দেখাবে)  বা  false  (শুধু /projects পাতায়)
+       techStack     : ["Next.js", "TypeScript"]
+       shortDescription / fullDescription / liveLink / githubLink / challenges / futurePlans
+  6. Save করো (Ctrl + S)।
+
+
+ধাপ ৩: ক্রম (কোনটা আগে, কোনটা পরে)
+  * List-এ যে project আগে লেখা, সেটা আগে দেখায়।  (সবার উপরে = প্রথমে)
+  * ক্রম বদলাতে: যে project-টা সরাবে তার পুরো block  { ... },  সিলেক্ট করো (প্রথম { থেকে শেষ }, পর্যন্ত)।
+    তারপর Alt + ↑ বা Alt + ↓ চাপো, block উপরে-নিচে সরবে। অথবা কেটে (Ctrl + X) নতুন জায়গায় পেস্ট করো।
+  * Home-এ প্রথম ৬টা featured project দেখায় (৩টা উপরে, ৩টা নিচে)। ৫টা হলে নিচে ২টা মাঝখানে থাকে।
+  * ৬টার বেশি featured থাকলে বাকিগুলো home-এ আসবে না, "View All Projects" বাটনে /projects পাতায় সব দেখা যাবে।
+  * কম বা বেশি সংখ্যা দেখাতে: src/components/sections/Projects.tsx খুলে
+        const HOME_PROJECT_LIMIT = 6;
+    এই 6 বদলাও (যেমন 9)।
+
+
+ধাপ ৪: পুরনো project সরানো বা লুকানো
+  * Home থেকে লুকাতে কিন্তু রেখে দিতে:  featured: false  করো (archive-এ থাকবে)।
+  * পুরোপুরি মুছতে: ওই project-এর পুরো block মুছে দাও (আর চাইলে public/projects-এর ছবিও)।
+
+
+ধাপ ৫: ভুল হলে কী দেখবে
+  * কমা (,) ভুলে যাওয়া সবচেয়ে সাধারণ ভুল। প্রতিটা ঘরের শেষে কমা লাগে, আর প্রতিটা block-এর শেষে  },
+  * " (ডাবল কোটেশন) খুলে বন্ধ করতে ভুলে যেও না।
+  * id বা slug দুটো project-এ এক হলে সমস্যা হয়।
+  * Save করার পর terminal-এ লাল error এলে সেটার স্ক্রিনশট আমাকে পাঠাও।
+
+
+ধাপ ৬: live site-এ তোলা
+    git add .
+    git commit -m "Add new project"
+    git push
+  Vercel নিজে নিজে নতুন করে বানাবে (১-২ মিনিট)।
+
+
+আমাকে দিয়ে করাতে চাইলে এগুলো দাও: project-এর নাম, live link, GitHub link, কোন technology, ২-৩ লাইনের বর্ণনা,
+কী সমস্যা হয়েছিল, ভবিষ্যতে কী করবে, আর পুরো পাতার screenshot।

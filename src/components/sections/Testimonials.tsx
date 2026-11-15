@@ -11,12 +11,7 @@
 
 "use client";
 
-import React, {
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { Outfit } from "next/font/google";
 import {
@@ -50,29 +45,15 @@ const outfit = Outfit({
 type IconComponent = React.ComponentType<{ size?: number | string }>;
 
 // Original brand icon + colour for each review platform
-const brand: Record<
-  ReviewSource,
-  { icon: IconComponent; color: string; name: string; kind: string }
-> = {
-  google: {
-    icon: FcGoogle,
-    color: "#4285F4",
-    name: "Google",
-    kind: "Google review",
-  },
-  facebook: {
-    icon: FaFacebook,
-    color: "#1877F2",
-    name: "Facebook",
-    kind: "Facebook review",
-  },
-  linkedin: {
-    icon: FaLinkedin,
-    color: "#0A66C2",
-    name: "LinkedIn",
-    kind: "LinkedIn recommendation",
-  },
+const brand: Record<ReviewSource, { icon: IconComponent; color: string; name: string; kind: string }> = {
+  google: { icon: FcGoogle, color: "#4285F4", name: "Google", kind: "Google review" },
+  facebook: { icon: FaFacebook, color: "#1877F2", name: "Facebook", kind: "Facebook review" },
+  linkedin: { icon: FaLinkedin, color: "#0A66C2", name: "LinkedIn", kind: "LinkedIn recommendation" },
 };
+
+// ---- Carousel speed: change this number to make it faster or slower ----
+const AUTOPLAY_MS = 4000; // how long each review stays in the middle (milliseconds)
+// (the slide animation time is --slide-ms in the <style> block at the bottom of this file)
 
 // Reviews longer than this get a "Read more" button
 const LONG_REVIEW = 210;
@@ -129,9 +110,7 @@ function Stars({ rating }: { rating: number }) {
         <Star
           key={n}
           size={16}
-          className={
-            n < rating ? "fill-amber-400 text-amber-400" : "text-slate-500/50"
-          }
+          className={n < rating ? "fill-amber-400 text-amber-400" : "text-slate-500/50"}
         />
       ))}
     </div>
@@ -150,23 +129,18 @@ function ReviewCard({
   clamp?: string;
   className?: string;
 }) {
-  const href =
-    t.url ?? reviewPlatforms.find((p) => p.source === t.source)?.href;
+  const href = t.url ?? reviewPlatforms.find((p) => p.source === t.source)?.href;
   const b = brand[t.source];
   const Icon = b.icon;
   const long = t.text.length > LONG_REVIEW;
 
   return (
     <figure
-      className={`group relative flex flex-col p-6 rounded-3xl bg-card border border-line overflow-hidden ${className}`}
+      className={`group relative flex flex-col p-6 rounded-3xl bg-card border border-line overflow-hidden bg-[radial-gradient(circle_at_top_right,rgba(236,72,153,0.14),transparent_55%)] ${className}`}
     >
-      <span className="absolute -top-14 -right-14 w-40 h-40 rounded-full bg-pink-500/15 blur-2xl pointer-events-none" />
 
       <div className="relative flex items-start justify-between gap-3 mb-3">
-        <Quote
-          size={34}
-          className="text-pink-500/45 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
-        />
+        <Quote size={34} className="text-pink-500/45 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" />
         <SourceBadge source={t.source} />
       </div>
 
@@ -176,9 +150,7 @@ function ReviewCard({
         </div>
       )}
 
-      <blockquote
-        className={`relative text-sm leading-relaxed text-slate-300 whitespace-pre-line ${clamp}`}
-      >
+      <blockquote className={`relative text-sm leading-relaxed text-slate-300 whitespace-pre-line ${clamp}`}>
         {t.text}
       </blockquote>
 
@@ -195,11 +167,7 @@ function ReviewCard({
       <figcaption className="relative mt-auto pt-5 flex items-center gap-3">
         <Avatar t={t} />
         <span className="min-w-0 flex-1">
-          <span
-            className={`block text-sm font-bold text-strong truncate ${outfit.className}`}
-          >
-            {t.name}
-          </span>
+          <span className={`block text-sm font-bold text-strong truncate ${outfit.className}`}>{t.name}</span>
           {(t.role || t.date) && (
             <span className="block text-xs text-slate-400 truncate">
               {[t.role, t.date].filter(Boolean).join(" • ")}
@@ -241,7 +209,7 @@ function ReviewModal({ t, onClose }: { t: Testimonial; onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label={`Review by ${t.name}`}
-      className="animate-fadeIn fixed inset-0 z-90 flex items-center justify-center bg-black/80 p-4"
+      className="animate-fadeIn fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-4"
       onClick={onClose}
     >
       <div
@@ -264,19 +232,13 @@ function ReviewModal({ t, onClose }: { t: Testimonial; onClose: () => void }) {
             <Stars rating={t.rating} />
           </div>
         )}
-        <p className="text-base leading-relaxed text-slate-200 whitespace-pre-line">
-          {t.text}
-        </p>
+        <p className="text-base leading-relaxed text-slate-200 whitespace-pre-line">{t.text}</p>
         <div className="mt-6 pt-5 border-t border-line flex items-center gap-3">
           <Avatar t={t} size={52} />
           <div className="min-w-0">
-            <p className={`font-bold text-strong ${outfit.className}`}>
-              {t.name}
-            </p>
+            <p className={`font-bold text-strong ${outfit.className}`}>{t.name}</p>
             {(t.role || t.date) && (
-              <p className="text-xs text-slate-400">
-                {[t.role, t.date].filter(Boolean).join(" • ")}
-              </p>
+              <p className="text-xs text-slate-400">{[t.role, t.date].filter(Boolean).join(" • ")}</p>
             )}
           </div>
         </div>
@@ -297,22 +259,19 @@ function Coverflow({
 }) {
   const n = items.length;
   const [active, setActive] = useState(0);
-  const [hover, setHover] = useState(false);
   const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false); // finger or mouse button is down (or was just used on touch)
   const startX = useRef<number | null>(null);
-  const heldTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
-    undefined,
-  );
+  const heldTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const go = (step: number) => setActive((a) => (a + step + n) % n);
 
   // Turns by itself every few seconds, unless the visitor is interacting
   useEffect(() => {
-    if (paused || hover || held || holdAutoplay || n < 2) return;
-    const id = setInterval(() => setActive((a) => (a + 1) % n), 4800);
+    if (paused || held || holdAutoplay || n < 2) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % n), AUTOPLAY_MS);
     return () => clearInterval(id);
-  }, [paused, hover, held, holdAutoplay, n]);
+  }, [paused, held, holdAutoplay, n]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     startX.current = e.clientX;
@@ -327,10 +286,7 @@ function Coverflow({
     }
     startX.current = null;
     // touch: keep it still for 6 seconds, mouse: hover already pauses it
-    heldTimer.current = setTimeout(
-      () => setHeld(false),
-      e.pointerType === "mouse" ? 0 : 6000,
-    );
+    heldTimer.current = setTimeout(() => setHeld(false), e.pointerType === "mouse" ? 0 : 6000);
   };
 
   return (
@@ -344,12 +300,10 @@ function Coverflow({
         if (e.key === "ArrowRight") go(1);
         if (e.key === "ArrowLeft") go(-1);
       }}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
     >
       {/* the stage */}
       <div
-        className="cflow relative mx-auto h-107.5 overflow-hidden touch-pan-y select-none"
+        className="cflow relative mx-auto h-[430px] overflow-hidden touch-pan-y select-none"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={() => {
@@ -388,8 +342,8 @@ function Coverflow({
                 clamp="line-clamp-6 sm:line-clamp-7"
                 className={`h-full ${
                   abs === 0
-                    ? "shadow-[0_25px_70px_-20px_rgba(236,72,153,0.55)] border-pink-500/50"
-                    : "shadow-xl shadow-black/10"
+                    ? "shadow-lg shadow-pink-500/25 border-pink-500/50"
+                    : "shadow-md shadow-black/5"
                 }`}
               />
             </div>
@@ -402,7 +356,7 @@ function Coverflow({
         type="button"
         onClick={() => go(-1)}
         aria-label="Previous review"
-        className="absolute left-1 sm:left-4 top-[42%] z-20 w-11 h-11 rounded-full border border-line bg-drawer/90 backdrop-blur-md flex items-center justify-center text-slate-200 hover:text-pink-400 hover:border-pink-500/50 hover:scale-110 active:scale-90 transition-all"
+        className="absolute left-1 sm:left-4 top-[42%] z-20 w-11 h-11 rounded-full border border-line bg-drawer flex items-center justify-center text-slate-200 hover:text-pink-400 hover:border-pink-500/50 hover:scale-110 active:scale-90 transition-all"
       >
         <ChevronLeft size={22} />
       </button>
@@ -410,18 +364,14 @@ function Coverflow({
         type="button"
         onClick={() => go(1)}
         aria-label="Next review"
-        className="absolute right-1 sm:right-4 top-[42%] z-20 w-11 h-11 rounded-full border border-line bg-drawer/90 backdrop-blur-md flex items-center justify-center text-slate-200 hover:text-pink-400 hover:border-pink-500/50 hover:scale-110 active:scale-90 transition-all"
+        className="absolute right-1 sm:right-4 top-[42%] z-20 w-11 h-11 rounded-full border border-line bg-drawer flex items-center justify-center text-slate-200 hover:text-pink-400 hover:border-pink-500/50 hover:scale-110 active:scale-90 transition-all"
       >
         <ChevronRight size={22} />
       </button>
 
       {/* dots + play / pause */}
       <div className="mt-2 flex items-center justify-center gap-4">
-        <div
-          className="flex items-center gap-2"
-          role="tablist"
-          aria-label="Choose a review"
-        >
+        <div className="flex items-center gap-2" role="tablist" aria-label="Choose a review">
           {items.map((t, i) => (
             <button
               key={`${t.name}-dot-${i}`}
@@ -431,9 +381,7 @@ function Coverflow({
               aria-label={`Show review ${i + 1}`}
               onClick={() => setActive(i)}
               className={`h-2.5 rounded-full transition-all duration-500 ${
-                i === active
-                  ? "w-8 bg-linear-to-r from-pink-500 to-fuchsia-500"
-                  : "w-2.5 bg-pink-500/25 hover:bg-pink-500/50"
+                i === active ? "w-8 bg-linear-to-r from-pink-500 to-fuchsia-500" : "w-2.5 bg-pink-500/25 hover:bg-pink-500/50"
               }`}
             />
           ))}
@@ -460,27 +408,15 @@ function subscribeColumns(callback: () => void) {
   return () => window.removeEventListener("resize", callback);
 }
 const getColumns = () =>
-  window.matchMedia("(min-width: 1024px)").matches
-    ? 3
-    : window.matchMedia("(min-width: 768px)").matches
-      ? 2
-      : 1;
+  window.matchMedia("(min-width: 1024px)").matches ? 3 : window.matchMedia("(min-width: 768px)").matches ? 2 : 1;
 
-function Wall({
-  items,
-  onOpen,
-}: {
-  items: Testimonial[];
-  onOpen: (t: Testimonial) => void;
-}) {
+function Wall({ items, onOpen }: { items: Testimonial[]; onOpen: (t: Testimonial) => void }) {
   const count = useSyncExternalStore(subscribeColumns, getColumns, () => 3);
-  const columns = Array.from({ length: count }, (_, c) =>
-    items.filter((_, i) => i % count === c),
-  );
+  const columns = Array.from({ length: count }, (_, c) => items.filter((_, i) => i % count === c));
 
   return (
     <div
-      className="twall grid gap-5 sm:gap-6 h-640px overflow-hidden"
+      className="twall grid gap-5 sm:gap-6 h-[640px] overflow-hidden"
       style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
     >
       {columns.map((col, c) => (
@@ -488,26 +424,13 @@ function Wall({
           <div
             className="twall-track"
             data-reverse={c % 2 === 1}
-            style={
-              {
-                "--tdur": `${Math.max(45, col.length * 20)}s`,
-              } as React.CSSProperties
-            }
+            style={{ "--tdur": `${Math.max(45, col.length * 20)}s` } as React.CSSProperties}
           >
             {/* the list is shown twice so the loop has no gap */}
             {[0, 1].map((copy) =>
               col.map((t, i) => (
-                <div
-                  key={`${copy}-${t.name}-${i}`}
-                  aria-hidden={copy === 1}
-                  className="mb-5 sm:mb-6"
-                >
-                  <ReviewCard
-                    t={t}
-                    onOpen={onOpen}
-                    clamp="line-clamp-5"
-                    className="w-full"
-                  />
+                <div key={`${copy}-${t.name}-${i}`} aria-hidden={copy === 1} className="mb-5 sm:mb-6">
+                  <ReviewCard t={t} onOpen={onOpen} clamp="line-clamp-5" className="w-full" />
                 </div>
               )),
             )}
@@ -525,9 +448,7 @@ export default function Testimonials() {
 
   const total = testimonials.length;
   const small = total > 0 && total <= 3;
-  const sources = Array.from(
-    new Set(testimonials.map((t) => brand[t.source].name)),
-  );
+  const sources = Array.from(new Set(testimonials.map((t) => brand[t.source].name)));
 
   const tab = (active: boolean) =>
     `inline-flex items-center gap-2 px-5 h-10 rounded-full text-sm font-semibold border transition-all duration-300 active:scale-95 ${
@@ -537,10 +458,7 @@ export default function Testimonials() {
     }`;
 
   return (
-    <section
-      id="testimonials"
-      className="relative w-full py-20 sm:py-28 lg:py-32 overflow-hidden"
-    >
+    <section id="testimonials" className="relative w-full py-20 sm:py-28 lg:py-32 overflow-hidden">
       <div className="absolute top-1/3 left-0 -translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-pink-600/10 blur-[130px] pointer-events-none rounded-full animate-pulse-glow" />
       <div className="absolute bottom-1/4 right-0 translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-fuchsia-600/10 blur-[130px] pointer-events-none rounded-full animate-pulse-glow" />
 
@@ -552,9 +470,7 @@ export default function Testimonials() {
               <Star size={16} />
               <span>Client Reviews</span>
             </div>
-            <h2
-              className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-strong leading-tight ${outfit.className}`}
-            >
+            <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-strong leading-tight ${outfit.className}`}>
               What Clients{" "}
               <span className="animate-gradient-flow bg-linear-to-r from-pink-400 via-pink-200 to-fuchsia-400 bg-clip-text text-transparent">
                 Say
@@ -571,27 +487,11 @@ export default function Testimonials() {
         {/* View switch (only when there are enough reviews for a carousel) */}
         {total > 3 && (
           <Reveal direction="up">
-            <div
-              className="flex justify-center gap-3 mb-8"
-              role="tablist"
-              aria-label="Choose how to view reviews"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={view === "flow"}
-                onClick={() => setView("flow")}
-                className={tab(view === "flow")}
-              >
+            <div className="flex justify-center gap-3 mb-8" role="tablist" aria-label="Choose how to view reviews">
+              <button type="button" role="tab" aria-selected={view === "flow"} onClick={() => setView("flow")} className={tab(view === "flow")}>
                 <GalleryHorizontal size={16} /> Carousel
               </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={view === "wall"}
-                onClick={() => setView("wall")}
-                className={tab(view === "wall")}
-              >
+              <button type="button" role="tab" aria-selected={view === "wall"} onClick={() => setView("wall")} className={tab(view === "wall")}>
                 <Columns3 size={16} /> Wall
               </button>
             </div>
@@ -613,11 +513,7 @@ export default function Testimonials() {
       {total > 3 && view === "flow" && (
         <Reveal direction="up">
           <div className="relative z-10 mb-14">
-            <Coverflow
-              items={testimonials}
-              onOpen={setOpen}
-              holdAutoplay={open !== null}
-            />
+            <Coverflow items={testimonials} onOpen={setOpen} holdAutoplay={open !== null} />
           </div>
         </Reveal>
       )}
@@ -640,12 +536,7 @@ export default function Testimonials() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="glow-card loop-bob group flex items-center gap-4 p-5 rounded-2xl bg-card border border-line"
-                style={
-                  {
-                    "--bob-delay": `${i * 0.6}s`,
-                    "--bob-dur": "7s",
-                  } as React.CSSProperties
-                }
+                style={{ "--bob-delay": `${i * 0.6}s`, "--bob-dur": "7s" } as React.CSSProperties}
               >
                 <span
                   className="shrink-0 w-14 h-14 rounded-2xl border flex items-center justify-center transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110"
@@ -658,14 +549,8 @@ export default function Testimonials() {
                   <Icon size={28} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span
-                    className={`block text-base font-bold text-strong ${outfit.className}`}
-                  >
-                    {p.label}
-                  </span>
-                  <span className="block text-xs text-slate-400 leading-snug">
-                    {p.hint}
-                  </span>
+                  <span className={`block text-base font-bold text-strong ${outfit.className}`}>{p.label}</span>
+                  <span className="block text-xs text-slate-400 leading-snug">{p.hint}</span>
                 </span>
                 <ArrowUpRight
                   size={18}
@@ -689,6 +574,7 @@ export default function Testimonials() {
           --shift: 0.66;
           --rot: 28deg;
           --depth: 120px;
+          --slide-ms: 550ms;
           perspective: 1500px;
         }
         @media (max-width: 640px) {
@@ -700,14 +586,15 @@ export default function Testimonials() {
           top: 50%;
           width: var(--card-w);
           height: 395px;
-          transform-style: preserve-3d;
+          backface-visibility: hidden;
+          contain: layout style;
           transform:
             translate(-50%, -50%)
             translateX(calc(var(--card-w) * var(--shift) * var(--o)))
             translateZ(calc(var(--depth) * var(--abs) * -1))
             rotateY(calc(var(--rot) * var(--o) * -1))
             scale(calc(1 - 0.09 * var(--abs)));
-          transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+          transition: transform var(--slide-ms) cubic-bezier(0.25, 0.8, 0.25, 1), opacity var(--slide-ms) ease;
           will-change: transform, opacity;
         }
 

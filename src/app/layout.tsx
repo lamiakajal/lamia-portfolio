@@ -35,6 +35,8 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Lamia Kajal",
+  // other spellings / names of the same person, so searches for any of them find this website
+  alternateName: ["Farhana Shahid", "ফারহানা শাহিদ", "লামিয়া কাজল"],
   jobTitle: "Full Stack Developer",
   url: contactInfo.website,
   image: `${contactInfo.website}${siteImages.hero.src}`,
@@ -58,6 +60,7 @@ export const metadata: Metadata = {
     "Next.js Developer",
     "Node.js",
     "Lamia Kajal",
+    "Farhana Shahid",
     "Web Developer Portfolio",
   ],
   authors: [{ name: "Lamia Kajal" }],
@@ -76,7 +79,7 @@ export const metadata: Metadata = {
   },
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}try{if(sessionStorage.getItem("pl-seen")){document.documentElement.setAttribute("data-skip-preloader","1");document.documentElement.removeAttribute("data-preloading");}}catch(e){}})();`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();`;
 
 export default function RootLayout({
   children,
@@ -108,7 +111,7 @@ export default function RootLayout({
       >
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-full focus:bg-pink-600 focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-pink-600 focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to content
         </a>
@@ -117,19 +120,17 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <ToastProvider>
-          <Preloader />
-          <GlowBackground />
-          <CursorSpotlight />
-          <ScrollToTop />
-          <Navbar />
+        <Preloader />
+        <GlowBackground />
+        <CursorSpotlight />
+        <ScrollToTop />
+        <Navbar />
 
-          <main id="main" className="relative z-10 pt-20 min-h-[80vh]">
-            {children}
-          </main>
+        <main id="main" className="relative z-10 pt-20 min-h-[80vh]">{children}</main>
 
-          <div className="relative z-0">
-            <Footer />
-          </div>
+        <div className="relative z-0">
+          <Footer />
+        </div>
         </ToastProvider>
         {/* Visitor statistics (Vercel Analytics) */}
         <Analytics />
