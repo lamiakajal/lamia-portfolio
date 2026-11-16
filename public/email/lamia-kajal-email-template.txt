@@ -1,0 +1,36 @@
+Hi {{{FIRST_NAME|there}}},
+
+I'm Lamia Kajal, a Full Stack Developer. I design and build web applications end to end: the interface people use, the API behind it and the database that keeps everything running.
+
+I'm currently taking on new freelance and remote projects. If you are planning a website, a web app or an online store, I'd be glad to hear what you are building.
+
+What I can build for you
+- Full-stack web apps: dashboards, tools and platforms with a clean interface, a solid API and a database that scales.
+- Online stores: shops with an admin panel to manage products, stock, orders, coupons and reviews.
+- Landing pages: fast, responsive pages with smooth animations.
+- Secure sign-in: user accounts and protected pages built properly with BetterAuth.
+
+Recent work
+- Mewazar: an online store for raw honey, nuts and dry fruits, with a no-code admin panel. https://mewazar-lamiakajal.vercel.app
+- AXIT: a responsive SaaS landing page with scroll animations and micro-interactions. https://axit-lamiakajal.vercel.app
+
+Have a project in mind?
+Tell me what you want to build, who it is for and when you need it: https://www.lamiakajal.com/#contact
+Or write to contact@lamiakajal.com
+
+Warm regards,
+Lamia Kajal
+Full Stack Developer
+
+Website: https://www.lamiakajal.com
+GitHub: https://github.com/lamiakajal
+LinkedIn: https://www.linkedin.com/in/lamiakajal
+Instagram: https://www.instagram.com/lamiakajal
+Facebook: https://www.facebook.com/lamiakajal
+Facebook Page: https://www.facebook.com/lamiakajalofficial
+YouTube: https://www.youtube.com/@lamiakajal
+
+--
+You are receiving this email because you are in my contacts or asked to hear from me.
+Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}
+Lamia Kajal, Full Stack Developer, Demra, Dhaka 1361, Bangladesh
