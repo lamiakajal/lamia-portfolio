@@ -59,7 +59,6 @@ export interface Project {
 }
 
 export const projectsData: Project[] = [
-  // ---------------------------------------------------------------- FEATURED
   {
     id: "1",
     slug: "bazar-dor",
@@ -96,6 +95,87 @@ export const projectsData: Project[] = [
   },
   {
     id: "2",
+    slug: "mewazar",
+    title: "Mewazar: Raw Honey, Nuts & Dry Fruits Store",
+    image: "/projects/mewazar.webp",
+    imageSmall: "/projects/mewazar-sm.webp",
+    imageSize: [1400, 5397],
+    category: "Full-Stack Apps",
+    featured: true,
+    techStack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "MongoDB", "NextAuth"],
+    shortDescription:
+      "A full-stack e-commerce store for raw honey, nuts and dry fruits in Pakistan, with Cash on Delivery and a no-code admin panel.",
+    fullDescription:
+      "Mewazar is a complete online store for raw honey, nuts, dry fruits, dates, spices, tea, desi ghee and gift boxes. Shoppers browse categories and best sellers, pick pack sizes, add products to the cart and order with Cash on Delivery or ask questions on WhatsApp. The storefront has light and dark themes and customer reviews. Behind it, a no-code admin panel lets the owner manage products, stock, orders, coupons, reviews, reward coins and courier tracking without touching code. It is built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, MongoDB and NextAuth.",
+    liveLink: "https://mewazar-lamiakajal.vercel.app",
+    githubLink: "https://github.com/lamiakajal/mewazar",
+    challenges: [
+      "Building an admin panel where the owner manages products, stock, orders, coupons, reviews, reward coins and courier tracking with no code.",
+      "Designing a fast, mobile-friendly storefront with many categories, pack sizes and a smooth cart.",
+      "Handling accounts and protected pages with NextAuth and MongoDB.",
+    ],
+    futurePlans: [
+      "Add online payment methods next to Cash on Delivery.",
+      "Send order status updates by SMS or WhatsApp.",
+      "Add smarter product search and filters.",
+    ],
+  },
+  {
+    id: "3",
+    slug: "codenest-academy",
+    title: "CodeNest Academy: Full-Stack Coding Academy Platform",
+    image: "/projects/codenest-academy.webp",
+    imageSmall: "/projects/codenest-academy-sm.webp",
+    imageSize: [1177, 8000],
+    category: "Full-Stack Apps",
+    featured: true,
+    techStack: ["Next.js 15", "TypeScript", "Tailwind CSS v4", "MongoDB Atlas"],
+    shortDescription:
+      "A production-grade platform for a coding academy: tracks, a 16-week learning path, mentors, student projects, FAQ and enrolment.",
+    fullDescription:
+      "CodeNest Academy is a full-stack website and platform for a coding academy, engineered with Next.js 15, TypeScript, Tailwind CSS v4 and MongoDB Atlas. Visitors compare learning tracks (Frontend Engineering, Full-Stack with Next.js, Backend APIs and DevOps), follow a 16-week path from beginner to hired, meet the mentors, see student projects and graduate stories, read the FAQ and book a campus visit or enrol. The interface is dark, animated and fully responsive, with a technology ticker and clear calls to action on every screen size.",
+    liveLink: "https://codenest-academy-lamiakajal.vercel.app",
+    githubLink: "https://github.com/lamiakajal/codenest-academy",
+    challenges: [
+      "Structuring a long, content-rich landing experience so it stays fast and easy to scan.",
+      "Storing and serving course, enrolment and campus-visit data with MongoDB Atlas.",
+      "Keeping the animated layout polished on phones, tablets and large screens.",
+    ],
+    futurePlans: [
+      "Add student accounts with a progress dashboard.",
+      "Accept online payments for course enrolment.",
+      "Add an admin area to manage batches, mentors and applications.",
+    ],
+  },
+  {
+    id: "4",
+    slug: "unitypulse",
+    title: "UnityPulse: Civic Action & Community Welfare Hub",
+    image: "/projects/unitypulse.webp",
+    imageSmall: "/projects/unitypulse-sm.webp",
+    imageSize: [1400, 4079],
+    category: "Full-Stack Apps",
+    featured: true,
+    techStack: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "DaisyUI", "REST API", "OAuth"],
+    shortDescription:
+      "A civic engagement platform where people create, discover and join community drives across Bangladesh, with one-click RSVP.",
+    fullDescription:
+      "UnityPulse connects volunteers and organisers for community drives such as winter clothes distribution, health camps, tree plantation and book donations. Visitors browse upcoming events with search, filters and sorting, join with one click, and follow a personal dashboard of the events they joined. Organisers have their own workspace to publish, edit and delete events. Sign-in works with email or GitHub/Google, protected routes keep dashboards private, and the interface is responsive with light and dark themes and toast notifications. The client is built with Next.js 15, React 19, TypeScript, Tailwind CSS and DaisyUI and talks to a separate REST API.",
+    liveLink: "https://cat-hermione-client.vercel.app",
+    githubLink: "https://github.com/lamiakajal/cat-hermione-client",
+    challenges: [
+      "Protecting dashboards and organiser tools with authentication and role-based access.",
+      "Building event discovery with search, filters and sorting that feels instant.",
+      "Keeping joined events and counts in sync with the separate REST API.",
+    ],
+    futurePlans: [
+      "Add event reminders by email.",
+      "Show events on a map and add volunteer certificates.",
+      "Add an impact report page for every organiser.",
+    ],
+  },
+  {
+    id: "5",
     slug: "fit-log",
     title: "FitLog: Workout Library & Daily Lift Tracker",
     image: "/projects/fit-log.webp",
@@ -129,60 +209,7 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    id: "3",
-    slug: "axit-landing-page",
-    title: "AXIT: Modern Responsive SaaS Landing Page",
-    image: "/projects/axit-landing-page.webp",
-    imageSize: [1400, 4838],
-    imageSmall: "/projects/axit-landing-page-sm.webp",
-    category: "Landing Pages",
-    featured: true,
-    techStack: ["Next.js", "React", "Tailwind CSS v4", "React Icons", "Vercel"],
-    shortDescription:
-      "A production-ready SaaS landing page with scroll animations in both directions and smooth micro-interactions, built without animation libraries.",
-    fullDescription:
-      "AXIT is a modern SaaS landing page built with the Next.js App Router and Tailwind CSS v4. Every entrance animation is powered by the native IntersectionObserver, so sections animate in on scroll and reset when they leave the screen, ready to play again. It uses hardware-accelerated CSS for shimmer sweeps, floating buttons and hover effects, with no third-party animation library. The page includes a sticky navbar with a mobile drawer, hero with a lead form, tabs, feature grids, pricing tiers, testimonials, a contact form, footer and a floating scroll-to-top button, and it is fully responsive from phones to ultra-wide screens.",
-    liveLink: "https://axit-lamiakajal.vercel.app/",
-    githubLink: "https://github.com/lamiakajal/axit-landing-page",
-    challenges: [
-      "Making animations replay on scroll in both directions using only native browser APIs.",
-      "Keeping the layout pixel-perfect on mobile, tablet, laptop and ultra-wide screens.",
-      "Keeping animations smooth without adding any animation library.",
-    ],
-    futurePlans: [
-      "Connect the contact and lead forms to a real backend.",
-      "Add dark/light theme switching.",
-      "Add multi-language support.",
-    ],
-  },
-  // ------------------------------------------------------ MORE (View All Projects)
-  {
-    id: "4",
-    slug: "lucid-landing-page",
-    title: "Lucid: High-Performance SaaS Landing Page",
-    image: "/projects/lucid-landing-page.webp",
-    imageSize: [1400, 5768],
-    imageSmall: "/projects/lucid-landing-page-sm.webp",
-    category: "Landing Pages",
-    featured: true,
-    techStack: ["Next.js", "React", "Tailwind CSS", "React Icons", "Vercel"],
-    shortDescription:
-      "A conversion-focused SaaS landing page with a dark blue identity, GPU-accelerated floating components and touch-friendly hover effects.",
-    fullDescription:
-      "Lucid is a responsive SaaS landing page crafted with the Next.js App Router and Tailwind CSS. It pairs a dark base with electric-blue accents and uses GPU-accelerated animations. Its signature feature is a floating dark contact card above an embedded satellite map that pauses while the visitor types. Buttons, navigation and pricing cards share a center-outward expand effect that works for both mouse hover and mobile touch. The page is split into reusable sections (Navbar, Hero, Features, DeviceShowcase, Customization, Testimonials, CallToAction, Pricing, Contact and Footer).",
-    liveLink: "https://lucid-lamiakajal.vercel.app",
-    githubLink: "https://github.com/lamiakajal/lucid-landing-page",
-    challenges: [
-      "Animating a floating contact form smoothly with GPU transforms while pausing it during input.",
-      "Making the same expand effect work for both mouse hover and mobile touch.",
-    ],
-    futurePlans: [
-      "Connect the contact form to an email or database service.",
-      "Add more pricing and feature variations.",
-    ],
-  },
-  {
-    id: "5",
+    id: "6",
     slug: "devstack",
     title: "DevStack: Build Your Ideal Dev Stack",
     image: "/projects/devstack.webp",
@@ -216,6 +243,58 @@ export const projectsData: Project[] = [
       "Move the data to a database or API and add more categories.",
     ],
   },
+  {
+    id: "7",
+    slug: "lucid-fullstack-landing-page",
+    title: "Lucid: Full-Stack SaaS Landing Page",
+    image: "/projects/lucid-fullstack-landing-page.webp",
+    imageSmall: "/projects/lucid-fullstack-landing-page-sm.webp",
+    imageSize: [1400, 4958],
+    category: "Landing Pages",
+    featured: false,
+    // TODO: add the technologies and backend features used in this updated version
+    techStack: ["Next.js", "React", "Tailwind CSS"],
+    shortDescription:
+      "The updated full-stack version of my Lucid SaaS landing page: dark hero, features, device showcase, pricing, testimonials and a contact section with a map.",
+    fullDescription:
+      "Lucid is a one-page SaaS landing page rebuilt as a full-stack project. It has a dark hero with phone mock-ups, a feature list, device showcases, a testimonials slider, pricing plans with a most-popular highlight, a contact section with an embedded map, a newsletter signup and a sticky navigation bar. TODO: describe the backend features of this version.",
+    liveLink: "https://lucid-fullstack-landing-page-lamiakajal.vercel.app",
+    githubLink: "https://github.com/lamiakajal/lucid-fullstack-landing-page",
+    challenges: [
+      "Keeping a long one-page layout smooth and responsive on every screen size.",
+    ],
+    futurePlans: [
+      "Connect the contact and newsletter forms to a real backend and email service.",
+    ],
+  },
+  {
+    id: "8",
+    slug: "axit-landing-page",
+    title: "AXIT: Modern Responsive SaaS Landing Page",
+    image: "/projects/axit-landing-page.webp",
+    imageSize: [1400, 4838],
+    imageSmall: "/projects/axit-landing-page-sm.webp",
+    category: "Landing Pages",
+    featured: false,
+    techStack: ["Next.js", "React", "Tailwind CSS v4", "React Icons", "Vercel"],
+    shortDescription:
+      "A production-ready SaaS landing page with scroll animations in both directions and smooth micro-interactions, built without animation libraries.",
+    fullDescription:
+      "AXIT is a modern SaaS landing page built with the Next.js App Router and Tailwind CSS v4. Every entrance animation is powered by the native IntersectionObserver, so sections animate in on scroll and reset when they leave the screen, ready to play again. It uses hardware-accelerated CSS for shimmer sweeps, floating buttons and hover effects, with no third-party animation library. The page includes a sticky navbar with a mobile drawer, hero with a lead form, tabs, feature grids, pricing tiers, testimonials, a contact form, footer and a floating scroll-to-top button, and it is fully responsive from phones to ultra-wide screens.",
+    liveLink: "https://axit-lamiakajal.vercel.app/",
+    githubLink: "https://github.com/lamiakajal/axit-landing-page",
+    challenges: [
+      "Making animations replay on scroll in both directions using only native browser APIs.",
+      "Keeping the layout pixel-perfect on mobile, tablet, laptop and ultra-wide screens.",
+      "Keeping animations smooth without adding any animation library.",
+    ],
+    futurePlans: [
+      "Connect the contact and lead forms to a real backend.",
+      "Add dark/light theme switching.",
+      "Add multi-language support.",
+    ],
+  },
+  // ------------------------------------------------------ MORE (View All Projects),
 ];
 
 /** Projects shown on the home page */

@@ -55,7 +55,7 @@ const links: NavLink[] = [
     children: [
       { id: "skills", label: "Tech Skills", hint: "Tools and technologies I use", icon: Wrench },
       { id: "education", label: "Education", hint: "Learning and academic journey", icon: GraduationCap },
-      { id: "certificates", label: "Certificates", hint: "Courses I completed", icon: Award },
+      { id: "certificates", label: "Achievements", hint: "Certificates and completed courses", icon: Award },
     ],
   },
   { id: "projects", label: "Projects" },
