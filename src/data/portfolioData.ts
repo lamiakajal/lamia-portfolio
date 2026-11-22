@@ -397,7 +397,7 @@ export const getSocial = (key: string): string =>
   socialLinks.find((s) => s.key === key)?.href ?? "#";
 
 export const contactInfo = {
-  email: "lamiakajal@gmail.com",
+  email: "contact@lamiakajal.com",
   website: "https://lamiakajal.com",
   // Leave empty to HIDE the phone card on the website. When you are ready, write the number
   // here (for example "+880 1XXX-XXXXXX") and in `phoneHref` (digits and + only).
