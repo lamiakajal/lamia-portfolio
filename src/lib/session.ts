@@ -2,7 +2,7 @@
 // Server helpers: who is logged in, and is this person the admin?
 //
 // ADMIN RULE: a user is admin only if
-//   1) their email is listed in ADMIN_EMAILS (default: lamiakajal@gmail.com) AND
+//   1) their email is listed in ADMIN_EMAILS (set it in Vercel -> Environment Variables) AND
 //   2) that email is VERIFIED.
 // Rule 2 stops a stranger from registering with your email + a password.
 // Log in to the admin area with GitHub or Google (they verify the email for you).
@@ -16,7 +16,7 @@ export async function getSession() {
 }
 
 const adminEmails = () =>
-  (process.env.ADMIN_EMAILS ?? "lamiakajal@gmail.com")
+  (process.env.ADMIN_EMAILS ?? "")
     .split(",")
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);

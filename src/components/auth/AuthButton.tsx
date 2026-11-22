@@ -1,6 +1,7 @@
 // ==========================================
 // Component: AuthButton (Navbar)
-// Shows "Login" when signed out, or an avatar menu when signed in
+// Shows a "Read Blog" button for visitors (the Login button is hidden on purpose),
+// or an avatar menu when signed in. The admin logs in through /login directly.
 // (Write a post / Manage posts for the admin, and Sign out).
 // ==========================================
 
@@ -14,7 +15,7 @@ import React, {
 } from "react";
 import Link from "next/link";
 import {
-  LogIn,
+  BookOpen,
   LogOut,
   PenSquare,
   LayoutList,
@@ -154,12 +155,12 @@ export default function AuthButton() {
   if (!session) {
     return (
       <Link
-        href="/login"
-        aria-label="Login"
-        className="h-10 px-3 sm:px-4 rounded-full border border-line bg-card flex items-center gap-2 text-sm font-semibold text-slate-200 hover:text-pink-400 hover:border-pink-500/50 active:scale-95 transition-all"
+        href="/blog"
+        aria-label="Read Blog"
+        className="h-10 px-3 sm:px-4 rounded-full border border-pink-500/40 bg-linear-to-r from-pink-500/15 to-fuchsia-500/15 flex items-center gap-2 text-sm font-semibold text-strong hover:border-pink-500 hover:shadow-[0_0_20px_rgba(236,72,153,0.35)] active:scale-95 transition-all"
       >
-        <LogIn size={16} />
-        <span className="hidden sm:inline">Login</span>
+        <BookOpen size={16} className="text-pink-400" />
+        <span className="hidden sm:inline">Read Blog</span>
       </Link>
     );
   }

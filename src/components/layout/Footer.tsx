@@ -142,7 +142,7 @@ export default function Footer() {
               Full Stack Developer building fast, responsive and beautifully animated web applications with Next.js, TypeScript, React, Node.js and MongoDB. Open to work, freelance projects and collaboration.
             </p>
             <p className="mt-3 text-xs text-slate-500">
-              Name on documents: Lamia Kajal (লামিয়া কাজল) &bull; Birth name: Farhana Shahid (ফারহানা শাহিদ)
+              Other name: Farhana Shahid
             </p>
           </div>
 

@@ -289,12 +289,11 @@ export const projectsData: Project[] = [
     imageSize: [1400, 4958],
     category: "Landing Pages",
     featured: false,
-    // TODO: add the technologies and backend features used in this updated version
     techStack: ["Next.js", "React", "Tailwind CSS"],
     shortDescription:
       "The updated full-stack version of my Lucid SaaS landing page: dark hero, features, device showcase, pricing, testimonials and a contact section with a map.",
     fullDescription:
-      "Lucid is a one-page SaaS landing page rebuilt as a full-stack project. It has a dark hero with phone mock-ups, a feature list, device showcases, a testimonials slider, pricing plans with a most-popular highlight, a contact section with an embedded map, a newsletter signup and a sticky navigation bar. TODO: describe the backend features of this version.",
+      "Lucid is a one-page SaaS landing page rebuilt as a full-stack project. It has a dark hero with phone mock-ups, a feature list, device showcases, a testimonials slider, pricing plans with a most-popular highlight, a contact section with an embedded map, a newsletter signup and a sticky navigation bar.",
     liveLink: "https://lucid-fullstack-landing-page-lamiakajal.vercel.app",
     githubLink: "https://github.com/lamiakajal/lucid-fullstack-landing-page",
     challenges: [

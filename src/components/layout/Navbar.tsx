@@ -59,7 +59,6 @@ const links: NavLink[] = [
     ],
   },
   { id: "projects", label: "Projects" },
-  { id: "blog", label: "Blog", href: "/blog" },
   { id: "contact", label: "Contact" },
 ];
 
