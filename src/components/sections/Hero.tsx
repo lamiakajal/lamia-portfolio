@@ -268,7 +268,7 @@ export default function Hero() {
                 className="hero-reveal text-lg sm:text-2xl font-semibold text-pink-300/90 tracking-wide"
                 style={{ "--d": "400ms" } as React.CSSProperties}
               >
-                Building Scalable Web Architectures & Immersive Interfaces
+                Full-stack developer who ships Next.js + Express apps with auth and payments
               </p>
             </div>
 

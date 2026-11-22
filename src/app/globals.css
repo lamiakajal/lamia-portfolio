@@ -547,6 +547,11 @@
    7. PRELOADER (see Preloader.tsx)
    ========================================================================== */
 
+/* Repeat visitors (within 30 minutes) never see the loading screen (see layout.tsx) */
+html[data-skip-preloader="true"] .preloader {
+  display: none !important;
+}
+
 /* Hero / Navbar entrance animations wait until the preloader curtain opens */
 html[data-preloading="true"] .hero-reveal,
 html[data-preloading="true"] .hero-pop,

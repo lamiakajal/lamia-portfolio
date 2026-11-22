@@ -5,6 +5,9 @@
 //              then a two-part curtain slides away to reveal the site.
 //              The Hero animations are paused (html[data-preloading]) until the curtain opens,
 //              so visitors always see the Hero entrance animation.
+//              REPEAT VISITS: the loading screen is shown once, then hidden for 30 minutes.
+//              A tiny script in layout.tsx decides this before the page paints (no flash)
+//              and marks <html data-skip-preloader="true">; this component then does nothing.
 // ==========================================
 
 "use client";
@@ -32,7 +35,10 @@ export default function Preloader() {
   const [phase, setPhase] = useState<Phase>("loading");
 
   useEffect(() => {
-    // The loading screen shows on every fresh page load (new visit, reload, opening the link)
+    // Visitor was here less than 30 minutes ago: layout.tsx already hid the loading screen
+    if (document.documentElement.dataset.skipPreloader) return;
+
+    // First visit (or 30+ minutes since the last time): show the loading screen
     document.documentElement.dataset.preloading = "true";
     document.body.style.overflow = "hidden"; // lock scroll while loading
 

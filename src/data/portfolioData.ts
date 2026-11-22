@@ -416,10 +416,15 @@ export const techStack: string[] = [
   "Next.js",
   "Tailwind CSS",
   "Node.js",
+  "Express.js",
+  "REST APIs",
   "MongoDB",
   "Mongoose",
   "BetterAuth",
+  "NextAuth",
+  "Stripe",
   "Git & GitHub",
+  "Vercel",
   "AI-Assisted Coding",
 ];
 

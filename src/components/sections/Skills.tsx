@@ -18,6 +18,8 @@ import {
   Brain,
   Bot,
   Monitor,
+  Network,
+  KeyRound,
   type LucideIcon,
 } from "lucide-react";
 // Original brand logos (Simple Icons + Font Awesome via react-icons)
@@ -29,6 +31,9 @@ import {
   SiNextdotjs,
   SiTailwindcss,
   SiNodedotjs,
+  SiExpress,
+  SiStripe,
+  SiVercel,
   SiMongodb,
   SiMongoose,
   SiBetterauth,
@@ -90,12 +95,17 @@ const skills: Skill[] = [
   { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", category: "frontend", text: "Rapid, consistent and responsive styling." },
   // Backend & data
   { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E", category: "backend", text: "Fast, scalable server-side JavaScript." },
+  { name: "Express.js", icon: SiExpress, color: ADAPTIVE, category: "backend", text: "Lightweight REST API servers with clean routing." },
+  { name: "REST APIs", icon: Network, color: "#38BDF8", category: "backend", text: "Well-structured endpoints that front-ends can rely on." },
   { name: "MongoDB", icon: SiMongodb, color: "#47A248", category: "backend", text: "Flexible document database design." },
   { name: "Mongoose", icon: SiMongoose, color: "#E5484D", category: "backend", text: "Schemas, models and validation for MongoDB." },
   { name: "BetterAuth", icon: SiBetterauth, color: ADAPTIVE, category: "backend", text: "Secure authentication and user sessions." },
+  { name: "NextAuth", icon: KeyRound, color: "#A855F7", category: "backend", text: "Sign-in and session management for Next.js apps." },
+  { name: "Stripe", icon: SiStripe, color: "#635BFF", category: "backend", text: "Online payment flows, tested in Stripe test mode." },
   // Tools & AI
   { name: "Git", icon: SiGit, color: "#F05032", category: "tools", text: "Version control, branches and clean history." },
   { name: "GitHub", icon: SiGithub, color: ADAPTIVE, category: "tools", text: "Collaboration, pull requests and code hosting." },
+  { name: "Vercel", icon: SiVercel, color: ADAPTIVE, category: "tools", text: "Fast deployments, previews and hosting for Next.js apps." },
   { name: "AI Mindset & Engineering", icon: Brain, color: "#F472B6", category: "tools", text: "Planning and building with AI as a partner." },
   { name: "AI-Assisted Coding", icon: Bot, color: "#D946EF", category: "tools", text: "Shipping faster while owning the quality." },
 ];
