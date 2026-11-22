@@ -38,7 +38,7 @@ import {
   getSocial,
   techStack,
   siteImages,
-  featuredProjects,
+  projectsData,
   completedCourses,
 } from "@/data/portfolioData";
 
@@ -54,11 +54,18 @@ const outfit = Outfit({
 
 // Animated counters under the bio.
 // The numbers are counted automatically from src/data/portfolioData.ts:
-//   technologies = techStack list, projects = featured projects, courses = completedCourses list.
-// So when you add a project, a technology or a course there, these numbers update by themselves.
+//   technologies = techStack list,
+//   full-stack projects = every project whose category is "Full-Stack Apps",
+//   courses = completedCourses list.
+// So when you add a project (with category: "Full-Stack Apps"), a technology or a course
+// there, these numbers update by themselves.
+const fullStackProjectCount = projectsData.filter(
+  (p) => p.category === "Full-Stack Apps",
+).length;
+
 const stats = [
   { value: techStack.length, suffix: "", label: "Technologies in my stack" },
-  { value: featuredProjects.length, suffix: "", label: "Featured projects" },
+  { value: fullStackProjectCount, suffix: "", label: "Full-stack projects built" },
   {
     value: completedCourses.length,
     suffix: "",
