@@ -8,13 +8,13 @@ Email notification আর reply (ধাপে ধাপে)
   * Contact form-এর অতিথিকে reply        -> তোমার admin Inbox-এর "Contact form" ট্যাব থেকে email-এ যায়
 
 ধাপ A: notification চালু করা (৫ মিনিট)
-  1. https://resend.com খোলো। যে email-এ notification চাও (যেমন lamiakajal@gmail.com) সেটা দিয়ে account খোলো।
+  1. https://resend.com খোলো। যে email-এ notification চাও (যেমন contact@lamiakajal.com) সেটা দিয়ে account খোলো।
   2. বাঁ পাশে API Keys -> Create API Key -> নাম দাও -> কপি করো (একবারই দেখাবে)।
   3. Vercel -> তোমার project -> Settings -> Environment Variables-এ দুটো যোগ করো:
         RESEND_API_KEY = (কপি করা key)
-        CONTACT_TO     = lamiakajal@gmail.com   (ঠিক যে email দিয়ে Resend-এ account খুলেছ সেটাই)
+        CONTACT_TO     = contact@lamiakajal.com   (ঠিক যে email দিয়ে Resend-এ account খুলেছ সেটাই)
   4. Deployments -> সর্বশেষটার পাশে ... -> Redeploy।
-  5. পরীক্ষা: অন্য browser-এ Contact form থেকে নিজেকে একটা message পাঠাও। Gmail-এর Inbox আর Spam দুটোই দেখো।
+  5. পরীক্ষা: অন্য browser-এ Contact form থেকে নিজেকে একটা message পাঠাও। email-এর Inbox আর Spam দুটোই দেখো।
   নিজের কম্পিউটারে পরীক্ষা করতে এই দুটো .env.local-এও দাও, তারপর npm run dev আবার চালাও।
 
 ধাপ B: অন্যদের email-এ reply পাঠানো (domain verify)

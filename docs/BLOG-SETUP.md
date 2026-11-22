@@ -42,7 +42,7 @@ callback `http://localhost:3000/api/auth/callback/google`).
     npm run dev
 
 1. Open http://localhost:3000/login and **sign in with GitHub** (use the GitHub account whose
-   email is lamiakajal@gmail.com, or change `ADMIN_EMAILS`).
+   email is your-admin-email@gmail.com, or change `ADMIN_EMAILS`).
 2. Click your avatar in the navbar -> **Write a post**.
 3. Write something, press **Save post** with status "Published".
 4. Open http://localhost:3000/blog to see it.

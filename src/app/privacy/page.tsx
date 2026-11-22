@@ -31,7 +31,7 @@ export default function PrivacyPage() {
             To understand how the site is used, it records which pages are opened, the country and city (taken from
             the network, not your exact location), the type of device and browser, and which website sent you. A random
             number saved in your browser counts how many different people visit. <strong className="text-strong">No IP address is stored</strong> and
-            no tracking cookies are used. Vercel Analytics also provides anonymous totals. These records are deleted after 90 days.
+            no tracking cookies are used. These records are deleted after 90 days.
           </p>
 
           <h2 className={h2}>If you create an account</h2>

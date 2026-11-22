@@ -5,7 +5,7 @@
 //
 // SETUP (one time, in Vercel -> Project -> Settings -> Environment Variables):
 //   RESEND_API_KEY   your API key from https://resend.com  (free plan is enough)
-//   CONTACT_TO       (optional) where messages are delivered. Default: lamiakajal@gmail.com
+//   CONTACT_TO       (optional) where messages are delivered. Default: the email in contactInfo (contact@lamiakajal.com)
 //   CONTACT_FROM     (optional) sender, e.g. "Portfolio <contact@lamiakajal.com>"
 //                    This needs lamiakajal.com to be verified in Resend.
 //                    Default: "Portfolio <onboarding@resend.dev>" which works for testing

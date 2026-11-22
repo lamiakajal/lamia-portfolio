@@ -23,7 +23,7 @@ Open https://lamiakajal.com/api/health first. It shows (without secrets):
 - `BETTER_AUTH_URL` = `https://lamiakajal.com`
 - `BETTER_AUTH_SECRET`, `MONGODB_URI`, `ADMIN_EMAILS`, `GITHUB_CLIENT_ID/SECRET`, `GOOGLE_CLIENT_ID/SECRET`
 - `ADMIN_EMAILS` must contain EVERY email you log in with (for example
-  `lamiakajal@gmail.com,lamia.kajal@gmail.com`).
+  `your-admin-email@gmail.com,another-email@gmail.com`).
 - After changing variables: Deployments -> Redeploy.
 
 ## MongoDB Atlas

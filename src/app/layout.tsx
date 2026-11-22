@@ -13,7 +13,6 @@ import Preloader from "@/components/ui/Preloader";
 import CursorSpotlight from "@/components/ui/CursorSpotlight";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import { ToastProvider } from "@/components/ui/ToastProvider";
-import { Analytics } from "@vercel/analytics/next";
 import SiteTracker from "@/components/ui/SiteTracker";
 import { contactInfo, siteImages, socialLinks } from "@/data/portfolioData";
 
@@ -36,7 +35,7 @@ const personJsonLd = {
   "@type": "Person",
   name: "Lamia Kajal",
   // other spellings / names of the same person, so searches for any of them find this website
-  alternateName: ["Farhana Shahid", "ফারহানা শাহিদ", "লামিয়া কাজল"],
+  alternateName: "Farhana Shahid",
   jobTitle: "Full Stack Developer",
   url: contactInfo.website,
   image: `${contactInfo.website}${siteImages.hero.src}`,
@@ -52,7 +51,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://lamiakajal.com"),
   title: "Lamia Kajal — Full Stack Developer",
   description:
-    "Portfolio of Lamia Kajal, a Full Stack Developer building modern web applications with React, Next.js, Node.js, TypeScript and MongoDB.",
+    "Portfolio of Lamia Kajal (also known as Farhana Shahid), a Full Stack Developer building modern web applications with React, Next.js, Node.js, TypeScript and MongoDB.",
   keywords: [
     "Full Stack Engineer",
     "Full Stack Developer",
@@ -132,8 +131,7 @@ export default function RootLayout({
           <Footer />
         </div>
         </ToastProvider>
-        {/* Visitor statistics (Vercel Analytics) */}
-        <Analytics />
+        {/* Visitor statistics: own tracker (see /admin/activity) */}
         <SiteTracker />
       </body>
     </html>
