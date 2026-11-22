@@ -44,12 +44,36 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = projectsData.find((p) => p.slug === slug);
   if (!project) return { title: "Project not found" };
+  const title = `${project.title} | Lamia Kajal`;
+  const url = `/projects/${project.slug}`;
+  const images = project.image
+    ? [{ url: project.image, alt: `${project.title} screenshot` }]
+    : undefined;
   return {
-    title: `${project.title} | Lamia Kajal`,
+    title,
     description: project.shortDescription,
+    keywords: [
+      ...project.techStack,
+      project.category,
+      project.title,
+      "Lamia Kajal",
+      "Full Stack Developer",
+      "portfolio project",
+    ],
+    alternates: { canonical: url },
     openGraph: {
-      title: project.title,
+      title,
       description: project.shortDescription,
+      url,
+      type: "article",
+      siteName: "Lamia Kajal Portfolio",
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: project.shortDescription,
+      images: project.image ? [project.image] : undefined,
     },
   };
 }
@@ -66,6 +90,29 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   return (
     <article className="relative w-full pt-6 pb-20 sm:pb-28 overflow-hidden">
+      {/* Helps Google understand this project (rich results) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareSourceCode",
+            name: project.title,
+            description: project.fullDescription,
+            programmingLanguage: project.techStack,
+            codeRepository: project.githubLink,
+            url: `https://lamiakajal.com/projects/${project.slug}`,
+            ...(project.image
+              ? { image: `https://lamiakajal.com${project.image}` }
+              : {}),
+            author: {
+              "@type": "Person",
+              name: "Lamia Kajal",
+              url: "https://lamiakajal.com",
+            },
+          }),
+        }}
+      />
       {/* Ambient background glows */}
       <div className="absolute top-20 right-0 translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-pink-600/10 blur-[130px] pointer-events-none rounded-full animate-pulse-glow" />
       <div className="absolute bottom-40 left-0 -translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-fuchsia-600/10 blur-[130px] pointer-events-none rounded-full animate-pulse-glow" />

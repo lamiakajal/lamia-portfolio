@@ -34,7 +34,13 @@ import {
 import Reveal from "@/components/ui/Reveal";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import Typewriter from "@/components/ui/Typewriter";
-import { getSocial, techStack, siteImages } from "@/data/portfolioData";
+import {
+  getSocial,
+  techStack,
+  siteImages,
+  featuredProjects,
+  completedCourses,
+} from "@/data/portfolioData";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -46,11 +52,18 @@ const outfit = Outfit({
    CONTENT - edit the text here (no need to touch the JSX below)
    ========================================================================== */
 
-// Animated counters under the bio
+// Animated counters under the bio.
+// The numbers are counted automatically from src/data/portfolioData.ts:
+//   technologies = techStack list, projects = featured projects, courses = completedCourses list.
+// So when you add a project, a technology or a course there, these numbers update by themselves.
 const stats = [
-  { value: 12, suffix: "+", label: "Technologies in my stack" },
-  { value: 3, suffix: "+", label: "Featured projects" },
-  { value: 1, suffix: "", label: "Full-stack course completed" },
+  { value: techStack.length, suffix: "", label: "Technologies in my stack" },
+  { value: featuredProjects.length, suffix: "", label: "Featured projects" },
+  {
+    value: completedCourses.length,
+    suffix: "",
+    label: completedCourses.length === 1 ? "Full-stack course completed" : "Courses completed",
+  },
 ];
 
 // Lines typed under the "About Me" heading

@@ -14,6 +14,7 @@
 //   Set  featured: false  on the old project and  featured: true  on the new one.
 //   The old project is NOT deleted: it moves to the "View All Projects" page (/projects).
 //   Home page shows the featured projects in the order they appear in this list.
+//   ORDER: the project at the top of the list is shown first. The home page shows the first 6 featured ones.
 //
 // TEMPLATE (copy this):
 // {
@@ -61,36 +62,38 @@ export interface Project {
 export const projectsData: Project[] = [
   {
     id: "1",
-    slug: "bazar-dor",
-    title: "BazarDor (বাজার দর)",
-    image: "/projects/bazar-dor.webp",
-    imageSize: [1335, 2086],
-    imageSmall: "/projects/bazar-dor-sm.webp",
+    slug: "pizzahub",
+    title: "PizzaHub: Full-Stack Pizza Ordering & Delivery Platform",
+    image: "/projects/pizzahub.webp",
+    imageSmall: "/projects/pizzahub-sm.webp",
+    imageSize: [1400, 6892],
     category: "Full-Stack Apps",
     featured: true,
     techStack: [
-      "Next.js",
+      "Next.js (App Router)",
       "TypeScript",
       "Tailwind CSS",
-      "BetterAuth",
+      "Express.js",
       "MongoDB Atlas",
+      "BetterAuth",
+      "Stripe",
     ],
     shortDescription:
-      "A localized commodity price tracker that brings daily grocery rates from Dhaka's key markets into one clear, Bengali-first interface.",
+      "A full-stack pizza ordering and delivery platform where people browse local pizza shops, pick from menus and order hot, fresh pizza, powered by a dedicated Express.js REST API.",
     fullDescription:
-      "BazarDor makes daily grocery shopping easier by showing transparent market prices. It collects commodity rates from wholesale and retail markets such as Karwan Bazar, Sadar Bazar and Mirpur Green Market, and presents prices, price changes and trends using Bengali numerals and a Bengali calendar date. Visitors can browse categories like rice, lentils, oil, vegetables, fish and meat, sort by price, and see today's biggest risers and fallers in a live ticker. Product detail pages with a cross-market price breakdown are protected, so signing in (email/password, Google or GitHub through BetterAuth) is required, and users can update their profile.",
-    liveLink: "https://bazar-dor-lamiakajal.vercel.app",
-    githubLink: "https://github.com/lamiakajal/bazar-dor",
+      "PizzaHub connects hungry customers with local pizza shops. Visitors explore featured and premium menu items, browse signature pizzas by category (classic, specialty and gourmet, meat lovers, vegetarian), add sides, appetizers, drinks and desserts, and order for delivery in a few taps. Vendors can join the platform and put their menu in front of nearby customers. The interface supports dark and light mode, sign-in works with Google OAuth and BetterAuth, and payments are handled with Stripe (test mode). The client is built with Next.js (App Router), TypeScript and Tailwind CSS, and talks to a separate Express.js REST API backed by a MongoDB Atlas database. The server code is on GitHub at github.com/lamiakajal/pizzahub-server.",
+    liveLink: "https://pizzahub-lamiakajal.vercel.app/",
+    githubLink: "https://github.com/lamiakajal/pizzahub-client",
     challenges: [
-      "Showing prices, units and dates in Bengali numerals everywhere in the interface.",
-      "Sorting prices by their parsed numeric value instead of raw text, so the order is always correct.",
-      "Protecting product pages with middleware and redirecting guests to the sign-in page.",
-      "Combining email/password and Google/GitHub sign-in with BetterAuth and MongoDB.",
+      "Splitting the app into a Next.js client and a separate Express.js REST API that work together smoothly.",
+      "Combining Google OAuth and BetterAuth sign-in with protected routes.",
+      "Adding Stripe test payments to the ordering flow.",
+      "Keeping dark and light themes consistent across every page.",
     ],
     futurePlans: [
-      "Add price history charts for each commodity.",
-      "Send price-drop alerts for favourite items.",
-      "Cover more markets and cities beyond Dhaka.",
+      "Add live order tracking for customers.",
+      "Build a vendor dashboard to manage menus and incoming orders.",
+      "Add ratings and reviews for pizza shops.",
     ],
   },
   {
@@ -122,33 +125,6 @@ export const projectsData: Project[] = [
   },
   {
     id: "3",
-    slug: "codenest-academy",
-    title: "CodeNest Academy: Full-Stack Coding Academy Platform",
-    image: "/projects/codenest-academy.webp",
-    imageSmall: "/projects/codenest-academy-sm.webp",
-    imageSize: [1177, 8000],
-    category: "Full-Stack Apps",
-    featured: true,
-    techStack: ["Next.js 15", "TypeScript", "Tailwind CSS v4", "MongoDB Atlas"],
-    shortDescription:
-      "A production-grade platform for a coding academy: tracks, a 16-week learning path, mentors, student projects, FAQ and enrolment.",
-    fullDescription:
-      "CodeNest Academy is a full-stack website and platform for a coding academy, engineered with Next.js 15, TypeScript, Tailwind CSS v4 and MongoDB Atlas. Visitors compare learning tracks (Frontend Engineering, Full-Stack with Next.js, Backend APIs and DevOps), follow a 16-week path from beginner to hired, meet the mentors, see student projects and graduate stories, read the FAQ and book a campus visit or enrol. The interface is dark, animated and fully responsive, with a technology ticker and clear calls to action on every screen size.",
-    liveLink: "https://codenest-academy-lamiakajal.vercel.app",
-    githubLink: "https://github.com/lamiakajal/codenest-academy",
-    challenges: [
-      "Structuring a long, content-rich landing experience so it stays fast and easy to scan.",
-      "Storing and serving course, enrolment and campus-visit data with MongoDB Atlas.",
-      "Keeping the animated layout polished on phones, tablets and large screens.",
-    ],
-    futurePlans: [
-      "Add student accounts with a progress dashboard.",
-      "Accept online payments for course enrolment.",
-      "Add an admin area to manage batches, mentors and applications.",
-    ],
-  },
-  {
-    id: "4",
     slug: "unitypulse",
     title: "UnityPulse: Civic Action & Community Welfare Hub",
     image: "/projects/unitypulse.webp",
@@ -172,6 +148,33 @@ export const projectsData: Project[] = [
       "Add event reminders by email.",
       "Show events on a map and add volunteer certificates.",
       "Add an impact report page for every organiser.",
+    ],
+  },
+  {
+    id: "4",
+    slug: "codenest-academy",
+    title: "CodeNest Academy: Full-Stack Coding Academy Platform",
+    image: "/projects/codenest-academy.webp",
+    imageSmall: "/projects/codenest-academy-sm.webp",
+    imageSize: [1177, 8000],
+    category: "Full-Stack Apps",
+    featured: true,
+    techStack: ["Next.js 15", "TypeScript", "Tailwind CSS v4", "MongoDB Atlas"],
+    shortDescription:
+      "A production-grade platform for a coding academy: tracks, a 16-week learning path, mentors, student projects, FAQ and enrolment.",
+    fullDescription:
+      "CodeNest Academy is a full-stack website and platform for a coding academy, engineered with Next.js 15, TypeScript, Tailwind CSS v4 and MongoDB Atlas. Visitors compare learning tracks (Frontend Engineering, Full-Stack with Next.js, Backend APIs and DevOps), follow a 16-week path from beginner to hired, meet the mentors, see student projects and graduate stories, read the FAQ and book a campus visit or enrol. The interface is dark, animated and fully responsive, with a technology ticker and clear calls to action on every screen size.",
+    liveLink: "https://codenest-academy-lamiakajal.vercel.app",
+    githubLink: "https://github.com/lamiakajal/codenest-academy",
+    challenges: [
+      "Structuring a long, content-rich landing experience so it stays fast and easy to scan.",
+      "Storing and serving course, enrolment and campus-visit data with MongoDB Atlas.",
+      "Keeping the animated layout polished on phones, tablets and large screens.",
+    ],
+    futurePlans: [
+      "Add student accounts with a progress dashboard.",
+      "Accept online payments for course enrolment.",
+      "Add an admin area to manage batches, mentors and applications.",
     ],
   },
   {
@@ -245,6 +248,40 @@ export const projectsData: Project[] = [
   },
   {
     id: "7",
+    slug: "bazar-dor",
+    title: "BazarDor (বাজার দর)",
+    image: "/projects/bazar-dor.webp",
+    imageSize: [1335, 2086],
+    imageSmall: "/projects/bazar-dor-sm.webp",
+    category: "Full-Stack Apps",
+    featured: false,
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "BetterAuth",
+      "MongoDB Atlas",
+    ],
+    shortDescription:
+      "A localized commodity price tracker that brings daily grocery rates from Dhaka's key markets into one clear, Bengali-first interface.",
+    fullDescription:
+      "BazarDor makes daily grocery shopping easier by showing transparent market prices. It collects commodity rates from wholesale and retail markets such as Karwan Bazar, Sadar Bazar and Mirpur Green Market, and presents prices, price changes and trends using Bengali numerals and a Bengali calendar date. Visitors can browse categories like rice, lentils, oil, vegetables, fish and meat, sort by price, and see today's biggest risers and fallers in a live ticker. Product detail pages with a cross-market price breakdown are protected, so signing in (email/password, Google or GitHub through BetterAuth) is required, and users can update their profile.",
+    liveLink: "https://bazar-dor-lamiakajal.vercel.app",
+    githubLink: "https://github.com/lamiakajal/bazar-dor",
+    challenges: [
+      "Showing prices, units and dates in Bengali numerals everywhere in the interface.",
+      "Sorting prices by their parsed numeric value instead of raw text, so the order is always correct.",
+      "Protecting product pages with middleware and redirecting guests to the sign-in page.",
+      "Combining email/password and Google/GitHub sign-in with BetterAuth and MongoDB.",
+    ],
+    futurePlans: [
+      "Add price history charts for each commodity.",
+      "Send price-drop alerts for favourite items.",
+      "Cover more markets and cities beyond Dhaka.",
+    ],
+  },
+  {
+    id: "8",
     slug: "lucid-fullstack-landing-page",
     title: "Lucid: Full-Stack SaaS Landing Page",
     image: "/projects/lucid-fullstack-landing-page.webp",
@@ -268,7 +305,7 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    id: "8",
+    id: "9",
     slug: "axit-landing-page",
     title: "AXIT: Modern Responsive SaaS Landing Page",
     image: "/projects/axit-landing-page.webp",
@@ -385,6 +422,14 @@ export const techStack: string[] = [
   "BetterAuth",
   "Git & GitHub",
   "AI-Assisted Coding",
+];
+
+/**
+ * Courses you have completed. The "Full-stack course completed" counter in the About
+ * section counts this list automatically. Add one line here when you finish a new course.
+ */
+export const completedCourses: string[] = [
+  "AI-Driven Full Stack Web Engineering (Programming Hero)",
 ];
 
 // ==========================================
