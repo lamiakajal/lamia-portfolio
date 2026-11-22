@@ -1,6 +1,6 @@
 // ==========================================
 // Component: AuthButton (Navbar)
-// Shows a "Read Blog" button for visitors (the Login button is hidden on purpose),
+// Shows a "Blog" button for visitors (the Login button is hidden on purpose),
 // or an avatar menu when signed in. The admin logs in through /login directly.
 // (Write a post / Manage posts for the admin, and Sign out).
 // ==========================================
@@ -156,11 +156,11 @@ export default function AuthButton() {
     return (
       <Link
         href="/blog"
-        aria-label="Read Blog"
+        aria-label="Blog"
         className="h-10 px-3 sm:px-4 rounded-full border border-pink-500/40 bg-linear-to-r from-pink-500/15 to-fuchsia-500/15 flex items-center gap-2 text-sm font-semibold text-strong hover:border-pink-500 hover:shadow-[0_0_20px_rgba(236,72,153,0.35)] active:scale-95 transition-all"
       >
         <BookOpen size={16} className="text-pink-400" />
-        <span className="hidden sm:inline">Read Blog</span>
+        <span className="hidden sm:inline">Blog</span>
       </Link>
     );
   }
