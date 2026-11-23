@@ -452,8 +452,8 @@ export const getSocial = (key: string): string =>
 
 /**
  * Lighthouse / PageSpeed scores shown in the "Quality & Activity" section on the home page.
- * Leave it as `null` to hide the scores. When you have real numbers from
- * https://pagespeed.web.dev, fill them in (0 to 100) and the section shows them automatically.
+ * Put one entry per device (0 to 100). An empty list `[]` hides the scores card.
+ * Measure again at https://pagespeed.web.dev after big changes and update the numbers here.
  */
 export interface LighthouseReport {
   performance: number;
@@ -461,12 +461,27 @@ export interface LighthouseReport {
   bestPractices: number;
   seo: number;
   device: "Mobile" | "Desktop";
-  /** e.g. "Nov 2026" */
+  /** e.g. "Nov 23, 2026" */
   checkedOn: string;
-  /** Optional link to the public report */
-  reportUrl?: string;
 }
-export const lighthouseReport: LighthouseReport | null = null;
+export const lighthouseReports: LighthouseReport[] = [
+  {
+    device: "Mobile",
+    performance: 79,
+    accessibility: 91,
+    bestPractices: 100,
+    seo: 100,
+    checkedOn: "Nov 23, 2026",
+  },
+  {
+    device: "Desktop",
+    performance: 86,
+    accessibility: 95,
+    bestPractices: 100,
+    seo: 100,
+    checkedOn: "Nov 23, 2026",
+  },
+];
 
 export const contactInfo = {
   email: "contact@lamiakajal.com",

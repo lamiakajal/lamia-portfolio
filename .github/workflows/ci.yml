@@ -1,0 +1,35 @@
+# ==========================================
+# CI: runs on every push and pull request.
+# It checks that the code passes lint and that the site builds.
+# (Needs no secrets: the build works without the database.)
+# ==========================================
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+        env:
+          # Dummy values, only so the build can run (the real ones live in Vercel)
+          BETTER_AUTH_SECRET: ci-build-secret-not-used-in-production-0123456789
+          BETTER_AUTH_URL: http://localhost:3000

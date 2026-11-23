@@ -220,8 +220,8 @@ export default async function AdminDashboardPage() {
 
             <p className="text-xs text-slate-500 leading-relaxed">
               These numbers cover registered members and blog readers. To see
-              ALL website visitors (countries, devices, pages), open "Visitor
-              activity" from your avatar menu.
+              ALL website visitors (countries, devices, pages), open
+              Visitor activity from your avatar menu.
             </p>
           </>
         )}
