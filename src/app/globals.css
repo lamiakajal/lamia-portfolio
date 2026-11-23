@@ -1,22 +1,11 @@
 @import "tailwindcss";
 
-/* ==========================================================================
-   1. EXTRA BREAKPOINTS (Tailwind v4)
-   Adds prefixes for very small phones / foldables and for 2K / 4K screens:
-   xs: >=360px | 3xl: >=1920px (Full HD+) | 4xl: >=2560px (2K / 4K)
-   Example usage: className="text-sm xs:text-base 3xl:text-lg"
-   ========================================================================== */
 @theme {
   --breakpoint-xs: 22.5rem;
   --breakpoint-3xl: 120rem;
   --breakpoint-4xl: 160rem;
 }
 
-/* ==========================================================================
-   2. THEME TOKENS
-   Dark mode is the DEFAULT. Light mode is applied when <html data-theme="light">
-   (toggled by the ThemeToggle button in the Navbar and saved in localStorage).
-   ========================================================================== */
 :root {
   color-scheme: dark;
 
@@ -35,8 +24,6 @@
   --scroll-track: #05010a;
   --spotlight: rgba(236, 72, 153, 0.16);
 
-  /* Accessibility: the default slate-500 is slightly too dim on the dark background
-     (contrast 4.3:1). This lighter value reaches 5.7:1 (WCAG AA needs 4.5:1). */
   --color-slate-500: #7a889f;
 }
 
@@ -58,13 +45,10 @@
   --scroll-track: #fdf6fb;
   --spotlight: rgba(219, 39, 119, 0.13);
 
-  /* Re-map Tailwind palette tokens so existing classes (text-slate-300,
-     text-pink-300 ...) automatically become readable on a light background */
   --color-slate-100: #1f1830;
   --color-slate-200: #2b2340;
   --color-slate-300: #453d5c;
   --color-slate-400: #655d7c;
-  /* was #85809a (contrast 3.6:1, too faint); #6b6585 reaches 5.2:1 on the light background */
   --color-slate-500: #6b6585;
   --color-pink-200: #be185d;
   --color-pink-300: #a21a58;
@@ -72,7 +56,6 @@
   --color-fuchsia-400: #c026d3;
 }
 
-/* Semantic utilities (work with hover:/md: variants) */
 @utility bg-page {
   background-color: var(--bg);
 }
@@ -104,8 +87,6 @@
   color: var(--fg-strong);
 }
 
-/* Light-mode fix for translucent white surfaces used in older components.
-   :where() keeps specificity low so hover: variants still win. */
 @layer utilities {
   :where([data-theme="light"]) .bg-white\/5 {
     background-color: var(--card);
@@ -117,15 +98,12 @@
   }
 }
 
-/* ==========================================================================
-   3. BASE STYLES
-   ========================================================================== */
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* fixed Navbar should not cover section titles */
+    scroll-padding-top: 5rem;
     max-width: 100%;
-    overflow-x: clip; /* prevents sideways scroll from glows / blur / translate */
+    overflow-x: clip;
     -webkit-text-size-adjust: 100%;
     scrollbar-width: thin;
     scrollbar-color: rgba(236, 72, 153, 0.4) var(--scroll-track);
@@ -136,7 +114,7 @@
     color: var(--color-slate-100);
     font-family: "Plus Jakarta Sans", sans-serif;
     max-width: 100%;
-    overflow-x: clip; /* "clip" keeps sticky working (no scroll container) */
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -145,13 +123,11 @@
       color 0.4s ease;
   }
 
-  /* Brand text selection */
   ::selection {
     background: rgba(236, 72, 153, 0.35);
     color: var(--fg-strong);
   }
 
-  /* Visible keyboard focus everywhere */
   :focus-visible {
     outline: 2px solid #f472b6;
     outline-offset: 3px;
@@ -165,7 +141,6 @@
   }
 }
 
-/* Custom scrollbar (WebKit) */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -180,7 +155,6 @@
   background: rgba(236, 72, 153, 0.6);
 }
 
-/* Square grid pattern (same look as the Hero) - used on the whole website */
 .bg-pro-grid {
   background-size: 40px 40px;
   background-image:
@@ -188,74 +162,36 @@
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
 }
 
-/* ==========================================================================
-   4. RESPONSIVE BREAKPOINTS (Bootstrap-style device ranges)
-   Fill these blocks with device-specific tweaks. Tailwind prefixes
-   (sm: md: lg: xl: 2xl: 3xl: 4xl:) are preferred inside components; these
-   blocks are for global / layout-wide adjustments.
-   ========================================================================== */
-
-/* Tiny devices (foldables closed, small phones, less than 360px) */
 @media (max-width: 359.98px) {
   html {
-    font-size: 93.75%; /* 15px base so nothing overflows on 280px-320px screens */
+    font-size: 93.75%;
   }
 }
 
-/* Extra small devices (portrait phones, less than 576px) */
-@media (max-width: 575.98px) {
-}
-
-/* Small devices (landscape phones, 576px and up) */
-@media (min-width: 576px) and (max-width: 767.98px) {
-}
-
-/* Medium devices (tablets, 768px and up) */
-@media (min-width: 768px) and (max-width: 991.98px) {
-}
-
-/* Large devices (desktops, 992px and up) */
-@media (min-width: 992px) and (max-width: 1199.98px) {
-}
-
-/* Extra large devices (large desktops, 1200px and up) */
-@media (min-width: 1200px) and (max-width: 1399.98px) {
-}
-
-/* Extra extra large devices (large desktops, 1400px and up) */
-@media (min-width: 1400px) {
-}
-
-/* Full HD+ monitors (1920px and up): widen the shared container a little */
 @media (min-width: 1920px) {
   :root {
-    --container-6xl: 76rem; /* max-w-6xl becomes 1216px */
+    --container-6xl: 76rem;
   }
   html {
     font-size: 106.25%;
   }
 }
 
-/* 2K / 4K monitors and TVs (2560px and up): scale the whole UI up */
 @media (min-width: 2560px) {
   :root {
-    --container-6xl: 92rem; /* max-w-6xl becomes ~1472px */
+    --container-6xl: 92rem;
   }
   html {
     font-size: 125%;
   }
 }
 
-/* Short landscape screens (phones turned sideways, small foldables) */
 @media (max-height: 500px) and (orientation: landscape) {
   html {
     scroll-padding-top: 4rem;
   }
 }
 
-/* ==========================================================================
-   5. SHARED ANIMATIONS
-   ========================================================================== */
 @keyframes floatOrb {
   0%,
   100% {
@@ -312,16 +248,11 @@
 .animate-fadeIn {
   animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-/* Reusable animated gradient text: add with bg-linear-to-r + bg-clip-text */
 .animate-gradient-flow {
   background-size: 200% auto;
   animation: gradientFlow 6s linear infinite;
 }
 
-/* --------------------------------------------------------------------------
-   Scroll reveal (used by <Reveal />): animates in when the element enters the
-   viewport and animates again every time the user scrolls back to it.
-   -------------------------------------------------------------------------- */
 .reveal {
   opacity: 0;
   transition:
@@ -347,13 +278,9 @@
 .reveal[data-visible="true"] {
   opacity: 1;
   transform: none;
-  /* The stagger delay applies only when appearing, not when hiding again */
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-/* --------------------------------------------------------------------------
-   About section animations
-   -------------------------------------------------------------------------- */
 @keyframes floatY {
   0%,
   100% {
@@ -370,16 +297,19 @@
 
 @keyframes marquee {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 32s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  animation: marquee 28s linear infinite;
 }
 .marquee-wrap:hover .marquee-track {
   animation-play-state: paused;
@@ -417,7 +347,6 @@
   animation: caretBlink 1s steps(1) infinite;
 }
 
-/* Timeline line draws itself from top to bottom when the block is visible */
 .tl-line {
   transform: scaleY(0);
   transform-origin: top;
@@ -427,7 +356,6 @@
   transform: scaleY(1);
 }
 
-/* Glare that follows the cursor on tilt cards */
 .tilt-glare {
   background: radial-gradient(
     380px circle at var(--gx, 50%) var(--gy, 50%),
@@ -441,7 +369,6 @@
   opacity: 1;
 }
 
-/* Gradient border that glows on hover (cards) */
 .glow-card {
   position: relative;
   transition:
@@ -455,10 +382,6 @@
   box-shadow: 0 18px 40px -18px rgba(236, 72, 153, 0.45);
 }
 
-/* Reduced-motion devices (e.g. phones with "Remove animations" / battery saver):
-   the gentle loop animations keep running on purpose, because the site design relies
-   on them. Only the big travelling effects are simplified: scroll reveals become a
-   soft fade and the fast marquee stops. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -476,11 +399,6 @@
   }
 }
 
-/* ==========================================================================
-   6. SITE-WIDE EFFECTS (cursor spotlight, click ripple, scroll-to-top, typewriter)
-   ========================================================================== */
-
-/* Pink spotlight that follows the mouse / finger (see CursorSpotlight.tsx) */
 .cursor-spotlight {
   width: min(560px, 130vw);
   height: min(560px, 130vw);
@@ -491,7 +409,6 @@
   will-change: transform, opacity;
 }
 
-/* Expanding ring on click / tap */
 @keyframes tapRipple {
   from {
     transform: translate(-50%, -50%) scale(0.2);
@@ -518,7 +435,6 @@
   animation: tapRipple 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Arrow in the scroll-to-top button gently bounces */
 @keyframes scrollTopBounce {
   0%,
   100% {
@@ -532,7 +448,6 @@
   animation: scrollTopBounce 1.6s ease-in-out infinite;
 }
 
-/* Blinking typewriter cursor */
 @keyframes blink {
   50% {
     opacity: 0;
@@ -548,16 +463,10 @@
   animation: blink 0.9s steps(1) infinite;
 }
 
-/* ==========================================================================
-   7. PRELOADER (see Preloader.tsx)
-   ========================================================================== */
-
-/* Repeat visitors (within 30 minutes) never see the loading screen (see layout.tsx) */
 html[data-skip-preloader="true"] .preloader {
   display: none !important;
 }
 
-/* Hero / Navbar entrance animations wait until the preloader curtain opens */
 html[data-preloading="true"] .hero-reveal,
 html[data-preloading="true"] .hero-pop,
 html[data-preloading="true"] .nav-drop {
@@ -659,7 +568,6 @@ html[data-preloading="true"] .nav-drop {
   }
 }
 
-/* Skills cards: staggered pop-in (replays when the tab changes) */
 @keyframes skillPop {
   from {
     opacity: 0;
@@ -676,13 +584,6 @@ html[data-preloading="true"] .nav-drop {
   animation-delay: calc(var(--i, 0) * 60ms);
 }
 
-/* ==========================================================================
-   8. LOOPING (CONTINUOUS) ANIMATIONS - used in every section
-   They use the `translate` / `scale` CSS properties or pseudo elements, so they
-   never fight with hover transforms (which use `transform`).
-   ========================================================================== */
-
-/* Cards gently float up and down (set --bob-delay / --bob-dur inline for variety) */
 @keyframes bobTranslate {
   0%,
   100% {
@@ -697,7 +598,6 @@ html[data-preloading="true"] .nav-drop {
   animation-delay: var(--bob-delay, 0s);
 }
 
-/* Icons softly breathe */
 @keyframes iconBreathe {
   0%,
   100% {
@@ -712,7 +612,6 @@ html[data-preloading="true"] .nav-drop {
   animation-delay: var(--bob-delay, 0s);
 }
 
-/* Expanding ring around timeline dots */
 @keyframes ringPulse {
   0% {
     transform: scale(1);
@@ -733,7 +632,6 @@ html[data-preloading="true"] .nav-drop {
   pointer-events: none;
 }
 
-/* A glowing light that travels down a timeline line, again and again */
 @keyframes tlTravel {
   0% {
     top: 0;
@@ -762,7 +660,6 @@ html[data-preloading="true"] .nav-drop {
   animation: tlTravel 5.5s ease-in-out infinite;
 }
 
-/* Rotating gradient border (modern browsers; falls back to a normal border) */
 @property --angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -798,7 +695,6 @@ html[data-preloading="true"] .nav-drop {
   pointer-events: none;
 }
 
-/* Soft pulsing glow on the active tab / highlighted cards */
 @keyframes softGlow {
   0%,
   100% {
@@ -812,16 +708,12 @@ html[data-preloading="true"] .nav-drop {
   animation: softGlow 3s ease-in-out infinite;
 }
 
-/* Pause a card's hover-affected loop while the mouse is over it (mouse devices only,
-   so touch screens never get stuck in a paused state after a tap) */
 @media (hover: hover) {
   .loop-bob:hover {
     animation-play-state: paused;
   }
 }
 
-/* Save battery / GPU: loops pause while their section is outside the screen
-   and resume automatically when it scrolls back into view */
 .reveal:not([data-visible="true"]) .loop-bob,
 .reveal:not([data-visible="true"]) .icon-breathe,
 .reveal:not([data-visible="true"]) .tl-pulse,
@@ -831,9 +723,6 @@ html[data-preloading="true"] .nav-drop {
   animation-play-state: paused;
 }
 
-/* Phones & touch screens: smaller float distance, and NO static pink glow blobs.
-   The pink light only appears where you touch / while you scroll (CursorSpotlight),
-   exactly like the mouse spotlight on a computer. This also makes the page lighter. */
 @media (max-width: 767.98px), (hover: none) and (pointer: coarse) {
   .loop-bob {
     --bob-amp: -5px;
@@ -847,8 +736,6 @@ html[data-preloading="true"] .nav-drop {
   }
 }
 
-/* Project screenshots: the image scrolls top -> bottom -> top inside its browser frame.
-   `100cqh` = height of .shot-frame; `min(0px, ...)` keeps short images still. */
 .shot-frame {
   container-type: size;
 }
@@ -874,9 +761,6 @@ html[data-preloading="true"] .nav-drop {
   animation-play-state: paused;
 }
 
-/* ==========================================================================
-   9. BLOG ARTICLE TEXT (used by .prose-blog on /blog/[slug] and the editor preview)
-   ========================================================================== */
 .prose-blog {
   color: var(--color-slate-300);
   font-size: 1.0625rem;
@@ -969,9 +853,6 @@ html[data-preloading="true"] .nav-drop {
   margin: 2rem 0;
 }
 
-/* ==========================================================================
-   10. TOAST NOTIFICATIONS (see ToastProvider.tsx)
-   ========================================================================== */
 @keyframes toastIn {
   0% {
     opacity: 0;
@@ -1050,8 +931,6 @@ html[data-preloading="true"] .nav-drop {
   }
 }
 
-/* Speed: big blurred glows are expensive to paint, so use a smaller blur radius (looks the same
-   because the glows are very faint) and let the GPU animate them. */
 .blur-\[100px\],
 .blur-\[120px\],
 .blur-\[130px\],
@@ -1065,7 +944,6 @@ html[data-preloading="true"] .nav-drop {
   will-change: transform, opacity;
 }
 
-/* Emoji bounce when you pick a reaction */
 @keyframes reactPop {
   0% {
     transform: scale(1) rotate(0deg);
@@ -1084,10 +962,6 @@ html[data-preloading="true"] .nav-drop {
   animation: reactPop 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ==========================================================================
-   FORCE-DARK: a section that stays in the DARK theme even when the site is in light mode.
-   Add the class "force-dark" to any wrapper; everything inside uses the dark colours.
-   ========================================================================== */
 .force-dark {
   color-scheme: dark;
   color: #e2e8f0;
@@ -1106,12 +980,6 @@ html[data-preloading="true"] .nav-drop {
   --color-fuchsia-400: #e879f9;
 }
 
-/* ==========================================================================
-   SNAKE (GitHub graph in the "Quality & Activity" section, see Proof.tsx)
-   The snake is moved by src/components/ui/ContributionSnake.tsx (random hunting).
-   - .snake-cell        : a coloured contribution square
-   - .snake-cell.eaten  : the square after the snake ate it (small and dim); it grows back later
-   ========================================================================== */
 .snake-group {
   filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.6));
   transition: opacity 0.4s ease;
@@ -1133,8 +1001,6 @@ html[data-preloading="true"] .nav-drop {
   }
 }
 
-/* Services band (ServicesMarquee.tsx): for visitors who asked for reduced motion it stops
-   moving and shows the words once, centred and wrapped */
 @media (prefers-reduced-motion: reduce) {
   .service-marquee .marquee-track {
     width: auto;
