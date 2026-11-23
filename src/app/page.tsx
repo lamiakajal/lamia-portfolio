@@ -11,6 +11,7 @@ import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
 const Education = dynamic(() => import("@/components/sections/Qualification"));
 const Projects = dynamic(() => import("@/components/sections/Projects"));
+const Proof = dynamic(() => import("@/components/sections/Proof"));
 const Testimonials = dynamic(
   () => import("@/components/sections/Testimonials"),
 );
@@ -31,6 +32,9 @@ export default function Home() {
 
       {/* Projects Section */}
       <Projects />
+
+      {/* Proof of work: Lighthouse scores + GitHub graph */}
+      <Proof />
 
       {/* Contact Section */}
       {/* Client Reviews */}

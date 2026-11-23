@@ -23,6 +23,7 @@ import {
 import { SiGithub } from "react-icons/si";
 import Reveal from "@/components/ui/Reveal";
 import ProjectCover from "@/components/ui/ProjectCover";
+import CaseStudy from "@/components/ui/CaseStudy";
 import { projectsData } from "@/data/portfolioData";
 
 const outfit = Outfit({
@@ -203,6 +204,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </p>
               </section>
             </Reveal>
+
+            {project.caseStudy && <CaseStudy data={project.caseStudy} />}
 
             <section>
               <Reveal direction="left">

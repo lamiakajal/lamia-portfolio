@@ -14,7 +14,12 @@ import CursorSpotlight from "@/components/ui/CursorSpotlight";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import SiteTracker from "@/components/ui/SiteTracker";
-import { contactInfo, siteImages, socialLinks } from "@/data/portfolioData";
+import {
+  contactInfo,
+  siteImages,
+  socialLinks,
+  techStack,
+} from "@/data/portfolioData";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -37,6 +42,8 @@ const personJsonLd = {
   // other spellings / names of the same person, so searches for any of them find this website
   alternateName: "Farhana Shahid",
   jobTitle: "Full Stack Developer",
+  // topics she works with (from the techStack list in portfolioData.ts)
+  knowsAbout: techStack,
   url: contactInfo.website,
   image: `${contactInfo.website}${siteImages.hero.src}`,
   email: `mailto:${contactInfo.email}`,
@@ -49,9 +56,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   twitter: { card: "summary_large_image" },
   metadataBase: new URL("https://lamiakajal.com"),
-  title: "Lamia Kajal — Full Stack Developer",
+  title: "Lamia Kajal | Full Stack Developer (Next.js, Node.js, TypeScript)",
   description:
-    "Portfolio of Lamia Kajal (also known as Farhana Shahid), a Full Stack Developer building modern web applications with React, Next.js, Node.js, TypeScript and MongoDB.",
+    "Full-stack developer Lamia Kajal (Farhana Shahid) builds Next.js, Node.js and MongoDB apps with auth and payments. Open to remote roles and freelance work.",
   keywords: [
     "Full Stack Engineer",
     "Full Stack Developer",
@@ -61,6 +68,12 @@ export const metadata: Metadata = {
     "Lamia Kajal",
     "Farhana Shahid",
     "Web Developer Portfolio",
+    "Remote Full Stack Developer",
+    "Freelance Full Stack Developer",
+    "MERN Stack Developer",
+    "TypeScript Developer",
+    "Express.js",
+    "MongoDB",
   ],
   authors: [{ name: "Lamia Kajal" }],
   icons: {
@@ -69,7 +82,7 @@ export const metadata: Metadata = {
     apple: "/icon.svg",
   },
   openGraph: {
-    title: "Lamia Kajal — Full Stack Developer",
+    title: "Lamia Kajal | Full Stack Developer (Next.js, Node.js, TypeScript)",
     description:
       "Explore full-stack web applications, interactive UI work and project case studies by Lamia Kajal.",
     url: "https://lamiakajal.com",

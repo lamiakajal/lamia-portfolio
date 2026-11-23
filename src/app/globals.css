@@ -34,6 +34,10 @@
   --grid-line: rgba(255, 255, 255, 0.03);
   --scroll-track: #05010a;
   --spotlight: rgba(236, 72, 153, 0.16);
+
+  /* Accessibility: the default slate-500 is slightly too dim on the dark background
+     (contrast 4.3:1). This lighter value reaches 5.7:1 (WCAG AA needs 4.5:1). */
+  --color-slate-500: #7a889f;
 }
 
 [data-theme="light"] {
@@ -60,7 +64,8 @@
   --color-slate-200: #2b2340;
   --color-slate-300: #453d5c;
   --color-slate-400: #655d7c;
-  --color-slate-500: #85809a;
+  /* was #85809a (contrast 3.6:1, too faint); #6b6585 reaches 5.2:1 on the light background */
+  --color-slate-500: #6b6585;
   --color-pink-200: #be185d;
   --color-pink-300: #a21a58;
   --color-pink-400: #db2777;

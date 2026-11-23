@@ -9,7 +9,7 @@
 
 import React, { useRef } from "react";
 import Image from "next/image";
-import { Download, ChevronDown } from "lucide-react";
+import { Download, ChevronDown, Mail } from "lucide-react";
 import { Outfit } from "next/font/google";
 import { getSocial, siteImages } from "@/data/portfolioData";
 import {
@@ -251,7 +251,7 @@ export default function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
               </span>
-              <span>Full Stack Developer</span>
+              <span>Open to remote roles &amp; freelance work worldwide</span>
             </div>
 
             <div className="space-y-2 sm:space-y-3">
@@ -305,6 +305,17 @@ export default function Hero() {
                 <Download
                   size={16}
                   className="relative z-10 transition-transform duration-300 group-hover:translate-y-0.5"
+                />
+              </a>
+
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-pink-500/50 bg-pink-500/10 text-strong font-semibold text-sm hover:bg-pink-500/20 hover:scale-105 active:scale-95 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-300"
+              >
+                <span>Contact Me</span>
+                <Mail
+                  size={16}
+                  className="text-pink-400 transition-transform duration-300 group-hover:translate-x-0.5"
                 />
               </a>
 

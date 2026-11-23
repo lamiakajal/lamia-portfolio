@@ -37,6 +37,29 @@
 // NOTE: "challenges" and "futurePlans" below are DRAFTS written from each README's
 // feature list. Please edit them so they describe what really happened.
 // ==========================================
+/**
+ * Optional "case study" shown on a project page. Every field is optional: only the fields you
+ * fill in are shown, so you can add them one at a time.
+ */
+export interface CaseStudy {
+  /** Your part in the project, e.g. "Solo full-stack developer" */
+  role?: string;
+  /** How long it took, e.g. "4 weeks" */
+  duration?: string;
+  /** The problem the project solves */
+  problem?: string;
+  /** How the project solves it */
+  solution?: string;
+  /** Simple architecture diagram. `flow` is drawn left to right with arrows between the boxes. */
+  architecture?: { flow: string[]; services?: string[] };
+  /** Extra screenshots. Put the files in /public/projects/ (webp is best) */
+  gallery?: { src: string; alt: string; width: number; height: number }[];
+  /** Link to a short demo video (YouTube, Loom ...) */
+  videoUrl?: string;
+  /** A read-only demo account so visitors can try the admin or user area */
+  demoLogin?: { label: string; email: string; password: string; note?: string };
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -57,6 +80,8 @@ export interface Project {
   githubLink: string;
   challenges: string[];
   futurePlans: string[];
+  /** Optional deeper write-up shown on the project page (see CaseStudy above) */
+  caseStudy?: CaseStudy;
 }
 
 export const projectsData: Project[] = [
@@ -95,6 +120,16 @@ export const projectsData: Project[] = [
       "Build a vendor dashboard to manage menus and incoming orders.",
       "Add ratings and reviews for pizza shops.",
     ],
+    caseStudy: {
+      problem:
+        "Local pizza shops often have no simple way to sell online, and customers have to jump between menus, phone calls and delivery apps just to order.",
+      solution:
+        "One platform where shops publish their menus and customers browse by category, order for delivery and pay securely. A Next.js client sits on top of a dedicated Express.js REST API and a MongoDB Atlas database.",
+      architecture: {
+        flow: ["Browser", "Next.js client (App Router)", "Express.js REST API", "MongoDB Atlas"],
+        services: ["BetterAuth + Google OAuth sign-in", "Stripe test payments"],
+      },
+    },
   },
   {
     id: "2",
@@ -122,6 +157,16 @@ export const projectsData: Project[] = [
       "Send order status updates by SMS or WhatsApp.",
       "Add smarter product search and filters.",
     ],
+    caseStudy: {
+      problem:
+        "A small food business needs to sell raw honey, nuts and dry fruits online and run its daily orders without a developer on call.",
+      solution:
+        "A fast storefront with Cash on Delivery, plus a no-code admin panel where the owner manages products, stock, orders, coupons, reviews, reward coins and courier tracking.",
+      architecture: {
+        flow: ["Browser", "Next.js 16 app (storefront + admin panel)", "MongoDB"],
+        services: ["NextAuth accounts and protected pages", "Courier tracking"],
+      },
+    },
   },
   {
     id: "3",
@@ -149,6 +194,16 @@ export const projectsData: Project[] = [
       "Show events on a map and add volunteer certificates.",
       "Add an impact report page for every organiser.",
     ],
+    caseStudy: {
+      problem:
+        "Community drives such as winter clothes distribution, health camps, tree plantation and book donations are hard to discover, and organisers need an easy way to publish them and gather volunteers.",
+      solution:
+        "A platform where visitors search, filter and join events in one click, and organisers publish and manage drives from their own protected workspace.",
+      architecture: {
+        flow: ["Browser", "Next.js 15 client", "Express + TypeScript REST API", "MongoDB Atlas"],
+        services: ["JWT authentication", "Google and GitHub OAuth"],
+      },
+    },
   },
   {
     id: "4",
@@ -394,6 +449,24 @@ export const socialLinks: SocialLink[] = [
 /** Quick lookup helper: getSocial("github") -> "https://github.com/lamiakajal" */
 export const getSocial = (key: string): string =>
   socialLinks.find((s) => s.key === key)?.href ?? "#";
+
+/**
+ * Lighthouse / PageSpeed scores shown in the "Quality & Activity" section on the home page.
+ * Leave it as `null` to hide the scores. When you have real numbers from
+ * https://pagespeed.web.dev, fill them in (0 to 100) and the section shows them automatically.
+ */
+export interface LighthouseReport {
+  performance: number;
+  accessibility: number;
+  bestPractices: number;
+  seo: number;
+  device: "Mobile" | "Desktop";
+  /** e.g. "Nov 2026" */
+  checkedOn: string;
+  /** Optional link to the public report */
+  reportUrl?: string;
+}
+export const lighthouseReport: LighthouseReport | null = null;
 
 export const contactInfo = {
   email: "contact@lamiakajal.com",
