@@ -1085,34 +1085,41 @@ html[data-preloading="true"] .nav-drop {
 }
 
 /* ==========================================================================
+   FORCE-DARK: a section that stays in the DARK theme even when the site is in light mode.
+   Add the class "force-dark" to any wrapper; everything inside uses the dark colours.
+   ========================================================================== */
+.force-dark {
+  color-scheme: dark;
+  color: #e2e8f0;
+  --fg-strong: #ffffff;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-hover: rgba(236, 72, 153, 0.06);
+  --line: rgba(255, 255, 255, 0.1);
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #7a889f;
+  --color-pink-200: #fbcfe8;
+  --color-pink-300: #f9a8d4;
+  --color-pink-400: #f472b6;
+  --color-fuchsia-400: #e879f9;
+}
+
+/* ==========================================================================
    SNAKE (GitHub graph in the "Quality & Activity" section, see Proof.tsx)
-   - .snake-seg  : one piece of the snake; it follows --snake-path forever
+   - the snake itself moves with SVG animateMotion (set in Proof.tsx)
    - .snake-cell : one contribution square; it shrinks and dims when the snake passes,
                    then grows back a few seconds later
    Change the speed with LOOP_SECONDS in Proof.tsx.
    ========================================================================== */
-.snake-seg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: 4px;
-  offset-path: var(--snake-path);
-  offset-rotate: 0deg;
-  animation: snake-run var(--loop) linear infinite;
-  animation-delay: calc(var(--k) * var(--step) * 1.1);
-  box-shadow: 0 0 8px rgba(236, 72, 153, 0.45);
-  pointer-events: none;
+.snake-svg {
+  filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.6));
 }
 .snake-cell {
+  transform-box: fill-box;
+  transform-origin: center;
   animation: snake-eat var(--loop) linear infinite;
-}
-@keyframes snake-run {
-  from {
-    offset-distance: 0%;
-  }
-  to {
-    offset-distance: 100%;
-  }
 }
 @keyframes snake-eat {
   0% {
@@ -1137,7 +1144,7 @@ html[data-preloading="true"] .nav-drop {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .snake-seg {
+  .snake-svg {
     display: none;
   }
   .snake-cell {
