@@ -73,14 +73,6 @@ export const achievements: Achievement[] = [
     verifyUrl: "https://learningbangladesh.com/verify-certificate/LB-2026-2356",
   },
   {
-    title: "WordPress & eCommerce (Course 318)",
-    issuer: "Codemanbd",
-    date: "2025",
-    category: "Development",
-    image: "/certificates/codemanbd-wordpress-ecommerce.webp",
-    imageSmall: "/certificates/codemanbd-wordpress-ecommerce-sm.webp",
-  },
-  {
     title: "UI/UX Design (Batch SSB_599)",
     issuer: "Shikhbe Shobai",
     date: "May 2024",
@@ -95,5 +87,13 @@ export const achievements: Achievement[] = [
     category: "Design",
     image: "/certificates/shikhbe-shobai-graphic-ui-design.webp",
     imageSmall: "/certificates/shikhbe-shobai-graphic-ui-design-sm.webp",
+  },
+  {
+    title: "WordPress & eCommerce (Course 318)",
+    issuer: "Codemanbd",
+    date: "2025",
+    category: "Development",
+    image: "/certificates/codemanbd-wordpress-ecommerce.webp",
+    imageSmall: "/certificates/codemanbd-wordpress-ecommerce-sm.webp",
   },
 ];

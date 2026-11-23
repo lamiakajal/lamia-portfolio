@@ -7,7 +7,8 @@
 //                 "eats" the squares (each activity level has its own colour). It sits in a
 //                 full-width DARK band (also in light mode) so the colours stand out.
 //                 It is drawn as an SVG, so it scales to any screen width (on small phones it
-//                 scrolls sideways instead of getting tiny).
+//                 scrolls sideways instead of getting tiny). The snake's random hunting
+//                 movement is in src/components/ui/ContributionSnake.tsx.
 //                 Data is read on the server (src/lib/githubContributions.ts); if it cannot be
 //                 loaded, the graph card is simply hidden.
 //              The snake's CSS lives in src/app/globals.css (search "snake").
@@ -19,6 +20,7 @@ import { Outfit } from "next/font/google";
 import { Activity, ExternalLink, Gauge } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import Reveal from "@/components/ui/Reveal";
+import ContributionSnake from "@/components/ui/ContributionSnake";
 import { getSocial, lighthouseReports } from "@/data/portfolioData";
 import { getContributions } from "@/lib/githubContributions";
 
@@ -30,11 +32,10 @@ const outfit = Outfit({
 
 const GITHUB_USER = "lamiakajal";
 
-// Graph size (SVG units, the picture scales to the screen) and speed
+// Graph size (SVG units, the picture scales to the screen)
 const CELL = 20;
 const GAP = 5;
 const PITCH = CELL + GAP;
-const LOOP_SECONDS = 50; // how long the snake needs for one full trip
 
 // Colour of each activity level (0 = no activity ... 4 = very active)
 const LEVEL_COLORS = [
@@ -54,8 +55,6 @@ const SNAKE = [
   { color: "#6366f1", size: 15 },
   { color: "#38bdf8", size: 13 },
 ];
-// Each body piece follows the one in front of it by this many squares
-const SNAKE_GAP = 1.1;
 
 // Same colours Google Lighthouse uses
 function scoreColor(score: number) {
@@ -115,34 +114,23 @@ export default async function Proof() {
     const firstDow = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
     const cells = [...Array<null>(firstDow).fill(null), ...days];
     const cols = Math.ceil(cells.length / 7);
-    const step = LOOP_SECONDS / (cols * 7); // seconds the snake needs per square
-    const gapSeconds = step * SNAKE_GAP; // distance between two snake pieces, in seconds
-    const lead = (SNAKE.length - 1) * SNAKE_GAP; // how many squares the head is ahead of the tail
-
-    // The snake goes down column 1, up column 2, down column 3 ... through the square centres
-    const mid = CELL / 2;
-    const yTop = mid;
-    const yBottom = mid + 6 * PITCH;
-    let path = `M${mid} ${yTop}`;
-    for (let c = 0; c < cols; c++) {
-      const x = mid + c * PITCH;
-      const down = c % 2 === 0;
-      path += ` L${x} ${down ? yBottom : yTop}`;
-      if (c < cols - 1) path += ` L${x + PITCH} ${down ? yBottom : yTop}`;
-    }
+    // One character per square, week by week ("-" = no square), used by the snake
+    const levels = Array.from({ length: cols * 7 }, (_, i) =>
+      cells[i] ? String(cells[i]!.level) : "-",
+    ).join("");
 
     const width = cols * PITCH - GAP;
     const height = 7 * PITCH - GAP;
 
     graph = (
-      <div className="force-dark relative w-full bg-[#05010a] py-12 sm:py-16 overflow-hidden">
+      <div className="force-dark relative w-full bg-[#05010a] py-8 sm:py-10 overflow-hidden">
         {/* soft glows, same style as the rest of the site's dark mode */}
         <div className="absolute top-0 right-0 translate-x-1/3 -translate-y-1/3 w-72 sm:w-[28rem] h-72 sm:h-[28rem] bg-pink-600/20 blur-[130px] pointer-events-none rounded-full" />
         <div className="absolute bottom-0 left-0 -translate-x-1/3 translate-y-1/3 w-72 sm:w-[28rem] h-72 sm:h-[28rem] bg-fuchsia-600/15 blur-[130px] pointer-events-none rounded-full" />
 
-        <div className="w-full max-w-[1400px] mx-auto px-4 xs:px-5 sm:px-8 relative z-10">
+        <div className="w-full max-w-[900px] mx-auto px-4 xs:px-5 sm:px-8 relative z-10">
           <Reveal direction="up">
-            <h3 className="flex flex-wrap items-center justify-between gap-3 text-sm font-semibold uppercase tracking-widest text-emerald-400 mb-6">
+            <h3 className="flex flex-wrap items-center justify-between gap-3 text-sm font-semibold uppercase tracking-widest text-emerald-400 mb-4">
               <span className="flex items-center gap-2">
                 <SiGithub size={18} /> GitHub contributions
               </span>
@@ -158,70 +146,55 @@ export default async function Proof() {
 
             {/* On small phones the graph keeps a readable size and scrolls sideways */}
             <div className="overflow-x-auto pb-3">
-              <svg
-                viewBox={`0 0 ${width} ${height}`}
-                role="img"
-                aria-label={`GitHub contribution graph: ${total} contributions in the last year`}
-                className="block w-full h-auto min-w-[760px]"
-                style={{ "--loop": `${LOOP_SECONDS}s` } as React.CSSProperties}
-              >
-                <defs>
-                  <path id="snake-path" d={path} fill="none" />
-                </defs>
-
-                {cells.map((day, i) => {
-                  if (!day) return null;
-                  const col = Math.floor(i / 7);
-                  const row = i % 7;
-                  const order = col * 7 + (col % 2 === 0 ? row : 6 - row);
-                  return (
-                    <rect
-                      key={day.date}
-                      x={col * PITCH}
-                      y={row * PITCH}
-                      width={CELL}
-                      height={CELL}
-                      rx={4}
-                      fill={LEVEL_COLORS[day.level]}
-                      className="snake-cell"
-                      style={{
-                        animationDelay: `${((order - lead) * step).toFixed(2)}s`,
-                      }}
-                    >
-                      <title>{`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}</title>
-                    </rect>
-                  );
-                })}
-
-                {/* The snake: drawn tail first so the head is on top */}
-                <g className="snake-svg" aria-hidden>
-                  {[...SNAKE].reverse().map((seg, r) => {
-                    const k = SNAKE.length - 1 - r; // 0 = head
+              <ContributionSnake levels={levels} cols={cols} pitch={PITCH} cell={CELL}>
+                <svg
+                  viewBox={`0 0 ${width} ${height}`}
+                  role="img"
+                  aria-label={`GitHub contribution graph: ${total} contributions in the last year`}
+                  className="block w-full h-auto min-w-[640px]"
+                >
+                  {cells.map((day, i) => {
+                    if (!day) return null;
                     return (
                       <rect
-                        key={k}
-                        x={-seg.size / 2}
-                        y={-seg.size / 2}
-                        width={seg.size}
-                        height={seg.size}
-                        rx={6}
-                        fill={seg.color}
+                        key={day.date}
+                        data-i={i}
+                        x={Math.floor(i / 7) * PITCH}
+                        y={(i % 7) * PITCH}
+                        width={CELL}
+                        height={CELL}
+                        rx={4}
+                        fill={LEVEL_COLORS[day.level]}
+                        className={day.level > 0 ? "snake-cell" : undefined}
                       >
-                        <animateMotion
-                          dur={`${LOOP_SECONDS}s`}
-                          begin={`${(-(SNAKE.length - 1 - k) * gapSeconds).toFixed(2)}s`}
-                          repeatCount="indefinite"
-                        >
-                          <mpath href="#snake-path" />
-                        </animateMotion>
+                        <title>{`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}</title>
                       </rect>
                     );
                   })}
-                </g>
-              </svg>
+
+                  {/* The snake: tail first, so the head is drawn on top. Moved by ContributionSnake */}
+                  <g className="snake-group" aria-hidden style={{ opacity: 0 }}>
+                    {[...SNAKE].reverse().map((seg, r) => {
+                      const k = SNAKE.length - 1 - r; // 0 = head
+                      return (
+                        <rect
+                          key={k}
+                          data-seg={k}
+                          x={-seg.size / 2}
+                          y={-seg.size / 2}
+                          width={seg.size}
+                          height={seg.size}
+                          rx={6}
+                          fill={seg.color}
+                        />
+                      );
+                    })}
+                  </g>
+                </svg>
+              </ContributionSnake>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-400">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-400">
               <span>
                 <strong className="text-strong">{total}</strong> contributions in the
                 last year

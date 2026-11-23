@@ -221,7 +221,7 @@ const codeLines: React.ReactNode[] = [
     {"  "}openToWork: <span className="text-[#fcd34d]">true</span>,
   </>,
   <>
-    {"  "}build(): <span className="text-[#93c5fd]">void</span> {"{"}
+    {"  "}build(): <span className="text-[#93c5fd]">string</span> {"{"}
   </>,
   <>
     {"    "}

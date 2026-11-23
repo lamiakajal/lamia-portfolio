@@ -10,6 +10,7 @@ import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
 import Proof from "@/components/sections/Proof";
+import ServicesMarquee from "@/components/ui/ServicesMarquee";
 const Education = dynamic(() => import("@/components/sections/Qualification"));
 const Projects = dynamic(() => import("@/components/sections/Projects"));
 const Testimonials = dynamic(
@@ -32,6 +33,9 @@ export default function Home() {
 
       {/* Projects Section */}
       <Projects />
+
+      {/* What I can build: a thin looping band */}
+      <ServicesMarquee />
 
       {/* Proof of work: Lighthouse scores + GitHub graph */}
       <Proof />

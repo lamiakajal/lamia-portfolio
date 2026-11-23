@@ -1108,46 +1108,40 @@ html[data-preloading="true"] .nav-drop {
 
 /* ==========================================================================
    SNAKE (GitHub graph in the "Quality & Activity" section, see Proof.tsx)
-   - the snake itself moves with SVG animateMotion (set in Proof.tsx)
-   - .snake-cell : one contribution square; it shrinks and dims when the snake passes,
-                   then grows back a few seconds later
-   Change the speed with LOOP_SECONDS in Proof.tsx.
+   The snake is moved by src/components/ui/ContributionSnake.tsx (random hunting).
+   - .snake-cell        : a coloured contribution square
+   - .snake-cell.eaten  : the square after the snake ate it (small and dim); it grows back later
    ========================================================================== */
-.snake-svg {
+.snake-group {
   filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.6));
+  transition: opacity 0.4s ease;
 }
 .snake-cell {
   transform-box: fill-box;
   transform-origin: center;
-  animation: snake-eat var(--loop) linear infinite;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
-@keyframes snake-eat {
-  0% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  0.4% {
-    opacity: 0.15;
-    transform: scale(0.55);
-  }
-  9% {
-    opacity: 0.15;
-    transform: scale(0.55);
-  }
-  13% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+.snake-cell.eaten {
+  opacity: 0.12;
+  transform: scale(0.5);
 }
 @media (prefers-reduced-motion: reduce) {
-  .snake-svg {
+  .snake-group {
     display: none;
   }
-  .snake-cell {
-    animation: none;
+}
+
+/* Services band (ServicesMarquee.tsx): for visitors who asked for reduced motion it stops
+   moving and shows the words once, centred and wrapped */
+@media (prefers-reduced-motion: reduce) {
+  .service-marquee .marquee-track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .service-marquee [data-dup] {
+    display: none;
   }
 }
