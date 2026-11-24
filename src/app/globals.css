@@ -1131,44 +1131,31 @@ html[data-preloading="true"] .nav-drop {
   --color-red-500: #ef4444;
 }
 
-/* ==========================================================================
-   SNAKE (GitHub graph in the "Quality & Activity" section, see Proof.tsx)
-   The snake is moved by src/components/ui/ContributionSnake.tsx (random hunting).
-   - .snake-cell        : a coloured contribution square
-   - .snake-cell.eaten  : the square after the snake ate it (small and dim); it grows back later
-   ========================================================================== */
-.snake-group {
-  filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.6));
-  transition: opacity 0.4s ease;
-}
-.snake-cell {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease;
-}
-.snake-cell.eaten {
-  opacity: 0.12;
-  transform: scale(0.5);
-}
-@media (prefers-reduced-motion: reduce) {
-  .snake-group {
-    display: none;
-  }
+/* Dark band inside the light theme: keep the light focus ring there */
+.force-dark :focus-visible {
+  outline-color: #f472b6;
 }
 
-/* Services band (ServicesMarquee.tsx): for visitors who asked for reduced motion it stops
-   moving and shows the words once, centred and wrapped */
+/* Looping bands (ServicesMarquee.tsx, BlogCarousel.tsx, the toolkit in About.tsx): for visitors who
+   asked for reduced motion they stop moving and show the items once, centred and wrapped */
 @media (prefers-reduced-motion: reduce) {
-  .service-marquee .marquee-track {
+  .service-marquee .marquee-track,
+  .blog-marquee .marquee-track,
+  .tool-marquee .marquee-track {
     width: auto;
     flex-wrap: wrap;
     justify-content: center;
   }
-  .service-marquee [data-dup] {
+  .service-marquee [data-dup],
+  .blog-marquee [data-dup],
+  .tool-marquee [data-dup] {
     display: none;
   }
+}
+
+/* Looping bands also pause while someone is using a link inside them with the keyboard */
+.marquee-wrap:focus-within .marquee-track {
+  animation-play-state: paused;
 }
 
 /* ---- Reduced motion: stop every endless animation (loops, glows, marquees, pulses) ---- */

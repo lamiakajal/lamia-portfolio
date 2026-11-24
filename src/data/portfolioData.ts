@@ -450,39 +450,6 @@ export const socialLinks: SocialLink[] = [
 export const getSocial = (key: string): string =>
   socialLinks.find((s) => s.key === key)?.href ?? "#";
 
-/**
- * Lighthouse / PageSpeed scores shown in the "Quality & Activity" section on the home page.
- * Put one entry per device (0 to 100). An empty list `[]` hides the scores card.
- * Measure again at https://pagespeed.web.dev after big changes and update the numbers here.
- */
-export interface LighthouseReport {
-  performance: number;
-  accessibility: number;
-  bestPractices: number;
-  seo: number;
-  device: "Mobile" | "Desktop";
-  /** e.g. "Nov 23, 2026" */
-  checkedOn: string;
-}
-export const lighthouseReports: LighthouseReport[] = [
-  {
-    device: "Mobile",
-    performance: 79,
-    accessibility: 91,
-    bestPractices: 100,
-    seo: 100,
-    checkedOn: "Nov 23, 2026",
-  },
-  {
-    device: "Desktop",
-    performance: 86,
-    accessibility: 95,
-    bestPractices: 100,
-    seo: 100,
-    checkedOn: "Nov 23, 2026",
-  },
-];
-
 export const contactInfo = {
   email: "contact@lamiakajal.com",
   website: "https://lamiakajal.com",

@@ -2,8 +2,11 @@
 // Component: Education Section
 // Description: Animated education section with four parts (in this order):
 //              1+2) Two tabs: "Professional Learning" (shown first) and
-//                 "Academic Background" (BBA, HSC, SSC, Primary, Pre-school: nothing is removed,
-//                 it is one click away). Both tabs are always in the page.
+//                 "Academic Background" (BBA, HSC, SSC, Primary, Pre-school and the
+//                 Co-Curricular & Cultural Education cards). Nothing is removed. The tabs switch
+//                 by themselves every few seconds (AUTO_ROTATE_MS); they wait while the mouse is
+//                 over them or the keyboard is inside, stop when the visitor picks a tab or
+//                 touches them, and there is a Pause / Play button. Both tabs are always in the page.
 //              3) Co-curricular & cultural education (Music & Fine Arts)
 //              4) Achievements & certificates (first few here, all on /achievements)
 //              The centre line draws itself, cards slide in from alternating sides
@@ -14,7 +17,7 @@
 
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Outfit } from "next/font/google";
 import {
   GraduationCap,
@@ -28,6 +31,8 @@ import {
   Music,
   Laptop,
   Award,
+  Pause,
+  Play,
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
@@ -249,6 +254,9 @@ const EDU_TABS: { id: EduTab; label: string; icon: LucideIcon }[] = [
   { id: "academic", label: "Academic Background", icon: GraduationCap },
 ];
 
+/** The tabs switch by themselves every few seconds. Change the time here (milliseconds). */
+const AUTO_ROTATE_MS = 4000;
+
 function EducationTabs({
   professional,
   academic,
@@ -257,13 +265,49 @@ function EducationTabs({
   academic: React.ReactNode;
 }) {
   const [tab, setTab] = useState<EduTab>("professional");
+  // auto = the tabs switch by themselves. It stops when the visitor picks a tab or touches the
+  // content, and the Pause / Play button turns it on again.
+  const [auto, setAuto] = useState(true);
+  // held = the mouse is over the content or the keyboard focus is inside: wait
+  const [held, setHeld] = useState(false);
+  // inView = the tab buttons are on screen (no switching while nobody can see it)
+  const [inView, setInView] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
   const buttons = useRef<Record<EduTab, HTMLButtonElement | null>>({
     professional: null,
     academic: null,
   });
 
+  // Visitors who asked for reduced motion get tabs that do NOT switch by themselves
+  useEffect(() => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setAuto(false), 0);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0.5,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // The carousel: after AUTO_ROTATE_MS show the other tab
+  useEffect(() => {
+    if (!auto || held || !inView) return;
+    const id = setTimeout(
+      () => setTab((t) => (t === "professional" ? "academic" : "professional")),
+      AUTO_ROTATE_MS,
+    );
+    return () => clearTimeout(id);
+  }, [auto, held, inView, tab]);
+
   const select = (id: EduTab, focus = false) => {
     setTab(id);
+    setAuto(false); // the visitor chose, so stop switching by itself
     if (focus) buttons.current[id]?.focus();
   };
 
@@ -283,39 +327,61 @@ function EducationTabs({
   const panels: Record<EduTab, React.ReactNode> = { professional, academic };
 
   return (
-    <div>
-      <div
-        role="tablist"
-        aria-label="Education"
-        onKeyDown={onKeyDown}
-        className="flex flex-wrap justify-center gap-3 mb-10"
-      >
-        {EDU_TABS.map(({ id, label, icon: Icon }) => {
-          const active = tab === id;
-          return (
-            <button
-              key={id}
-              ref={(el) => {
-                buttons.current[id] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`edu-tab-${id}`}
-              aria-selected={active}
-              aria-controls={`edu-panel-${id}`}
-              tabIndex={active ? 0 : -1}
-              onClick={() => select(id)}
-              className={`inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-full text-sm font-semibold border transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-400 ${
-                active
-                  ? "bg-pink-500/15 border-pink-500/60 text-strong shadow-lg shadow-pink-500/10"
-                  : "bg-card border-line text-slate-300 hover:text-pink-400 hover:border-pink-500/40"
-              }`}
-            >
-              <Icon size={16} aria-hidden className="text-pink-400" />
-              {label}
-            </button>
-          );
-        })}
+    <div
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") setHeld(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") setHeld(false);
+      }}
+      onPointerDown={(e) => {
+        // a finger on the content: stop switching (there is no "hover" on a phone)
+        if (e.pointerType !== "mouse") setAuto(false);
+      }}
+      onFocus={() => setHeld(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
+      }}
+    >
+      <div ref={barRef} className="flex flex-wrap items-center justify-center gap-3 mb-10">
+        <div role="tablist" aria-label="Education" onKeyDown={onKeyDown} className="flex flex-wrap justify-center gap-3">
+          {EDU_TABS.map(({ id, label, icon: Icon }) => {
+            const active = tab === id;
+            return (
+              <button
+                key={id}
+                ref={(el) => {
+                  buttons.current[id] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`edu-tab-${id}`}
+                aria-selected={active}
+                aria-controls={`edu-panel-${id}`}
+                tabIndex={active ? 0 : -1}
+                onClick={() => select(id)}
+                className={`inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-full text-sm font-semibold border transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-400 ${
+                  active
+                    ? "bg-pink-500/15 border-pink-500/60 text-strong shadow-lg shadow-pink-500/10"
+                    : "bg-card border-line text-slate-300 hover:text-pink-400 hover:border-pink-500/40"
+                }`}
+              >
+                <Icon size={16} aria-hidden className="text-pink-400" />
+                {label}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          data-edu-pause
+          onClick={() => setAuto((a) => !a)}
+          aria-label={auto ? "Stop switching the tabs automatically" : "Switch the tabs automatically"}
+          className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-line bg-card text-slate-300 hover:text-pink-400 hover:border-pink-500/40 transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-400"
+        >
+          {auto ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
+        </button>
       </div>
 
       {EDU_TABS.map(({ id }) => (
@@ -326,7 +392,7 @@ function EducationTabs({
           aria-labelledby={`edu-tab-${id}`}
           hidden={tab !== id}
           data-edu-panel
-          className="space-y-8"
+          className={`space-y-8 ${tab === id ? "animate-fadeIn" : ""}`}
         >
           {panels[id]}
         </div>
@@ -334,7 +400,7 @@ function EducationTabs({
 
       {/* Without JavaScript the tabs cannot switch, so both panels are shown */}
       <noscript>
-        <style>{`[data-edu-panel]{display:block!important}[role="tablist"]{display:none!important}`}</style>
+        <style>{`[data-edu-panel]{display:block!important}[role="tablist"],[data-edu-pause]{display:none!important}`}</style>
       </noscript>
     </div>
   );
@@ -439,27 +505,26 @@ export default function Education() {
               </div>
             </div>
           </Reveal>
+
+          {/* Co-curricular & cultural education now lives in this tab (it is part of the academic story) */}
+          <div className="pt-6">
+            <Reveal direction="left">
+              <GroupHeading icon={Music} title="Co-Curricular & Cultural Education" />
+            </Reveal>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+              {cultural.map((item, i) => (
+                <Reveal key={item.title} direction="zoom" delay={i * 130}>
+                  <EduCard item={item} index={i + 2} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
             </>
           }
         />
 
         {/* ------------------------------------------------------------------
-            3. CO-CURRICULAR & CULTURAL EDUCATION
-        ------------------------------------------------------------------ */}
-        <div>
-          <Reveal direction="left">
-            <GroupHeading icon={Music} title="Co-Curricular & Cultural Education" />
-          </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-            {cultural.map((item, i) => (
-              <Reveal key={item.title} direction="zoom" delay={i * 130}>
-                <EduCard item={item} index={i + 2} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-        {/* ------------------------------------------------------------------
-            4. ACHIEVEMENTS & CERTIFICATES (data: src/data/achievements.ts)
+            3. ACHIEVEMENTS & CERTIFICATES (data: src/data/achievements.ts)
         ------------------------------------------------------------------ */}
         <div id="certificates" className="scroll-mt-24">
           <Reveal direction="left">

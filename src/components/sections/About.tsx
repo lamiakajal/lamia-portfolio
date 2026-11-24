@@ -29,12 +29,23 @@ import {
   Lightbulb,
   GraduationCap,
   Code2,
+  Bot,
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import Typewriter from "@/components/ui/Typewriter";
 import ReadMore from "@/components/ui/ReadMore";
+import {
+  SiExpress,
+  SiMongodb,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiReact,
+  SiStripe,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
 import {
   getSocial,
   techStack,
@@ -43,6 +54,22 @@ import {
   featuredProjects,
   completedCourses,
 } from "@/data/portfolioData";
+
+// Logo and colour for each item of the "My everyday toolkit" band (names must match `coreToolkit`)
+const TOOL_ICONS: Record<
+  string,
+  { icon: React.ComponentType<{ size?: number; style?: React.CSSProperties; "aria-hidden"?: boolean }>; color: string }
+> = {
+  "Next.js": { icon: SiNextdotjs, color: "var(--fg-strong)" },
+  React: { icon: SiReact, color: "#61DAFB" },
+  TypeScript: { icon: SiTypescript, color: "#3178C6" },
+  "Tailwind CSS": { icon: SiTailwindcss, color: "#06B6D4" },
+  "Node.js": { icon: SiNodedotjs, color: "#5FA04E" },
+  "Express.js": { icon: SiExpress, color: "var(--fg-strong)" },
+  MongoDB: { icon: SiMongodb, color: "#47A248" },
+  Stripe: { icon: SiStripe, color: "#635BFF" },
+  "AI-Assisted Coding": { icon: Bot, color: "#D946EF" },
+};
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -307,7 +334,7 @@ export default function About() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             {/* Left: text, traits, stats, buttons */}
             <div className="lg:col-span-7 min-w-0 order-2 lg:order-1">
-              <div className="space-y-5 max-w-[65ch] wrap-break-word text-slate-300 text-sm sm:text-base leading-relaxed">
+              <div className="space-y-5 text-slate-300 text-sm sm:text-base leading-relaxed">
                 <Reveal direction="left" delay={0}>
                   <p>
                     Hello! I&apos;m <Hl>Lamia Kajal</Hl>, a{" "}
@@ -318,8 +345,7 @@ export default function About() {
                     everything remembered.
                   </p>
                 </Reveal>
-                {/* The rest of the story stays on this page behind "Read more" */}
-                <ReadMore className="space-y-5">
+                <Reveal direction="left" delay={100}>
                   <p>
                     My story began with a simple question: how does a web page
                     actually come alive? Chasing that answer took me through{" "}
@@ -330,6 +356,8 @@ export default function About() {
                     course I kept going, because the web never stands still and
                     neither do I.
                   </p>
+                </Reveal>
+                <Reveal direction="left" delay={200}>
                   <p>
                     I&apos;m happiest where design meets engineering: smooth
                     animations, responsive layouts, clean APIs and code that the
@@ -338,11 +366,13 @@ export default function About() {
                     handles the repetitive parts so I can spend my energy on
                     architecture, details and quality.
                   </p>
+                </Reveal>
+                <Reveal direction="up" delay={250}>
                   <blockquote className="relative pl-5 py-1 border-l-2 border-pink-500/70 text-strong font-medium italic">
                     My goal: build software that feels effortless to use and
                     solid under the hood.
                   </blockquote>
-                </ReadMore>
+                </Reveal>
               </div>
             </div>
 
@@ -568,6 +598,18 @@ export default function About() {
         </div>
 
         {/* ------------------------------------------------------------------
+            MORE ABOUT ME: "The Work I Love" and "Beyond the Code" stay in this page,
+            behind a "View more" button that sits right under "My Programming Journey".
+        ------------------------------------------------------------------ */}
+        <ReadMore
+          moreLabel="View more"
+          lessLabel="View less"
+          srContext="about me: the work I love and beyond the code"
+          variant="pill"
+          className="space-y-20 sm:space-y-28"
+          buttonWrapperClassName="flex justify-center -mt-10 sm:-mt-16"
+        >
+        {/* ------------------------------------------------------------------
             3. WHAT I LOVE BUILDING
         ------------------------------------------------------------------ */}
         <div>
@@ -657,29 +699,40 @@ export default function About() {
             })}
           </div>
         </div>
+        </ReadMore>
+      </div>
 
-        {/* ------------------------------------------------------------------
-            5. TECH MARQUEE
-        ------------------------------------------------------------------ */}
+      {/* ------------------------------------------------------------------
+          MY EVERYDAY TOOLKIT: a full-width band (edge to edge) with the logos
+          The list is `coreToolkit` in src/data/portfolioData.ts
+      ------------------------------------------------------------------ */}
+      <div className="relative z-10 mt-20 sm:mt-28">
         <Reveal direction="up">
-          <p className="text-center text-xs sm:text-sm font-medium uppercase tracking-[0.25em] text-slate-400 mb-6">
+          <p className="text-center text-xs sm:text-sm font-medium uppercase tracking-[0.25em] text-slate-400 mb-8">
             My everyday toolkit
           </p>
-          <p className="sr-only">
-            The full list of my skills is in the Skills section.
-          </p>
-          <div className="marquee-wrap overflow-hidden mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-            <div className="marquee-track py-2">
-              {/* The list is rendered twice so the loop is seamless */}
-              {[...coreToolkit, ...coreToolkit].map((tech, i) => (
-                <span
-                  key={`${tech}-${i}`}
-                  aria-hidden={i >= coreToolkit.length}
-                  className="mr-3 shrink-0 px-5 py-2.5 rounded-full bg-card border border-line text-sm font-medium text-slate-300 hover:text-pink-400 hover:border-pink-500/50 transition-colors duration-300"
-                >
-                  {tech}
-                </span>
-              ))}
+          <p className="sr-only">The full list of my skills is in the Skills section.</p>
+          <div className="tool-marquee marquee-wrap overflow-hidden mask-[linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="marquee-track py-3" style={{ animationDuration: "50s" }}>
+              {/* Four copies, so the loop is seamless even on very wide screens */}
+              {[0, 1, 2, 3].flatMap((copy) =>
+                coreToolkit.map((tech) => {
+                  const t = TOOL_ICONS[tech];
+                  const Icon = t?.icon;
+                  const dup = copy > 0;
+                  return (
+                    <span
+                      key={`${copy}-${tech}`}
+                      aria-hidden={dup || undefined}
+                      data-dup={dup || undefined}
+                      className="mr-4 shrink-0 inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-card border border-line text-sm sm:text-base font-semibold text-slate-300 shadow-sm hover:text-pink-400 hover:border-pink-500/50 hover:-translate-y-0.5 transition-all duration-300"
+                    >
+                      {Icon && <Icon size={24} aria-hidden style={{ color: t.color }} />}
+                      {tech}
+                    </span>
+                  );
+                }),
+              )}
             </div>
           </div>
         </Reveal>

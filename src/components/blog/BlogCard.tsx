@@ -24,7 +24,17 @@ export const formatDate = (iso: string | null) =>
       })
     : "";
 
-export default function BlogCard({ post, index = 0 }: { post: Post; index?: number }) {
+export default function BlogCard({
+  post,
+  index = 0,
+  headingLevel = "h2",
+}: {
+  post: Post;
+  index?: number;
+  /** "h2" on the /blog page, "h3" when the card sits under a section heading (home page) */
+  headingLevel?: "h2" | "h3";
+}) {
+  const Heading = headingLevel;
   return (
     <article
       className="glow-card loop-bob group relative h-full flex flex-col rounded-2xl bg-card border border-line overflow-hidden"
@@ -61,9 +71,9 @@ export default function BlogCard({ post, index = 0 }: { post: Post; index?: numb
           </span>
         </div>
 
-        <h2 className={`text-lg sm:text-xl font-bold text-strong mb-2 leading-snug ${outfit.className}`}>
+        <Heading className={`text-lg sm:text-xl font-bold text-strong mb-2 leading-snug ${outfit.className}`}>
           {post.title}
-        </h2>
+        </Heading>
         {post.excerpt && (
           <p className="text-sm text-slate-300 leading-relaxed mb-4 line-clamp-3">{post.excerpt}</p>
         )}

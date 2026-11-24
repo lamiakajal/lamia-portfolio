@@ -1,279 +1,53 @@
 // ==========================================
-// Component: Proof / "Quality & Activity"
-// Description: Proof of work on the home page.
-//              1) Lighthouse scores: from portfolioData.ts -> `lighthouseReports`
-//                 (an empty list hides this card).
-//              2) GitHub contribution graph with an animated snake that loops forever and
-//                 "eats" the squares (each activity level has its own colour). It sits in a
-//                 full-width DARK band (also in light mode) so the colours stand out.
-//                 It is drawn as an SVG, so it scales to any screen width (on small phones it
-//                 scrolls sideways instead of getting tiny). The snake's random hunting
-//                 movement is in src/components/ui/ContributionSnake.tsx.
-//                 Data is read on the server (src/lib/githubContributions.ts); if it cannot be
-//                 loaded, the graph card is simply hidden.
-//              The snake's CSS lives in src/app/globals.css (search "snake").
+// Component: Proof  (the "github-activity.tsx" terminal card on the home page)
+// Description: A full-width DARK band (also in light mode, so the colours stand out) with the
+//              GitHub contribution graph and the snake. Real data is read on the server
+//              (src/lib/githubContributions.ts). If GitHub data cannot be loaded, nothing is shown.
+//              The card itself (graph, snake, controls) is src/components/ui/ContributionSnake.tsx.
 // Author: Lamia Kajal (Full Stack Developer)
 // ==========================================
 
 import React from "react";
-import { Outfit } from "next/font/google";
-import { Activity, ExternalLink, Gauge } from "lucide-react";
-import { SiGithub } from "react-icons/si";
 import Reveal from "@/components/ui/Reveal";
 import ContributionSnake from "@/components/ui/ContributionSnake";
-import { getSocial, lighthouseReports } from "@/data/portfolioData";
+import { getSocial } from "@/data/portfolioData";
 import { getContributions } from "@/lib/githubContributions";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  display: "swap",
-});
 
 const GITHUB_USER = "lamiakajal";
 
-// Graph size (SVG units, the picture scales to the screen)
-const CELL = 20;
-const GAP = 5;
-const PITCH = CELL + GAP;
-
-// Colour of each activity level (0 = no activity ... 4 = very active)
-const LEVEL_COLORS = [
-  "rgba(148, 163, 184, 0.22)",
-  "#38bdf8", // sky
-  "#4ade80", // green
-  "#facc15", // yellow
-  "#f472b6", // pink
-];
-
-// Snake: head first, then the body (colour, size in px)
-const SNAKE = [
-  { color: "#ec4899", size: 23 },
-  { color: "#d946ef", size: 21 },
-  { color: "#a855f7", size: 19 },
-  { color: "#8b5cf6", size: 17 },
-  { color: "#6366f1", size: 15 },
-  { color: "#38bdf8", size: 13 },
-];
-
-// Same colours Google Lighthouse uses
-function scoreColor(score: number) {
-  if (score >= 90) return "#0cce6b";
-  if (score >= 50) return "#ffa400";
-  return "#ff4e42";
-}
-
-function ScoreRing({ label, score }: { label: string; score: number }) {
-  const r = 34;
-  const c = 2 * Math.PI * r;
-  const color = scoreColor(score);
-  return (
-    <div
-      className="flex flex-col items-center gap-2 rounded-2xl py-4 px-2"
-      style={{ background: `color-mix(in srgb, ${color} 12%, transparent)` }}
-    >
-      <div className="relative w-20 h-20">
-        <svg viewBox="0 0 80 80" className="w-20 h-20 -rotate-90" aria-hidden>
-          <circle cx="40" cy="40" r={r} fill="none" stroke="currentColor" strokeWidth="6" className="text-slate-500/30" />
-          <circle
-            cx="40"
-            cy="40"
-            r={r}
-            fill="none"
-            stroke={color}
-            strokeWidth="6"
-            strokeLinecap="round"
-            strokeDasharray={c}
-            strokeDashoffset={c * (1 - score / 100)}
-          />
-        </svg>
-        <span
-          className="absolute inset-0 flex items-center justify-center text-xl font-bold"
-          style={{ color }}
-        >
-          {score}
-        </span>
-      </div>
-      <span className="text-xs sm:text-sm font-medium text-slate-300 text-center">
-        {label}
-      </span>
-    </div>
-  );
-}
-
 export default async function Proof() {
   const contributions = await getContributions(GITHUB_USER);
-  const githubHref = getSocial("github");
+  if (!contributions) return null;
 
-  if (lighthouseReports.length === 0 && !contributions) return null;
-
-  // ----- Build the graph (weeks = columns, days = rows, Sunday on top) -----
-  let graph: React.ReactNode = null;
-  if (contributions) {
-    const { days, total } = contributions;
-    const firstDow = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
-    const cells = [...Array<null>(firstDow).fill(null), ...days];
-    const cols = Math.ceil(cells.length / 7);
-    // One character per square, week by week ("-" = no square), used by the snake
-    const levels = Array.from({ length: cols * 7 }, (_, i) =>
-      cells[i] ? String(cells[i]!.level) : "-",
-    ).join("");
-
-    const width = cols * PITCH - GAP;
-    const height = 7 * PITCH - GAP;
-
-    graph = (
-      <div className="force-dark relative w-full bg-[#05010a] py-8 sm:py-10 overflow-hidden">
-        {/* soft glows, same style as the rest of the site's dark mode */}
-        <div className="absolute top-0 right-0 translate-x-1/3 -translate-y-1/3 w-72 sm:w-[28rem] h-72 sm:h-[28rem] bg-pink-600/20 blur-[130px] pointer-events-none rounded-full" />
-        <div className="absolute bottom-0 left-0 -translate-x-1/3 translate-y-1/3 w-72 sm:w-[28rem] h-72 sm:h-[28rem] bg-fuchsia-600/15 blur-[130px] pointer-events-none rounded-full" />
-
-        <div className="w-full max-w-[900px] mx-auto px-4 xs:px-5 sm:px-8 relative z-10">
-          <Reveal direction="up">
-            <h3 className="flex flex-wrap items-center justify-between gap-3 text-sm font-semibold uppercase tracking-widest text-emerald-400 mb-4">
-              <span className="flex items-center gap-2">
-                <SiGithub size={18} /> GitHub contributions
-              </span>
-              <a
-                href={githubHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs normal-case tracking-normal text-slate-300 hover:text-pink-400"
-              >
-                @{GITHUB_USER} <ExternalLink size={12} />
-              </a>
-            </h3>
-
-            {/* On small phones the graph keeps a readable size and scrolls sideways */}
-            <div className="overflow-x-auto pb-3">
-              <ContributionSnake levels={levels} cols={cols} pitch={PITCH} cell={CELL}>
-                <svg
-                  viewBox={`0 0 ${width} ${height}`}
-                  role="img"
-                  aria-label={`GitHub contribution graph: ${total} contributions in the last year`}
-                  className="block w-full h-auto min-w-[640px]"
-                >
-                  {cells.map((day, i) => {
-                    if (!day) return null;
-                    return (
-                      <rect
-                        key={day.date}
-                        data-i={i}
-                        x={Math.floor(i / 7) * PITCH}
-                        y={(i % 7) * PITCH}
-                        width={CELL}
-                        height={CELL}
-                        rx={4}
-                        fill={LEVEL_COLORS[day.level]}
-                        className={day.level > 0 ? "snake-cell" : undefined}
-                      >
-                        <title>{`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}</title>
-                      </rect>
-                    );
-                  })}
-
-                  {/* The snake: tail first, so the head is drawn on top. Moved by ContributionSnake */}
-                  <g className="snake-group" aria-hidden style={{ opacity: 0 }}>
-                    {[...SNAKE].reverse().map((seg, r) => {
-                      const k = SNAKE.length - 1 - r; // 0 = head
-                      return (
-                        <rect
-                          key={k}
-                          data-seg={k}
-                          x={-seg.size / 2}
-                          y={-seg.size / 2}
-                          width={seg.size}
-                          height={seg.size}
-                          rx={6}
-                          fill={seg.color}
-                        />
-                      );
-                    })}
-                  </g>
-                </svg>
-              </ContributionSnake>
-            </div>
-
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-400">
-              <span>
-                <strong className="text-strong">{total}</strong> contributions in the
-                last year
-              </span>
-              <span className="inline-flex items-center gap-1.5" aria-hidden>
-                Less
-                {LEVEL_COLORS.map((color) => (
-                  <span
-                    key={color}
-                    className="inline-block w-3.5 h-3.5 rounded-[3px]"
-                    style={{ background: color }}
-                  />
-                ))}
-                More
-              </span>
-            </div>
-          </Reveal>
-        </div>
-      </div>
-    );
-  }
+  const { days, total } = contributions;
 
   return (
     <section
       id="proof"
-      className="relative w-full pt-20 sm:pt-28 lg:pt-32 overflow-hidden"
       aria-labelledby="proof-title"
+      className="force-dark relative w-full bg-[#05010a] py-12 sm:py-16 overflow-hidden"
     >
-      <div className="w-full max-w-6xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10">
-        <Reveal direction="down">
-          <div className="flex flex-col gap-4 items-center text-center mb-10 sm:mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/30 text-xs sm:text-sm font-medium text-pink-300 shadow-lg shadow-pink-500/5 backdrop-blur-md">
-              <Activity size={16} />
-              <span>Proof of Work</span>
-            </div>
-            <h2
-              id="proof-title"
-              className={`text-3xl sm:text-4xl font-extrabold tracking-tight text-strong leading-tight ${outfit.className}`}
-            >
-              Quality &amp;{" "}
-              <span className="animate-gradient-flow bg-linear-to-r from-pink-400 via-pink-200 to-fuchsia-400 bg-clip-text text-transparent">
-                Activity
-              </span>
-            </h2>
-          </div>
+      {/* soft glows, same style as the dark mode of the rest of the site */}
+      <div className="absolute top-0 right-0 translate-x-1/3 -translate-y-1/3 w-72 sm:w-[28rem] h-72 sm:h-[28rem] bg-pink-600/20 blur-[130px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-0 left-0 -translate-x-1/3 translate-y-1/3 w-72 sm:w-[28rem] h-72 sm:h-[28rem] bg-fuchsia-600/15 blur-[130px] pointer-events-none rounded-full" />
+
+      <h2 id="proof-title" className="sr-only">
+        GitHub activity
+      </h2>
+
+      <div className="w-full max-w-4xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10">
+        <Reveal direction="up">
+          <ContributionSnake
+            firstDate={days[0].date}
+            counts={days.map((d) => d.count)}
+            levels={days.map((d) => d.level).join("")}
+            total={total}
+            activeDays={days.filter((d) => d.count > 0).length}
+            user={GITHUB_USER}
+            githubHref={getSocial("github")}
+          />
         </Reveal>
-
-        {lighthouseReports.length > 0 && (
-          <Reveal direction="left">
-            <div className="p-6 rounded-2xl bg-card border border-sky-400/30">
-              <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-sky-400 mb-6">
-                <Gauge size={16} /> Lighthouse scores
-              </h3>
-              <div className="space-y-6">
-                {lighthouseReports.map((report) => (
-                  <div key={report.device}>
-                    <p className="mb-3 text-sm font-semibold text-strong">
-                      {report.device}
-                    </p>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                      <ScoreRing label="Performance" score={report.performance} />
-                      <ScoreRing label="Accessibility" score={report.accessibility} />
-                      <ScoreRing label="Best Practices" score={report.bestPractices} />
-                      <ScoreRing label="SEO" score={report.seo} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p className="mt-5 text-xs text-slate-400 text-center">
-                Measured with Google PageSpeed Insights on{" "}
-                {lighthouseReports[0].checkedOn}.
-              </p>
-            </div>
-          </Reveal>
-        )}
       </div>
-
-      {/* Full-width dark band (edge to edge) */}
-      {graph && <div className={lighthouseReports.length > 0 ? "mt-14 sm:mt-16" : ""}>{graph}</div>}
     </section>
   );
 }
