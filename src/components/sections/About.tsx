@@ -34,9 +34,11 @@ import {
 import Reveal from "@/components/ui/Reveal";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import Typewriter from "@/components/ui/Typewriter";
+import ReadMore from "@/components/ui/ReadMore";
 import {
   getSocial,
   techStack,
+  coreToolkit,
   siteImages,
   featuredProjects,
   completedCourses,
@@ -305,7 +307,7 @@ export default function About() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             {/* Left: text, traits, stats, buttons */}
             <div className="lg:col-span-7 min-w-0 order-2 lg:order-1">
-              <div className="space-y-5 text-slate-300 text-sm sm:text-base leading-relaxed">
+              <div className="space-y-5 max-w-[65ch] wrap-break-word text-slate-300 text-sm sm:text-base leading-relaxed">
                 <Reveal direction="left" delay={0}>
                   <p>
                     Hello! I&apos;m <Hl>Lamia Kajal</Hl>, a{" "}
@@ -316,7 +318,8 @@ export default function About() {
                     everything remembered.
                   </p>
                 </Reveal>
-                <Reveal direction="left" delay={100}>
+                {/* The rest of the story stays on this page behind "Read more" */}
+                <ReadMore className="space-y-5">
                   <p>
                     My story began with a simple question: how does a web page
                     actually come alive? Chasing that answer took me through{" "}
@@ -327,8 +330,6 @@ export default function About() {
                     course I kept going, because the web never stands still and
                     neither do I.
                   </p>
-                </Reveal>
-                <Reveal direction="left" delay={200}>
                   <p>
                     I&apos;m happiest where design meets engineering: smooth
                     animations, responsive layouts, clean APIs and code that the
@@ -337,13 +338,11 @@ export default function About() {
                     handles the repetitive parts so I can spend my energy on
                     architecture, details and quality.
                   </p>
-                </Reveal>
-                <Reveal direction="up" delay={250}>
                   <blockquote className="relative pl-5 py-1 border-l-2 border-pink-500/70 text-strong font-medium italic">
                     My goal: build software that feels effortless to use and
                     solid under the hood.
                   </blockquote>
-                </Reveal>
+                </ReadMore>
               </div>
             </div>
 
@@ -666,13 +665,16 @@ export default function About() {
           <p className="text-center text-xs sm:text-sm font-medium uppercase tracking-[0.25em] text-slate-400 mb-6">
             My everyday toolkit
           </p>
+          <p className="sr-only">
+            The full list of my skills is in the Skills section.
+          </p>
           <div className="marquee-wrap overflow-hidden mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
             <div className="marquee-track py-2">
               {/* The list is rendered twice so the loop is seamless */}
-              {[...techStack, ...techStack].map((tech, i) => (
+              {[...coreToolkit, ...coreToolkit].map((tech, i) => (
                 <span
                   key={`${tech}-${i}`}
-                  aria-hidden={i >= techStack.length}
+                  aria-hidden={i >= coreToolkit.length}
                   className="mr-3 shrink-0 px-5 py-2.5 rounded-full bg-card border border-line text-sm font-medium text-slate-300 hover:text-pink-400 hover:border-pink-500/50 transition-colors duration-300"
                 >
                   {tech}

@@ -220,7 +220,7 @@ export default async function Proof() {
   return (
     <section
       id="proof"
-      className="relative w-full pt-16 sm:pt-20 overflow-hidden"
+      className="relative w-full pt-20 sm:pt-28 lg:pt-32 overflow-hidden"
       aria-labelledby="proof-title"
     >
       <div className="w-full max-w-6xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10">

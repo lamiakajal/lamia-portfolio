@@ -1,8 +1,9 @@
 // ==========================================
 // Component: Education Section
 // Description: Animated education section with four parts (in this order):
-//              1) Professional learning (Programming Hero course, self-learning)
-//              2) Academic timeline (BBA, HSC, SSC, Primary, Pre-school)
+//              1+2) Two tabs: "Professional Learning" (shown first) and
+//                 "Academic Background" (BBA, HSC, SSC, Primary, Pre-school: nothing is removed,
+//                 it is one click away). Both tabs are always in the page.
 //              3) Co-curricular & cultural education (Music & Fine Arts)
 //              4) Achievements & certificates (first few here, all on /achievements)
 //              The centre line draws itself, cards slide in from alternating sides
@@ -13,7 +14,7 @@
 
 "use client";
 
-import React from "react";
+import React, { useRef, useState } from "react";
 import { Outfit } from "next/font/google";
 import {
   GraduationCap,
@@ -236,6 +237,110 @@ function EduCard({ item, index = 0 }: { item: EducationItem; index?: number }) {
 }
 
 /* ==========================================================================
+   TABS: "Professional Learning" / "Academic Background"
+   Standard accessible tabs: real buttons with role="tab", aria-selected, aria-controls,
+   arrow keys / Home / End to move, a visible focus ring. BOTH panels are always in the page
+   (the hidden one only has the `hidden` attribute), and without JavaScript both are shown.
+   ========================================================================== */
+
+type EduTab = "professional" | "academic";
+const EDU_TABS: { id: EduTab; label: string; icon: LucideIcon }[] = [
+  { id: "professional", label: "Professional Learning", icon: Laptop },
+  { id: "academic", label: "Academic Background", icon: GraduationCap },
+];
+
+function EducationTabs({
+  professional,
+  academic,
+}: {
+  professional: React.ReactNode;
+  academic: React.ReactNode;
+}) {
+  const [tab, setTab] = useState<EduTab>("professional");
+  const buttons = useRef<Record<EduTab, HTMLButtonElement | null>>({
+    professional: null,
+    academic: null,
+  });
+
+  const select = (id: EduTab, focus = false) => {
+    setTab(id);
+    if (focus) buttons.current[id]?.focus();
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const i = EDU_TABS.findIndex((t) => t.id === tab);
+    let next = i;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % EDU_TABS.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp")
+      next = (i - 1 + EDU_TABS.length) % EDU_TABS.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = EDU_TABS.length - 1;
+    else return;
+    e.preventDefault();
+    select(EDU_TABS[next].id, true);
+  };
+
+  const panels: Record<EduTab, React.ReactNode> = { professional, academic };
+
+  return (
+    <div>
+      <div
+        role="tablist"
+        aria-label="Education"
+        onKeyDown={onKeyDown}
+        className="flex flex-wrap justify-center gap-3 mb-10"
+      >
+        {EDU_TABS.map(({ id, label, icon: Icon }) => {
+          const active = tab === id;
+          return (
+            <button
+              key={id}
+              ref={(el) => {
+                buttons.current[id] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`edu-tab-${id}`}
+              aria-selected={active}
+              aria-controls={`edu-panel-${id}`}
+              tabIndex={active ? 0 : -1}
+              onClick={() => select(id)}
+              className={`inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-full text-sm font-semibold border transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-400 ${
+                active
+                  ? "bg-pink-500/15 border-pink-500/60 text-strong shadow-lg shadow-pink-500/10"
+                  : "bg-card border-line text-slate-300 hover:text-pink-400 hover:border-pink-500/40"
+              }`}
+            >
+              <Icon size={16} aria-hidden className="text-pink-400" />
+              {label}
+            </button>
+          );
+        })}
+      </div>
+
+      {EDU_TABS.map(({ id }) => (
+        <div
+          key={id}
+          role="tabpanel"
+          id={`edu-panel-${id}`}
+          aria-labelledby={`edu-tab-${id}`}
+          hidden={tab !== id}
+          data-edu-panel
+          className="space-y-8"
+        >
+          {panels[id]}
+        </div>
+      ))}
+
+      {/* Without JavaScript the tabs cannot switch, so both panels are shown */}
+      <noscript>
+        <style>{`[data-edu-panel]{display:block!important}[role="tablist"]{display:none!important}`}</style>
+      </noscript>
+    </div>
+  );
+}
+
+/* ==========================================================================
    MAIN COMPONENT
    ========================================================================== */
 
@@ -275,12 +380,11 @@ export default function Education() {
         </Reveal>
 
         {/* ------------------------------------------------------------------
-            1. PROFESSIONAL LEARNING
+            1 + 2. TABS: PROFESSIONAL LEARNING (default) and ACADEMIC BACKGROUND
         ------------------------------------------------------------------ */}
-        <div>
-          <Reveal direction="left">
-            <GroupHeading icon={Laptop} title="Professional Learning" />
-          </Reveal>
+        <EducationTabs
+          professional={
+            <>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {professional.map((item, i) => (
               <Reveal key={item.title} direction="up" delay={i * 130}>
@@ -288,16 +392,10 @@ export default function Education() {
               </Reveal>
             ))}
           </div>
-        </div>
-
-        {/* ------------------------------------------------------------------
-            2. ACADEMIC TIMELINE
-        ------------------------------------------------------------------ */}
-        <div>
-          <Reveal direction="left">
-            <GroupHeading icon={GraduationCap} title="Academic Background" />
-          </Reveal>
-
+            </>
+          }
+          academic={
+            <>
           <Reveal direction="up" threshold={0.03}>
             <div className="relative">
               {/* Line that draws itself from top to bottom */}
@@ -341,7 +439,9 @@ export default function Education() {
               </div>
             </div>
           </Reveal>
-        </div>
+            </>
+          }
+        />
 
         {/* ------------------------------------------------------------------
             3. CO-CURRICULAR & CULTURAL EDUCATION

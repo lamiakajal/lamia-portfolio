@@ -517,6 +517,23 @@ export const techStack: string[] = [
 ];
 
 /**
+ * The SHORT list shown in the "My everyday toolkit" band on the About section.
+ * The full, detailed list (with descriptions) is in the Skills section, and the counter
+ * "Technologies in my stack" still counts the whole `techStack` list above.
+ */
+export const coreToolkit: string[] = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Tailwind CSS",
+  "Node.js",
+  "Express.js",
+  "MongoDB",
+  "Stripe",
+  "AI-Assisted Coding",
+];
+
+/**
  * Courses you have completed. The "Full-stack course completed" counter in the About
  * section counts this list automatically. Add one line here when you finish a new course.
  */
@@ -622,6 +639,24 @@ export const testimonials: Testimonial[] = [
     date: "June 2025",
   },
   {
+    name: "Sumon Babu",
+    image: "/testimonials/reviewer-04.webp",
+    role: "Professional Web Designer And WordPress Developer",
+    text: "Lamia Kajal did an excellent job revamping my website! The communication was great. She always responded quickly and made all changes and updates. She is a pleasure to work with, and she is professional, and I look forward to working with him again on future projects!",
+    source: "linkedin",
+    date: "June 2025",
+  },
+  {
+    name: "Ahmed Emtiaz",
+    image: "/testimonials/reviewer-03.webp",
+    role: "Aspiring Web Designer & WordPress Developer",
+    text: "She is a wonderful person with strong skills. She has assisted me with many things.",
+    source: "linkedin",
+    url: "https://www.linkedin.com/in/ahmed-emtiaz/",
+    date: "June 2025",
+  },
+  // ---- Reviews that mention WordPress are kept at the END on purpose (the text is unchanged) ----
+  {
     name: "Abul Bassar",
     image: "/testimonials/reviewer-01.webp",
     role: "Professional Web Developer & WordPress Expert",
@@ -635,14 +670,6 @@ export const testimonials: Testimonial[] = [
     image: "/testimonials/reviewer-02.webp",
     role: "Professional WordPress WooCommerce Developer",
     text: "I've had the pleasure of working with Lamia Kajal, and she's an outstanding full-stack developer and WordPress designer. Her front-end work is clean and user-friendly, while her back-end skills ensure strong and reliable performance. Lamia is a quick learner, a great problem-solver, and always delivers high-quality work on time. Highly recommended.",
-    source: "linkedin",
-    date: "June 2025",
-  },
-  {
-    name: "Sumon Babu",
-    image: "/testimonials/reviewer-04.webp",
-    role: "Professional Web Designer And WordPress Developer",
-    text: "Lamia Kajal did an excellent job revamping my website! The communication was great. She always responded quickly and made all changes and updates. She is a pleasure to work with, and she is professional, and I look forward to working with him again on future projects!",
     source: "linkedin",
     date: "June 2025",
   },
@@ -662,15 +689,6 @@ export const testimonials: Testimonial[] = [
     text: "Lamia Kajal is a dedicated and skilled web developer with strong expertise in WordPress, proven through his successful work on Fiverr. He's detail-oriented, a great problem solver, and a reliable team player\u2014an asset to any team",
     source: "linkedin",
     url: "https://www.linkedin.com/in/shihabua/",
-    date: "June 2025",
-  },
-  {
-    name: "Ahmed Emtiaz",
-    image: "/testimonials/reviewer-03.webp",
-    role: "Aspiring Web Designer & WordPress Developer",
-    text: "She is a wonderful person with strong skills. She has assisted me with many things.",
-    source: "linkedin",
-    url: "https://www.linkedin.com/in/ahmed-emtiaz/",
     date: "June 2025",
   },
 ];

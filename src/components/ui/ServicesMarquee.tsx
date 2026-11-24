@@ -1,3 +1,12 @@
+// ==========================================
+// Component: ServicesMarquee
+// Description: A thin band between the Projects and Proof sections. It scrolls what Lamia
+//              can build for clients, in a loop. It pauses on hover and stays still for
+//              visitors who asked for reduced motion (see "service-marquee" in globals.css).
+//              To change the words, edit the SERVICES list below.
+// Author: Lamia Kajal (Full Stack Developer)
+// ==========================================
+
 import React from "react";
 import {
   CalendarCheck,

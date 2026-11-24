@@ -27,7 +27,7 @@ import { useToast } from "@/components/ui/ToastProvider";
 import { slugify, type Post, type PostStatus } from "@/lib/blog-types";
 
 const inputClass =
-  "w-full rounded-xl bg-card border border-line px-4 py-3 text-sm text-strong placeholder:text-slate-500 outline-none transition-all duration-300 focus:border-pink-500/70 focus:ring-4 focus:ring-pink-500/15";
+  "w-full rounded-xl bg-card border border-[color:var(--field-border)] px-4 py-3 text-sm text-strong placeholder:text-slate-500 outline-none transition-all duration-300 focus:border-pink-500/70 focus:ring-4 focus:ring-pink-500/15";
 const labelClass = "block text-xs font-semibold text-slate-300 mb-1.5";
 
 export default function PostEditor({ post }: { post?: Post }) {

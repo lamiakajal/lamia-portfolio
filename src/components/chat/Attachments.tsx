@@ -224,7 +224,7 @@ export function AttachmentPicker({ value, onAdd, onRemove, onBusyChange, classNa
               }
             }}
             placeholder="Paste a Google Drive / Dropbox / YouTube link (https://...)"
-            className="flex-1 rounded-xl bg-card border border-line px-3 py-2 text-xs text-strong placeholder:text-slate-500 outline-none focus:border-pink-500/70"
+            className="flex-1 rounded-xl bg-card border border-[color:var(--field-border)] px-3 py-2 text-xs text-strong placeholder:text-slate-500 outline-none focus:border-pink-500/70"
           />
           <button type="button" onClick={addLink} className="rounded-xl border border-pink-500/50 bg-pink-500/10 px-3 text-xs font-semibold text-strong hover:bg-pink-500/20">
             Add

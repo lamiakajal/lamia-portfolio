@@ -7,9 +7,15 @@
 //   2. Copy the TEMPLATE below, paste it in the list where it should appear and fill it in.
 //   3. ORDER: the first one in the list is shown first. Move a block up or down (Alt + Up / Down in VS Code).
 //   4. The home page shows the first HOME_ACHIEVEMENT_LIMIT items; everything is on /achievements.
+//   5. Every certificate gets its own page: /certificates/<slug>. The `slug` is part of the web
+//      address, so keep it readable (lowercase, words joined with "-") and do NOT change it
+//      later (old links would stop working).
+//   6. The detail page shows the optional fields below ONLY when you fill them in: skills,
+//      takeaways, projectExamples, credentialId and verifyUrl. Nothing is guessed or invented.
 //
 // TEMPLATE:
 //   {
+//     slug: "ai-driven-full-stack-web-engineering",   // the page address: /certificates/<slug>
 //     title: "AI-Driven Full Stack Web Engineering",
 //     issuer: "Programming Hero",
 //     date: "2026",
@@ -19,12 +25,19 @@
 //     featured: true,                      // optional: adds a "Core skill" badge
 //     credentialId: "ABC-123",             // optional
 //     verifyUrl: "https://...",            // optional: a "Verify" button appears
+//     skills: ["Next.js", "MongoDB"],      // optional: topics you learned
+//     takeaways: "What this course gave me, in your own words.",   // optional
+//     projectExamples: [                   // optional: where you used it
+//       { title: "PizzaHub", text: "How you used it.", projectSlug: "pizzahub" },
+//     ],
 //   },
 // ==========================================
 
 export type AchievementCategory = "Development" | "AI" | "Design";
 
 export interface Achievement {
+  /** Used in the page address: /certificates/<slug>. Lowercase, "-" between words. Do not change it later. */
+  slug: string;
   title: string;
   issuer: string;
   date: string;
@@ -36,6 +49,13 @@ export interface Achievement {
   featured?: boolean;
   credentialId?: string;
   verifyUrl?: string;
+  /** Optional detail-page content. Each part is shown only when it is filled in. */
+  /** Topics and skills learned in this course */
+  skills?: string[];
+  /** Your own experience / what you took away (written by you) */
+  takeaways?: string;
+  /** Where you applied it. `projectSlug` links to /projects/<projectSlug> */
+  projectExamples?: { title: string; text: string; projectSlug?: string }[];
 }
 
 /** How many achievements the home page shows (the rest are on /achievements) */
@@ -44,6 +64,7 @@ export const HOME_ACHIEVEMENT_LIMIT = 4;
 export const achievements: Achievement[] = [
   // The Programming Hero certificate goes HERE (first) when you have it. Use the template above.
   {
+    slug: "full-stack-web-development",
     title: "Full Stack & Web Development (Course 309)",
     issuer: "Codemanbd",
     date: "2025",
@@ -53,6 +74,7 @@ export const achievements: Achievement[] = [
     featured: true,
   },
   {
+    slug: "claude-ai-masterclass",
     title: "Claude AI Masterclass",
     issuer: "Learning Bangladesh",
     date: "Nov 2026",
@@ -63,6 +85,7 @@ export const achievements: Achievement[] = [
     verifyUrl: "https://learningbangladesh.com/verify-certificate/LB-2026-HCTNYWYW",
   },
   {
+    slug: "heygen-mastery",
     title: "HeyGen Mastery",
     issuer: "Learning Bangladesh",
     date: "Oct 2026",
@@ -73,6 +96,7 @@ export const achievements: Achievement[] = [
     verifyUrl: "https://learningbangladesh.com/verify-certificate/LB-2026-2356",
   },
   {
+    slug: "ui-ux-design",
     title: "UI/UX Design (Batch SSB_599)",
     issuer: "Shikhbe Shobai",
     date: "May 2024",
@@ -81,6 +105,7 @@ export const achievements: Achievement[] = [
     imageSmall: "/certificates/shikhbe-shobai-ui-ux-design-sm.webp",
   },
   {
+    slug: "graphic-and-ui-design",
     title: "Graphic and UI Design (Batch SSB_551)",
     issuer: "Shikhbe Shobai",
     date: "Aug 2023",
@@ -89,6 +114,7 @@ export const achievements: Achievement[] = [
     imageSmall: "/certificates/shikhbe-shobai-graphic-ui-design-sm.webp",
   },
   {
+    slug: "wordpress-ecommerce",
     title: "WordPress & eCommerce (Course 318)",
     issuer: "Codemanbd",
     date: "2025",

@@ -143,7 +143,7 @@ export default function InboxList({ initial }: { initial: MessageItem[] }) {
                 rows={4}
                 maxLength={5000}
                 placeholder={`Write your reply to ${m.name} (it is sent to ${m.email})`}
-                className="w-full resize-y rounded-xl bg-card border border-line px-4 py-3 text-sm text-strong placeholder:text-slate-500 outline-none focus:border-pink-500/70 focus:ring-4 focus:ring-pink-500/15"
+                className="w-full resize-y rounded-xl bg-card border border-[color:var(--field-border)] px-4 py-3 text-sm text-strong placeholder:text-slate-500 outline-none focus:border-pink-500/70 focus:ring-4 focus:ring-pink-500/15"
               />
               <div className="flex flex-wrap items-center gap-3">
                 <button

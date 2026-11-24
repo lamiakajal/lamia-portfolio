@@ -17,9 +17,13 @@ interface TypewriterProps {
 export default function Typewriter({ words, className = "" }: TypewriterProps) {
   const text = useTypewriter(words);
   return (
-    <span className={className} aria-live="polite">
-      {text}
-      <span className="type-cursor" aria-hidden />
+    <span className={className}>
+      {/* Screen readers get the full lines once, not every typed letter */}
+      <span className="sr-only">{words.join(". ")}</span>
+      <span aria-hidden>
+        {text}
+        <span className="type-cursor" />
+      </span>
     </span>
   );
 }

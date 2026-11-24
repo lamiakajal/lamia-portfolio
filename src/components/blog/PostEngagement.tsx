@@ -218,7 +218,7 @@ export default function PostEngagement({
               rows={3}
               maxLength={1000}
               placeholder="Share your thoughts..."
-              className="w-full rounded-2xl bg-card border border-line px-4 py-3 text-sm text-strong placeholder:text-slate-500 outline-none transition-all focus:border-pink-500/70 focus:ring-4 focus:ring-pink-500/15 resize-y"
+              className="w-full rounded-2xl bg-card border border-[color:var(--field-border)] px-4 py-3 text-sm text-strong placeholder:text-slate-500 outline-none transition-all focus:border-pink-500/70 focus:ring-4 focus:ring-pink-500/15 resize-y"
             />
             <div className="mt-3 flex items-center justify-between gap-3">
               <span className="text-xs text-slate-500">{text.length}/1000 • commenting as {user.name}</span>

@@ -11,7 +11,7 @@ import { Loader2, Mail, Send } from "lucide-react";
 import { useToast } from "@/components/ui/ToastProvider";
 
 const inputClass =
-  "w-full rounded-xl bg-card border border-line px-4 py-3 text-sm text-strong placeholder:text-slate-500 outline-none transition-all focus:border-pink-500/70 focus:ring-4 focus:ring-pink-500/15";
+  "w-full rounded-xl bg-card border border-[color:var(--field-border)] px-4 py-3 text-sm text-strong placeholder:text-slate-500 outline-none transition-all focus:border-pink-500/70 focus:ring-4 focus:ring-pink-500/15";
 
 export default function MessageMe({
   loggedIn,

@@ -266,6 +266,14 @@ function Coverflow({
 
   const go = (step: number) => setActive((a) => (a + step + n) % n);
 
+  // Visitors who asked for reduced motion get a carousel that does NOT turn by itself
+  // (they can still press Play, or use the arrows and dots)
+  useEffect(() => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setPaused(true), 0);
+    return () => clearTimeout(t);
+  }, []);
+
   // Turns by itself every few seconds, unless the visitor is interacting
   useEffect(() => {
     if (paused || held || holdAutoplay || n < 2) return;

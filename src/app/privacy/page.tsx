@@ -41,9 +41,21 @@ export default function PrivacyPage() {
             private. Your name and picture may appear next to your comments. Passwords are stored in a protected (hashed) form.
           </p>
 
-          <h2 className={h2}>Messages</h2>
+          <h2 className={h2}>Messages and attachments</h2>
           <p>
-            Messages you send from the contact form or your inbox are kept so I can reply, and may be copied to my email.
+            When you send a message from the contact form or your inbox, your name, email address, subject and message are
+            saved in the site&apos;s database so I can read and reply. A message from the contact form is also emailed to me,
+            and my reply is emailed to you. The email service used for this is Resend.
+          </p>
+          <p>
+            If you attach a file, picture, video or voice message (up to 10 MB each), it is uploaded to the file storage
+            service Cloudinary. A link to the file is saved with your message and included in the email to me. If you only
+            paste a link (for example a Google Drive link), just that link is saved.
+          </p>
+          <p>
+            Messages and attached files are not deleted automatically: they stay until I delete them. To prevent spam, the site
+            briefly counts how many messages and uploads come from the same network address; this count is kept only in the
+            server&apos;s memory (it is not saved in the database) and disappears when the server restarts.
           </p>
 
           <h2 className={h2}>Your choices</h2>

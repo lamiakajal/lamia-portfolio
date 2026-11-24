@@ -1,6 +1,7 @@
 // sitemap.xml: list of every public page (home, projects, blog posts) for Google.
 import type { MetadataRoute } from "next";
 import { contactInfo, projectsData, siteImages } from "@/data/portfolioData";
+import { achievements } from "@/data/achievements";
 import { isDbConfigured } from "@/lib/mongodb";
 import { listPublishedPosts } from "@/lib/blog";
 
@@ -22,6 +23,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/projects`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/achievements`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    ...achievements.map((a) => ({
+      url: `${base}/certificates/${a.slug}`,
+      lastModified: now,
+      changeFrequency: "yearly" as const,
+      priority: 0.4,
+    })),
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     ...projectsData.map((p) => ({
       url: `${base}/projects/${p.slug}`,

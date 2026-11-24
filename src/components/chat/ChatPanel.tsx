@@ -103,7 +103,7 @@ export default function ChatPanel({
             rows={2}
             maxLength={MAX_CHAT_LENGTH}
             placeholder={placeholder}
-            className="flex-1 resize-none rounded-xl bg-card border border-line px-4 py-3 text-sm text-strong placeholder:text-slate-500 outline-none transition-all focus:border-pink-500/70 focus:ring-4 focus:ring-pink-500/15"
+            className="flex-1 resize-none rounded-xl bg-card border border-[color:var(--field-border)] px-4 py-3 text-sm text-strong placeholder:text-slate-500 outline-none transition-all focus:border-pink-500/70 focus:ring-4 focus:ring-pink-500/15"
           />
           <button
             type="button"
