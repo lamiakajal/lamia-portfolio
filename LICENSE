@@ -1,0 +1,33 @@
+Proprietary License
+
+Copyright (c) 2026 Lamia Kajal. All rights reserved.
+
+This repository is public so that recruiters, clients and fellow developers can look at
+my work. Being public does NOT make it open source.
+
+1. WHAT YOU MAY DO
+   - View and read the source code, text and images in this repository.
+   - Fork the repository on GitHub, as allowed by the GitHub Terms of Service, only so
+     that you can view it or propose a change to me through a pull request.
+   - Quote short snippets with a clear credit and a link to this repository, for example
+     in a review, an article or a discussion about the code.
+
+2. WHAT YOU MAY NOT DO without my prior written permission
+   - Copy, reuse, modify, publish, distribute, sell or sublicense this code, in whole or in
+     part, for any other website, product or service.
+   - Use the design, layout, name, logo, photographs, certificates, client reviews, blog
+     content, written text or any other personal content in this repository.
+   - Present this work, or work derived from it, as your own.
+
+3. THIRD-PARTY SOFTWARE
+   This project uses open-source packages (for example Next.js, React and Tailwind CSS).
+   They keep their own licenses, which are listed in their own packages. This license
+   does not change them.
+
+4. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+   ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+To ask for permission, write to contact@lamiakajal.com.

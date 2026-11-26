@@ -19,7 +19,9 @@ export default function Typewriter({ words, className = "" }: TypewriterProps) {
   return (
     <span className={className}>
       {/* Screen readers get the full lines once, not every typed letter */}
-      <span className="sr-only">{words.join(". ")}</span>
+      <span className="sr-only">
+        {words.map((w) => (/[.!?]$/.test(w) ? w : `${w}.`)).join(" ")}
+      </span>
       <span aria-hidden>
         {text}
         <span className="type-cursor" />

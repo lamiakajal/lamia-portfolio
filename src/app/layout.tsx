@@ -76,15 +76,12 @@ export const metadata: Metadata = {
     "MongoDB",
   ],
   authors: [{ name: "Lamia Kajal" }],
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
-  },
+  // Icons and share images come from files in this folder (Next.js picks them up by name):
+  // icon.svg, favicon.ico, apple-icon.png, opengraph-image.jpg, twitter-image.jpg
   openGraph: {
     title: "Lamia Kajal | Full Stack Developer (Next.js, Node.js, TypeScript)",
     description:
-      "Explore full-stack web applications, interactive UI work and project case studies by Lamia Kajal.",
+      "Full-stack developer building Next.js, Node.js and MongoDB apps. See my work: PizzaHub, Mewazar, UnityPulse and more.",
     url: "https://lamiakajal.com",
     siteName: "Lamia Kajal Portfolio",
     type: "website",
