@@ -57,25 +57,35 @@
   [data-ogsb] .bg-code{background-color:#12081A !important}
   [data-ogsb] .bg-pill{background-color:#FDE9F4 !important}
 
-  /* Phones and small windows */
-  @media only screen and (max-width:620px){
+  /* Phones and narrow windows */
+  @media only screen and (max-width:640px){
     .outer{padding:0 !important}
     .container{width:100% !important;max-width:100% !important;border-radius:0 !important}
     .pad{padding-left:22px !important;padding-right:22px !important}
     .h1{font-size:26px !important;line-height:33px !important}
-    .stack{display:block !important;width:100% !important;max-width:100% !important;box-sizing:border-box !important}
-    .portrait-cell{padding:24px 0 0 0 !important;text-align:center !important}
+    .pc-pad{padding:24px 20px 26px 20px !important}
+    .pc-img{max-width:100% !important;text-align:center !important}
     .portrait{margin:0 auto !important}
-    .card-text{padding:14px 20px 26px 20px !important;text-align:center !important;box-sizing:border-box !important}
-    .card-text div{text-align:center !important}
-    .svc{padding:0 0 18px 0 !important}
-    .cta-pad{padding:32px 20px 30px 20px !important}
-    .code{font-size:12px !important}
-    .btn-table{width:100% !important}
-    .btn-cell{display:block !important;width:100% !important;max-width:100% !important;padding:0 0 12px 0 !important}
-    .btn-cell-2{padding:0 !important}
-    .btn-link{display:block !important;text-align:center !important;width:auto !important}
-    .gap{display:none !important}
+    .pc-txt{max-width:100% !important;text-align:center !important}
+    .pc-in{padding:14px 0 0 0 !important;text-align:center !important}
+    .pc-in div{text-align:center !important}
+    .col-svc{max-width:100% !important}
+    .svc-in{padding:0 0 18px 0 !important}
+    .cta-pad{padding:32px 20px 24px 20px !important}
+    .btn-wrap{max-width:100% !important;margin:0 0 12px 0 !important}
+  }
+  /* Small phones (iPhone SE, Galaxy A series in compact mode and similar) */
+  @media only screen and (max-width:380px){
+    .pad{padding-left:16px !important;padding-right:16px !important}
+    .h1{font-size:23px !important;line-height:30px !important}
+    .cta-pad{padding:28px 14px 20px 14px !important}
+    .cta-h{font-size:23px !important;line-height:30px !important}
+    .btn-link{font-size:14px !important;padding-left:10px !important;padding-right:10px !important}
+    .pill{padding:8px 12px !important;font-size:12px !important}
+  }
+  /* Large screens: a little more breathing room */
+  @media only screen and (min-width:1100px){
+    .outer{padding-top:40px !important}
   }
 </style>
 </head>
@@ -109,40 +119,47 @@
     <!-- Profile card -->
     <tr><td class="pad bg-card" style="padding:26px 40px 6px 40px;background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-blush" style="background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border-radius:14px;">
-        <tr>
-          <td class="stack portrait-cell" width="164" valign="middle" style="width:164px;padding:20px 0 20px 22px;">
-            <img class="portrait" src="https://www.lamiakajal.com/email/portrait.jpg" width="132" height="132" alt="Lamia Kajal" style="display:block;width:132px;height:132px;border-radius:66px;border:4px solid #FFFFFF;">
-          </td>
-          <td class="stack card-text" valign="middle" style="padding:20px 24px 20px 12px;font-family:Arial,Helvetica,sans-serif;">
-            <div class="tx-ink" style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:28px;font-weight:700;color:#1B1230;">Lamia Kajal</div>
-            <div class="tx-pink" style="font-size:15px;line-height:23px;font-weight:bold;color:#CF216B;">Full Stack Developer</div>
-            <div class="tx-body" style="padding-top:6px;font-size:14px;line-height:22px;color:#3A3148;">Next.js, TypeScript, React, Node.js, MongoDB and Tailwind CSS.</div>
-          </td>
-        </tr>
+        <tr><td class="pc-pad" style="padding:20px 20px 20px 22px;">
+          <div style="font-size:0;line-height:0;text-align:left;">
+            <!--[if mso]><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="150" valign="middle"><![endif]-->
+            <div class="pc-img" style="display:inline-block;width:100%;max-width:150px;vertical-align:middle;text-align:left;">
+              <img class="portrait" src="https://www.lamiakajal.com/email/portrait.jpg" width="132" height="132" alt="Lamia Kajal" style="display:block;width:132px;height:132px;border-radius:66px;border:4px solid #FFFFFF;">
+            </div>
+            <!--[if mso]></td><td valign="middle"><![endif]-->
+            <div class="pc-txt" style="display:inline-block;width:100%;max-width:300px;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;">
+              <div class="pc-in" style="padding:0 0 0 8px;">
+                <div class="tx-ink" style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:28px;font-weight:700;color:#1B1230;">Lamia Kajal</div>
+                <div class="tx-pink" style="font-size:15px;line-height:23px;font-weight:bold;color:#CF216B;">Full Stack Developer</div>
+                <div class="tx-body" style="padding-top:6px;font-size:14px;line-height:22px;color:#3A3148;">Next.js, TypeScript, React, Node.js, MongoDB and Tailwind CSS.</div>
+              </div>
+            </div>
+            <!--[if mso]></td></tr></table><![endif]-->
+          </div>
+        </td></tr>
       </table>
     </td></tr>
 
     <!-- What I can build -->
     <tr><td class="pad bg-card" style="padding:34px 40px 4px 40px;background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);">
       <h2 class="tx-ink" style="margin:0 0 18px 0;font-family:Georgia,'Times New Roman',serif;font-size:23px;line-height:29px;font-weight:700;color:#1B1230;">What I can build for you</h2>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-        <tr>
-          <td class="stack svc" width="50%" valign="top" style="padding:0 18px 20px 0;font-family:Arial,Helvetica,sans-serif;">
+      <div style="font-size:0;line-height:0;text-align:left;"><!--[if mso]><table role="presentation" width="520" cellpadding="0" cellspacing="0" border="0"><tr><td width="260" valign="top"><![endif]--><div class="col-svc" style="display:inline-block;width:100%;max-width:260px;vertical-align:top;">
+          <div class="svc-in" style="padding:0 16px 20px 0;font-family:Arial,Helvetica,sans-serif;">
             <div class="tx-pink" style="font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:23px;font-weight:700;color:#CF216B;">Full-stack web apps</div>
-            <div class="tx-body" style="padding-top:4px;font-size:14px;line-height:22px;color:#3A3148;">Dashboards, tools and platforms with a clean interface, a solid API and a database that scales.</div></td>
-          <td class="stack svc" width="50%" valign="top" style="padding:0 0 20px 18px;font-family:Arial,Helvetica,sans-serif;">
+            <div class="tx-body" style="padding-top:4px;font-size:14px;line-height:22px;color:#3A3148;">Dashboards, tools and platforms with a clean interface, a solid API and a database that scales.</div>
+          </div></div><!--[if mso]></td><td width="260" valign="top"><![endif]--><div class="col-svc" style="display:inline-block;width:100%;max-width:260px;vertical-align:top;">
+          <div class="svc-in" style="padding:0 16px 20px 0;font-family:Arial,Helvetica,sans-serif;">
             <div class="tx-pink" style="font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:23px;font-weight:700;color:#CF216B;">Online stores</div>
-            <div class="tx-body" style="padding-top:4px;font-size:14px;line-height:22px;color:#3A3148;">Shops with an admin panel to manage products, stock, orders, coupons and reviews.</div></td>
-        </tr>
-        <tr>
-          <td class="stack svc" width="50%" valign="top" style="padding:0 18px 20px 0;font-family:Arial,Helvetica,sans-serif;">
+            <div class="tx-body" style="padding-top:4px;font-size:14px;line-height:22px;color:#3A3148;">Shops with an admin panel to manage products, stock, orders, coupons and reviews.</div>
+          </div></div><!--[if mso]></td></tr></table><![endif]--></div>
+      <div style="font-size:0;line-height:0;text-align:left;"><!--[if mso]><table role="presentation" width="520" cellpadding="0" cellspacing="0" border="0"><tr><td width="260" valign="top"><![endif]--><div class="col-svc" style="display:inline-block;width:100%;max-width:260px;vertical-align:top;">
+          <div class="svc-in" style="padding:0 16px 20px 0;font-family:Arial,Helvetica,sans-serif;">
             <div class="tx-pink" style="font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:23px;font-weight:700;color:#CF216B;">Landing pages</div>
-            <div class="tx-body" style="padding-top:4px;font-size:14px;line-height:22px;color:#3A3148;">Fast, responsive pages with smooth animations that look sharp on every screen.</div></td>
-          <td class="stack svc" width="50%" valign="top" style="padding:0 0 20px 18px;font-family:Arial,Helvetica,sans-serif;">
+            <div class="tx-body" style="padding-top:4px;font-size:14px;line-height:22px;color:#3A3148;">Fast, responsive pages with smooth animations that look sharp on every screen.</div>
+          </div></div><!--[if mso]></td><td width="260" valign="top"><![endif]--><div class="col-svc" style="display:inline-block;width:100%;max-width:260px;vertical-align:top;">
+          <div class="svc-in" style="padding:0 16px 20px 0;font-family:Arial,Helvetica,sans-serif;">
             <div class="tx-pink" style="font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:23px;font-weight:700;color:#CF216B;">Secure sign-in</div>
-            <div class="tx-body" style="padding-top:4px;font-size:14px;line-height:22px;color:#3A3148;">User accounts and protected pages built properly with BetterAuth.</div></td>
-        </tr>
-      </table>
+            <div class="tx-body" style="padding-top:4px;font-size:14px;line-height:22px;color:#3A3148;">User accounts and protected pages built properly with BetterAuth.</div>
+          </div></div><!--[if mso]></td></tr></table><![endif]--></div>
     </td></tr>
 
     <!-- Recent work -->
@@ -169,38 +186,22 @@
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-ink" style="background-color:#05010A;background-image:linear-gradient(#05010A,#05010A);border:1px solid #3A1233;border-radius:18px;overflow:hidden;">
         <tr><td height="5" style="height:5px;line-height:5px;font-size:0;background-color:#E735AC;background-image:linear-gradient(90deg,#E735AC,#F13EB8,#FE96CC);">&nbsp;</td></tr>
         <tr><td class="cta-pad bg-ink" align="center" style="padding:36px 34px 34px 34px;background-color:#05010A;background-image:linear-gradient(#05010A,#05010A);font-family:Arial,Helvetica,sans-serif;text-align:center;">
-          <div class="tx-white" style="font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:35px;font-weight:700;color:#FFFFFF;text-align:center;">Have a project in mind?</div>
+          <div class="cta-h tx-white" style="font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:35px;font-weight:700;color:#FFFFFF;text-align:center;">Have a project in mind?</div>
           <div class="tx-soft" style="padding:12px 0 24px 0;font-size:15px;line-height:24px;color:#D9BFD0;text-align:center;">Tell me what you want to build, who it is for and when you need it. I read and reply to every message myself.</div>
 
           <!-- animated typing code card (first frame shows the full code, so Outlook desktop still looks right) -->
-          <img src="https://www.lamiakajal.com/email/lamia-code.gif" width="450" height="200" alt="const lamia = { role: 'Full Stack Developer', stack: ['Next.js', 'Node.js', 'MongoDB'], openToWork: true }" style="display:block;width:100%;max-width:450px;height:auto;margin:0 auto 28px auto;border:0;background-color:#12081A;border-radius:14px;color:#F3E7F0;font-family:Courier New,monospace;font-size:13px;line-height:20px;">
+          <img src="https://www.lamiakajal.com/email/lamia-code.gif" width="450" height="200" alt="const lamia = { role: 'Full Stack Developer', stack: ['Next.js', 'Node.js', 'MongoDB'], openToWork: true }" style="display:block;width:100%;max-width:450px;height:auto;margin:0 auto 28px auto;border:0;background-color:#12081A;border-radius:14px;color:#F3E7F0;font-family:'Courier New',monospace;font-size:13px;line-height:20px;">
 
-          <!-- buttons: side by side on desktop, stacked with equal full width on phones -->
-          <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" class="btn-table" style="margin:0 auto;width:auto;">
-            <tr>
-              <td class="btn-cell" width="268" align="center" valign="top" style="width:268px;padding:0;">
-                <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://www.lamiakajal.com/#contact" style="height:50px;v-text-anchor:middle;width:268px;" arcsize="50%" stroke="f" fillcolor="#E735AC"><w:anchorlock/><center style="font-family:Arial,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;">Tell me about your project</center></v:roundrect><![endif]-->
-                <!--[if !mso]><!-->
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr>
-                  <td align="center" bgcolor="#E735AC" style="border-radius:999px;background-color:#E735AC;background-image:linear-gradient(90deg,#E735AC,#F13EB8);">
-                    <a class="btn-link tx-white" href="https://www.lamiakajal.com/#contact" target="_blank" style="display:block;padding:15px 20px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:20px;font-weight:bold;color:#FFFFFF;text-decoration:none;text-align:center;border-radius:999px;">Tell me about your project</a>
-                  </td></tr></table>
-                <!--<![endif]-->
-              </td>
-              <td class="gap" width="12" style="width:12px;font-size:0;line-height:0;">&nbsp;</td>
-              <td class="btn-cell btn-cell-2" width="180" align="center" valign="top" style="width:180px;padding:0;">
-                <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://www.lamiakajal.com/#projects" style="height:50px;v-text-anchor:middle;width:180px;" arcsize="50%" strokecolor="#7A2F68" strokeweight="1px" fill="f"><w:anchorlock/><center style="font-family:Arial,sans-serif;font-size:15px;font-weight:bold;color:#FE96CC;">View my projects</center></v:roundrect><![endif]-->
-                <!--[if !mso]><!-->
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr>
-                  <td align="center" style="border:1px solid #7A2F68;border-radius:999px;">
-                    <a class="btn-link tx-lpink" href="https://www.lamiakajal.com/#projects" target="_blank" style="display:block;padding:14px 20px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:20px;font-weight:bold;color:#FE96CC;text-decoration:none;text-align:center;border-radius:999px;">View my projects</a>
-                  </td></tr></table>
-                <!--<![endif]-->
-              </td>
-            </tr>
-          </table>
+          <!-- buttons: side by side when there is room, stacked and full width on phones -->
+          <div style="font-size:0;line-height:0;text-align:center;">
+            <!--[if mso]><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+            <div class="btn-wrap" style="display:inline-block;width:100%;max-width:268px;margin:0 6px 12px 6px;vertical-align:top;"><!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://www.lamiakajal.com/#contact" style="height:50px;v-text-anchor:middle;width:268px;" arcsize="50%" stroke="f" fillcolor="#E735AC"><w:anchorlock/><center style="font-family:Arial,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;">Tell me about your project</center></v:roundrect><![endif]--><!--[if !mso]><!--><a class="btn-link tx-white" href="https://www.lamiakajal.com/#contact" target="_blank" style="display:block;padding:15px 16px;background-color:#E735AC;background-image:linear-gradient(90deg,#E735AC,#F13EB8);border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:20px;font-weight:bold;color:#FFFFFF;text-decoration:none;text-align:center;mso-hide:all;">Tell me about your project</a><!--<![endif]--></div>
+            <!--[if mso]></td><td width="12">&nbsp;</td><td><![endif]-->
+            <div class="btn-wrap" style="display:inline-block;width:100%;max-width:180px;margin:0 6px 12px 6px;vertical-align:top;"><!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://www.lamiakajal.com/#projects" style="height:50px;v-text-anchor:middle;width:180px;" arcsize="50%" strokecolor="#7A2F68" strokeweight="1px" fill="f"><w:anchorlock/><center style="font-family:Arial,sans-serif;font-size:15px;font-weight:bold;color:#FE96CC;">View my projects</center></v:roundrect><![endif]--><!--[if !mso]><!--><a class="btn-link tx-lpink" href="https://www.lamiakajal.com/#projects" target="_blank" style="display:block;padding:14px 16px;border:1px solid #7A2F68;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:20px;font-weight:bold;color:#FE96CC;text-decoration:none;text-align:center;mso-hide:all;">View my projects</a><!--<![endif]--></div>
+            <!--[if mso]></td></tr></table><![endif]-->
+          </div>
 
-          <div class="tx-dim" style="padding-top:22px;font-size:13px;line-height:20px;color:#A58597;text-align:center;">Prefer email? Write to <a class="tx-lpink" href="mailto:contact@lamiakajal.com" style="color:#FE96CC;text-decoration:underline;">contact@lamiakajal.com</a></div>
+          <div class="tx-dim" style="padding-top:12px;font-size:13px;line-height:20px;color:#A58597;text-align:center;">Prefer email? Write to <a class="tx-lpink" href="mailto:contact@lamiakajal.com" style="color:#FE96CC;text-decoration:underline;">contact@lamiakajal.com</a></div>
         </td></tr>
       </table>
     </td></tr>
@@ -215,13 +216,13 @@
     <!-- Find me online -->
     <tr><td class="pad bg-card" align="center" style="padding:22px 36px 34px 36px;background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);text-align:center;">
       <div style="border-top:1px solid #F1DCE8;font-size:0;line-height:0;height:0;margin:0 0 20px 0;">&nbsp;</div>
-          <a class="bg-pill tx-pink" href="https://www.lamiakajal.com" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">lamiakajal.com</a>
-          <a class="bg-pill tx-pink" href="https://github.com/lamiakajal" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">GitHub</a>
-          <a class="bg-pill tx-pink" href="https://www.linkedin.com/in/lamiakajal" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">LinkedIn</a>
-          <a class="bg-pill tx-pink" href="https://www.instagram.com/lamiakajal" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">Instagram</a>
-          <a class="bg-pill tx-pink" href="https://www.facebook.com/lamiakajal" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">Facebook</a>
-          <a class="bg-pill tx-pink" href="https://www.facebook.com/lamiakajalofficial" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">Facebook Page</a>
-          <a class="bg-pill tx-pink" href="https://www.youtube.com/@lamiakajal" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">YouTube</a>
+          <a class="pill bg-pill tx-pink" href="https://www.lamiakajal.com" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">lamiakajal.com</a>
+          <a class="pill bg-pill tx-pink" href="https://github.com/lamiakajal" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">GitHub</a>
+          <a class="pill bg-pill tx-pink" href="https://www.linkedin.com/in/lamiakajal" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">LinkedIn</a>
+          <a class="pill bg-pill tx-pink" href="https://www.instagram.com/lamiakajal" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">Instagram</a>
+          <a class="pill bg-pill tx-pink" href="https://www.facebook.com/lamiakajal" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">Facebook</a>
+          <a class="pill bg-pill tx-pink" href="https://www.facebook.com/lamiakajalofficial" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">Facebook Page</a>
+          <a class="pill bg-pill tx-pink" href="https://www.youtube.com/@lamiakajal" target="_blank" style="display:inline-block;margin:0 4px 10px 4px;padding:9px 16px;background-color:#FDE9F4;background-image:linear-gradient(#FDE9F4,#FDE9F4);border:1px solid #F1CBE0;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#CF216B;text-decoration:none;">YouTube</a>
     </td></tr>
 
   </table>
@@ -234,7 +235,7 @@
       <div align="center" style="text-align:center;margin:0 0 4px 0;">You are receiving this email because you are in my contacts or asked to hear from me.</div>
       <div align="center" style="text-align:center;margin:0 0 4px 0;">Not interested? <a class="tx-muted" href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#7A6B88;text-decoration:underline;">Unsubscribe</a> at any time.</div>
       <div align="center" style="text-align:center;margin:0;">Lamia Kajal, Full Stack Developer<br>
-      <a href="https://www.lamiakajal.com" target="_blank" style="color:#7A6B88;text-decoration:none;">Demra, Dhaka 1361, Bangladesh</a></div><!-- Marketing emails to the US/EU should show a full postal address or PO box -->
+      <a href="https://www.lamiakajal.com" target="_blank" style="color:#7A6B88;text-decoration:none;">Dhaka, Bangladesh</a></div>
     </td></tr>
   </table>
 

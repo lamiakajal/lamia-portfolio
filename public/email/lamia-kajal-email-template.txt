@@ -33,4 +33,5 @@ YouTube: https://www.youtube.com/@lamiakajal
 --
 You are receiving this email because you are in my contacts or asked to hear from me.
 Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}
-Lamia Kajal, Full Stack Developer, Demra, Dhaka 1361, Bangladesh
+Lamia Kajal, Full Stack Developer
+Dhaka, Bangladesh
