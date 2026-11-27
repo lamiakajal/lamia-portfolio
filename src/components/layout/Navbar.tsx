@@ -7,7 +7,7 @@
 
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -25,6 +25,7 @@ import {
 import { Outfit } from "next/font/google";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import AuthButton from "@/components/auth/AuthButton";
+import { navControl } from "@/lib/nav-styles";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -69,6 +70,7 @@ const allIds = links.flatMap((l) => [l.id, ...(l.children?.map((c) => c.id) ?? [
 function NavDropdown({ link, active }: { link: NavLink; active: string }) {
   const [open, setOpen] = useState(false);
   const groupActive = active === link.id || (link.children ?? []).some((c) => c.id === active);
+  const panelId = useId();
 
   useEffect(() => {
     if (!open) return;
@@ -88,24 +90,24 @@ function NavDropdown({ link, active }: { link: NavLink; active: string }) {
     >
       <button
         type="button"
-        aria-haspopup="menu"
         aria-expanded={open}
+        aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className={`relative py-1 inline-flex items-center gap-1 transition-colors duration-300 ${
+        className={`relative inline-flex min-h-10 items-center gap-1 transition-colors duration-300 ${
           groupActive ? "text-pink-300" : "text-slate-400 hover:text-pink-400"
         }`}
       >
         {link.label}
         <ChevronDown size={14} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
         <span
-          className={`absolute left-0 -bottom-0.5 h-0.5 w-full origin-left rounded-full bg-linear-to-r from-pink-500 to-fuchsia-400 transition-transform duration-300 ${
+          className={`absolute left-0 bottom-1 h-0.5 w-full origin-left rounded-full bg-linear-to-r from-pink-500 to-fuchsia-400 transition-transform duration-300 ${
             groupActive ? "scale-x-100" : "scale-x-0"
           }`}
         />
       </button>
 
       <div
-        role="menu"
+        id={panelId}
         className={`absolute left-1/2 top-full w-72 -translate-x-1/2 pt-4 transition-all duration-200 ${
           open ? "translate-y-0 opacity-100 pointer-events-auto" : "translate-y-2 opacity-0 pointer-events-none"
         }`}
@@ -117,10 +119,9 @@ function NavDropdown({ link, active }: { link: NavLink; active: string }) {
               <Link
                 key={c.id}
                 href={`/#${c.id}`}
-                role="menuitem"
                 tabIndex={open ? 0 : -1}
                 onClick={() => setOpen(false)}
-                className={`group/item flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-pink-500/10 ${
+                className={`group/item flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 transition-colors hover:bg-pink-500/10 ${
                   active === c.id ? "bg-pink-500/10" : ""
                 }`}
               >
@@ -150,13 +151,18 @@ export default function Navbar() {
   const [skillsOpen, setSkillsOpen] = useState(false);
   const pathname = usePathname();
 
-  // Multi-page site: on any page except the landing page, links go to "/#section"
-  // On project pages the "Projects" link stays highlighted.
+  // Multi-page site: on any page except the landing page, links go to "/#section".
+  // - On the home page the scroll-spy decides which link is highlighted.
+  // - Project pages highlight "Projects"; certificate pages highlight "Skills".
+  // - Other pages (blog, privacy, login ...) highlight nothing here (the Blog button
+  //   marks itself when you are in the blog).
   const active = pathname.startsWith("/projects")
     ? "projects"
-    : pathname.startsWith("/blog") || pathname.startsWith("/admin")
-      ? "blog"
-      : spyActive;
+    : pathname.startsWith("/certificates") || pathname.startsWith("/achievements")
+      ? "certificates"
+      : pathname === "/"
+        ? spyActive
+        : "";
 
   const toggleMenu = () => setIsOpen((v) => !v);
   const closeMenu = () => setIsOpen(false);
@@ -251,16 +257,16 @@ export default function Navbar() {
 
       {/* Shared container: max-w-6xl mx-auto px-6 (Hero & Footer use the same) */}
       <div
-        className={`nav-drop max-w-6xl mx-auto px-6 flex items-center justify-between transition-[height] duration-500 ${
+        className={`nav-drop max-w-6xl mx-auto px-4 xs:px-6 flex items-center justify-between gap-2 transition-[height] duration-500 ${
           scrolled ? "h-16" : "h-20"
         }`}
       >
         {/* Logo / Brand */}
         <Link
           href="/#home"
-          className={`text-xl font-bold tracking-tight flex items-center gap-3 group whitespace-nowrap shrink-0 ${outfit.className}`}
+          className={`text-lg sm:text-xl font-bold tracking-tight flex min-w-0 items-center gap-2.5 sm:gap-3 group whitespace-nowrap rounded-md ${outfit.className}`}
         >
-          <div className="relative w-10 h-10 flex items-center justify-center transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105">
+          <div className="relative w-10 h-10 shrink-0 flex items-center justify-center transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105">
             <div
               className="absolute inset-0 rounded-xl bg-linear-to-r from-pink-500 via-fuchsia-500 to-pink-400 opacity-70 blur-xs animate-spin"
               style={{ animationDuration: "6s" }}
@@ -271,7 +277,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          <span className="bg-linear-to-r from-pink-400 via-pink-200 to-fuchsia-400 bg-clip-text text-transparent group-hover:opacity-90 transition">
+          <span className="truncate bg-linear-to-r from-pink-400 via-pink-200 to-fuchsia-400 bg-clip-text text-transparent group-hover:opacity-90 transition">
             Lamia Kajal
           </span>
         </Link>
@@ -289,13 +295,13 @@ export default function Navbar() {
                 key={l.id}
                 href={l.href ?? `/#${l.id}`}
                 aria-current={isActive ? "true" : undefined}
-                className={`relative py-1 transition-colors duration-300 ${
+                className={`relative inline-flex min-h-10 items-center transition-colors duration-300 ${
                   isActive ? "text-pink-300" : "text-slate-400 hover:text-pink-400"
                 }`}
               >
                 {l.label}
                 <span
-                  className={`absolute left-0 -bottom-0.5 h-0.5 w-full origin-left rounded-full bg-linear-to-r from-pink-500 to-fuchsia-400 transition-transform duration-300 ${
+                  className={`absolute left-0 bottom-1 h-0.5 w-full origin-left rounded-full bg-linear-to-r from-pink-500 to-fuchsia-400 transition-transform duration-300 ${
                     isActive ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -305,7 +311,7 @@ export default function Navbar() {
         </nav>
 
         {/* Right cluster: theme toggle, desktop CTA and mobile menu button */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <ThemeToggle />
           <AuthButton />
 
@@ -313,7 +319,7 @@ export default function Navbar() {
           <div className="hidden sm:flex lg:hidden xl:flex items-center">
             <Link
               href="/#contact"
-              className="nav-cta group relative overflow-hidden inline-flex items-center gap-2 rounded-full bg-linear-to-r from-pink-500/20 via-fuchsia-500/20 to-pink-500/20 border border-pink-500/50 px-5 py-2.5 text-xs font-semibold text-strong transition-all duration-300 shadow-[0_0_20px_rgba(236,72,153,0.3)] hover:shadow-[0_0_30px_rgba(236,72,153,0.6)] hover:scale-105 active:scale-95"
+              className={`nav-cta group relative overflow-hidden gap-2 bg-linear-to-r from-pink-500/20 via-fuchsia-500/20 to-pink-500/20 px-5 text-sm font-semibold text-strong hover:shadow-[0_0_30px_rgba(236,72,153,0.6)] ${navControl}`}
             >
               <Sparkles
                 size={14}
@@ -330,16 +336,17 @@ export default function Navbar() {
 
           {/* Mobile Menu Toggle */}
           <button
+            type="button"
             onClick={toggleMenu}
-            className="lg:hidden text-slate-300 hover:text-pink-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 rounded p-1 transition-transform duration-300 active:scale-90"
-            aria-label="Toggle Menu"
+            className={`lg:hidden w-10 text-pink-400 hover:text-pink-300 ${navControl}`}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
           >
             <span
               className={`block transition-transform duration-300 ${isOpen ? "rotate-90" : "rotate-0"}`}
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
+              {isOpen ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
             </span>
           </button>
         </div>
@@ -348,6 +355,7 @@ export default function Navbar() {
       {/* Mobile Drawer: smooth height + staggered links */}
       <div
         id="mobile-menu"
+        {...(!isOpen ? ({ inert: true } as object) : {})}
         className={`lg:hidden grid transition-[grid-template-rows] duration-500 ease-out ${
           isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
@@ -356,7 +364,7 @@ export default function Navbar() {
           <div className="bg-drawer border-t border-pink-500/20 px-6 py-6 space-y-1 text-sm backdrop-blur-2xl shadow-2xl">
             {links.map((l, i) => {
               const rowClass = (on: boolean) =>
-                `flex w-full items-center justify-between py-2.5 border-l-2 pl-4 text-left transition-all duration-500 ${
+                `flex w-full min-h-11 items-center justify-between py-2 border-l-2 pl-4 text-left transition-all duration-500 ${
                   isOpen ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
                 } ${
                   on
@@ -390,7 +398,7 @@ export default function Navbar() {
                               href={`/#${c.id}`}
                               onClick={closeMenu}
                               tabIndex={isOpen && skillsOpen ? 0 : -1}
-                              className={`ml-4 flex items-center gap-3 border-l-2 py-2 pl-4 transition-colors ${
+                              className={`ml-4 flex min-h-11 items-center gap-3 border-l-2 py-2 pl-4 transition-colors ${
                                 active === c.id
                                   ? "border-pink-500 text-pink-300"
                                   : "border-pink-500/20 text-slate-400 hover:text-pink-400"

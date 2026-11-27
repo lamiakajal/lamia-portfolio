@@ -14,6 +14,8 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { navControlBase, navControlTint, navControlTintActive } from "@/lib/nav-styles";
 import {
   BookOpen,
   LogOut,
@@ -52,6 +54,8 @@ const getHint = () => {
 };
 
 export default function AuthButton() {
+  const pathname = usePathname();
+  const onBlog = pathname.startsWith("/blog");
   const { data: session, isPending } = authClient.useSession();
   const [open, setOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -157,7 +161,10 @@ export default function AuthButton() {
       <Link
         href="/blog"
         aria-label="Blog"
-        className="h-10 px-3 sm:px-4 rounded-full border border-pink-500/40 bg-linear-to-r from-pink-500/15 to-fuchsia-500/15 flex items-center gap-2 text-sm font-semibold text-strong hover:border-pink-500 hover:shadow-[0_0_20px_rgba(236,72,153,0.35)] active:scale-95 transition-all"
+        aria-current={onBlog ? "page" : undefined}
+        className={`${navControlBase} ${
+          onBlog ? navControlTintActive : navControlTint
+        } gap-2 px-3 sm:px-4 text-sm font-semibold text-strong`}
       >
         <BookOpen size={16} className="text-pink-400" />
         <span className="hidden sm:inline">Blog</span>
@@ -209,7 +216,7 @@ export default function AuthButton() {
         onClick={() => setOpen((o) => !o)}
         aria-label="Account menu"
         aria-expanded={open}
-        className="relative w-10 h-10 rounded-full bg-linear-to-br from-pink-500 to-fuchsia-500 text-white text-sm font-bold flex items-center justify-center shadow-[0_0_18px_rgba(236,72,153,0.4)] hover:scale-110 active:scale-90 transition-all"
+        className={`relative w-10 bg-linear-to-br from-pink-500 to-fuchsia-500 text-sm font-bold text-white shadow-[0_0_18px_rgba(236,72,153,0.4)] ${navControlBase}`}
       >
         {session.user.image ? (
           // eslint-disable-next-line @next/next/no-img-element

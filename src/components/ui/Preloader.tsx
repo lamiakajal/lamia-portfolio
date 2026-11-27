@@ -158,7 +158,9 @@ export default function Preloader() {
 
         {/* Name, letter by letter */}
         <div className="text-center">
-          <h1
+          {/* A div, not an h1: the page already has one h1 (the hero), two would confuse screen readers */}
+          <div
+            role="img"
             className={`text-3xl sm:text-5xl font-extrabold tracking-tight ${outfit.className}`}
             aria-label={NAME}
           >
@@ -172,7 +174,7 @@ export default function Preloader() {
                 {ch === " " ? "\u00A0" : ch}
               </span>
             ))}
-          </h1>
+          </div>
           <p className="pl-fade mt-2 text-xs sm:text-sm tracking-[0.35em] uppercase text-slate-400">
             Full Stack Developer
           </p>
