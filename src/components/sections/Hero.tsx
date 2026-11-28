@@ -131,7 +131,7 @@ export default function Hero() {
       id="home"
       /* overflow-x-clip stops any child (glows, orbit, blur) from pushing the page sideways.
          The square grid + mouse spotlight now live in the global background (layout.tsx). */
-      className="relative w-full min-h-screen flex items-center overflow-x-clip"
+      className="relative w-full min-h-[calc(100svh-4.5rem)] flex items-center overflow-x-clip"
     >
       <style
         dangerouslySetInnerHTML={{
@@ -228,7 +228,7 @@ export default function Hero() {
         .float-slow { animation: floaty 7s ease-in-out infinite; }
 
         @media (prefers-reduced-motion: reduce) {
-          /* Only the entrance animation is simplified; loops keep running on purpose */
+          /* The entrance animation is skipped (the global rule in globals.css also stops the loops) */
           .hero-reveal, .hero-pop { animation: none; opacity: 1; filter: none; transform: none; }
         }
       `,
@@ -239,7 +239,7 @@ export default function Hero() {
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-87.5 sm:w-137.5 h-87.5 sm:h-137.5 bg-pink-500/10 blur-[150px] pointer-events-none rounded-full"></div>
 
       {/* Same container as Navbar & Footer: max-w-6xl mx-auto px-6 */}
-      <div className="w-full max-w-6xl mx-auto px-6 relative z-10 pt-28 pb-20">
+      <div className="w-full max-w-6xl mx-auto px-6 relative z-10 pt-8 sm:pt-10 pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Text & CTA */}
           <div className="min-w-0 lg:col-span-7 space-y-6 text-center lg:text-left">
@@ -265,7 +265,7 @@ export default function Hero() {
                 </span>
               </h1>
               <p
-                className="hero-reveal text-lg sm:text-2xl font-semibold text-pink-300/90 tracking-wide"
+                className="hero-reveal max-w-xl mx-auto lg:mx-0 text-base sm:text-lg lg:text-xl font-semibold leading-snug text-pink-300/90"
                 style={{ "--d": "400ms" } as React.CSSProperties}
               >
                 Full-stack developer who ships Next.js + Express apps with auth and payments
@@ -276,10 +276,12 @@ export default function Hero() {
             <p
               className="hero-reveal text-sm sm:text-base text-slate-400 font-medium min-h-6"
               style={{ "--d": "550ms" } as React.CSSProperties}
-              aria-live="polite"
             >
-              I craft <span className="text-strong">{typed}</span>
-              <span className="type-cursor" aria-hidden />
+              I craft <span className="sr-only">{roles.join(", ")}</span>
+              <span aria-hidden>
+                <span className="text-strong">{typed}</span>
+                <span className="type-cursor" />
+              </span>
             </p>
 
             <p
@@ -327,7 +329,7 @@ export default function Hero() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="w-10 h-10 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-slate-300 hover:text-pink-400 hover:border-pink-500/60 hover:bg-pink-500/10 hover:-translate-y-1 hover:scale-110 active:scale-95 transition-all duration-300 shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300"
+                    className="w-12 h-12 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-slate-300 hover:text-pink-400 hover:border-pink-500/60 hover:bg-pink-500/10 hover:-translate-y-1 hover:scale-110 active:scale-95 transition-all duration-300 shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300"
                   >
                     {social.icon}
                   </a>

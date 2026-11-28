@@ -141,7 +141,7 @@ export default function RootLayout({
         <ScrollToTop />
         <Navbar />
 
-        <main id="main" className="relative z-10 pt-20 min-h-[80vh]">{children}</main>
+        <main id="main" className="relative z-10 pt-18 min-h-[80vh]">{children}</main>
 
         <div className="relative z-0">
           <Footer />

@@ -215,9 +215,9 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 border-b transition-all duration-500 backdrop-blur-xl ${
+      className={`nav-glass fixed top-0 left-0 w-full z-50 border-b transition-all duration-500 ${
         scrolled
-          ? "bg-nav-scrolled border-pink-500/20 shadow-[0_10px_40px_-15px_rgba(236,72,153,0.35)]"
+          ? "bg-nav-scrolled border-pink-500/20 shadow-[0_8px_32px_-12px_rgba(236,72,153,0.35),inset_0_1px_0_rgba(255,255,255,0.18)]"
           : "bg-nav border-line"
       }`}
     >
@@ -258,7 +258,7 @@ export default function Navbar() {
       {/* Shared container: max-w-6xl mx-auto px-6 (Hero & Footer use the same) */}
       <div
         className={`nav-drop max-w-6xl mx-auto px-4 xs:px-6 flex items-center justify-between gap-2 transition-[height] duration-500 ${
-          scrolled ? "h-16" : "h-20"
+          scrolled ? "h-15" : "h-18"
         }`}
       >
         {/* Logo / Brand */}

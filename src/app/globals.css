@@ -21,8 +21,10 @@
   color-scheme: dark;
 
   --bg: #05010a;
-  --bg-nav: rgba(5, 1, 10, 0.6);
-  --bg-nav-scrolled: rgba(5, 1, 10, 0.9);
+  /* Navbar "frosted glass": see-through, the page blurs behind it (class .nav-glass below) */
+  --bg-nav: rgba(5, 1, 10, 0.5);
+  --bg-nav-scrolled: rgba(10, 4, 22, 0.82);
+  --bg-nav-solid: rgba(5, 1, 10, 0.95); /* for browsers without backdrop-filter */
   --bg-drawer: rgba(10, 2, 20, 0.95);
   --bg-footer: rgba(5, 1, 10, 0.95);
   --bg-chip: rgba(5, 1, 10, 0.95);
@@ -47,8 +49,9 @@
   color-scheme: light;
 
   --bg: #fdf6fb;
-  --bg-nav: rgba(253, 246, 251, 0.7);
-  --bg-nav-scrolled: rgba(253, 246, 251, 0.92);
+  --bg-nav: rgba(253, 246, 251, 0.55);
+  --bg-nav-scrolled: rgba(253, 246, 251, 0.86);
+  --bg-nav-solid: rgba(253, 246, 251, 0.97);
   --bg-drawer: rgba(255, 255, 255, 0.97);
   --bg-footer: rgba(253, 246, 251, 0.95);
   --bg-chip: rgba(255, 255, 255, 0.95);
@@ -138,7 +141,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* fixed Navbar should not cover section titles */
+    scroll-padding-top: 4.5rem; /* fixed Navbar (72px) should not cover section titles */
     max-width: 100%;
     overflow-x: clip; /* prevents sideways scroll from glows / blur / translate */
     -webkit-text-size-adjust: 100%;
@@ -268,7 +271,7 @@
 /* Short landscape screens (phones turned sideways, small foldables) */
 @media (max-height: 500px) and (orientation: landscape) {
   html {
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 3.75rem;
   }
 }
 
@@ -1166,5 +1169,19 @@ html[data-preloading="true"] .nav-drop {
     animation-delay: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---- Navbar frosted glass ----
+   A see-through bar that blurs and slightly boosts the colours of what scrolls behind it.
+   The colours are --bg-nav (top of the page) and --bg-nav-scrolled (after scrolling).
+   Without backdrop-filter support the bar becomes almost solid, so text stays readable. */
+.nav-glass {
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-glass {
+    background-color: var(--bg-nav-solid) !important;
   }
 }
