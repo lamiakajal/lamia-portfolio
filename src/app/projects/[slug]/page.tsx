@@ -167,7 +167,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-pink-500/50 bg-pink-500/10 text-strong font-semibold text-sm hover:bg-pink-500/20 hover:scale-105 active:scale-95 transition-all duration-300"
               >
-                <SiGithub size={16} className="text-pink-400" />
+                <SiGithub size={16} aria-hidden className="text-pink-400" />
                 GitHub Repository
               </a>
             </div>

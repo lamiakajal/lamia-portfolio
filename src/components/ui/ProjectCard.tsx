@@ -111,7 +111,7 @@ export default function ProjectCard({
               aria-label={`${project.title} GitHub repository`}
               className="w-10 h-10 rounded-full border border-line bg-card flex items-center justify-center text-slate-300 hover:text-pink-400 hover:border-pink-500/50 hover:scale-110 transition-all duration-300"
             >
-              <SiGithub size={16} />
+              <SiGithub size={16} aria-hidden />
             </a>
           </div>
         </div>

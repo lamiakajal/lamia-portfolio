@@ -149,7 +149,7 @@ function GroupHeading({
   return (
     <div className="flex items-center gap-3 mb-8">
       <span className="w-10 h-10 rounded-xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400 shadow-lg shadow-pink-500/10">
-        <Icon size={20} />
+        <Icon size={20} aria-hidden />
       </span>
       <h3
         className={`text-xl sm:text-2xl font-bold text-strong ${outfit.className}`}
@@ -162,7 +162,17 @@ function GroupHeading({
 }
 
 // One education card (used in the timeline and in the grids)
-function EduCard({ item, index = 0 }: { item: EducationItem; index?: number }) {
+function EduCard({
+  item,
+  index = 0,
+  headingLevel = "h3",
+}: {
+  item: EducationItem;
+  index?: number;
+  /** h3 right under the section title, h4 under a group heading (like Co-Curricular) */
+  headingLevel?: "h3" | "h4";
+}) {
+  const Heading = headingLevel;
   const ongoing = item.status === "Ongoing";
 
   return (
@@ -206,11 +216,11 @@ function EduCard({ item, index = 0 }: { item: EducationItem; index?: number }) {
         )}
       </div>
 
-      <h4
+      <Heading
         className={`relative text-lg sm:text-xl font-bold text-strong mb-1.5 leading-snug ${outfit.className}`}
       >
         {item.title}
-      </h4>
+      </Heading>
 
       {item.institution && (
         <p className="relative flex items-start gap-2 text-sm font-medium text-pink-300 mb-3">
@@ -514,7 +524,7 @@ export default function Education() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
               {cultural.map((item, i) => (
                 <Reveal key={item.title} direction="zoom" delay={i * 130}>
-                  <EduCard item={item} index={i + 2} />
+                  <EduCard item={item} index={i + 2} headingLevel="h4" />
                 </Reveal>
               ))}
             </div>
@@ -534,6 +544,7 @@ export default function Education() {
             items={achievements}
             limit={HOME_ACHIEVEMENT_LIMIT}
             viewAllHref="/achievements"
+            headingLevel="h4"
           />
         </div>
       </div>

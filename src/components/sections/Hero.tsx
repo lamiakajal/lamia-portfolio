@@ -274,7 +274,7 @@ export default function Hero() {
 
             {/* Typewriter line */}
             <p
-              className="hero-reveal text-sm sm:text-base text-slate-400 font-medium min-h-6"
+              className="hero-reveal text-sm sm:text-base text-slate-400 font-medium min-h-10 sm:min-h-6"
               style={{ "--d": "550ms" } as React.CSSProperties}
             >
               I craft <span className="sr-only">{roles.join(", ")}</span>
@@ -371,7 +371,7 @@ export default function Hero() {
                   <Image
                     src={siteImages.hero.src}
                     alt={siteImages.hero.alt}
-                    quality={90}
+                    quality={80}
                     fill
                     sizes="(max-width: 640px) 224px, (max-width: 1024px) 272px, 304px"
                     priority
@@ -412,7 +412,7 @@ export default function Hero() {
                             boxShadow: `0 0 20px color-mix(in srgb, ${skill.color} 55%, transparent)`,
                           }}
                         >
-                          <Icon size={22} />
+                          <Icon size={22} aria-hidden />
                         </div>
                       </div>
                     </div>

@@ -293,7 +293,7 @@ export default function Contact() {
                             borderColor: `color-mix(in srgb, ${card.color} 40%, transparent)`,
                           }}
                         >
-                          <Icon size={22} />
+                          <Icon size={22} aria-hidden />
                         </span>
                         <span className="min-w-0">
                           <span className="block text-[11px] font-semibold uppercase tracking-widest text-slate-500">
@@ -359,7 +359,7 @@ export default function Contact() {
                           } as React.CSSProperties
                         }
                       >
-                        <Icon size={19} />
+                        <Icon size={19} aria-hidden />
                       </a>
                     );
                   })}

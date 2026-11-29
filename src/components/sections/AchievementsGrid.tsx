@@ -31,9 +31,18 @@ interface AchievementsGridProps {
   showFilters?: boolean;
   /** Link for the "View all" button (shown when some items are hidden by `limit`) */
   viewAllHref?: string;
+  /** Heading level of each card title: h4 under a group heading on the home page, h2 on /achievements */
+  headingLevel?: "h2" | "h3" | "h4";
 }
 
-export default function AchievementsGrid({ items, limit, showFilters = false, viewAllHref }: AchievementsGridProps) {
+export default function AchievementsGrid({
+  items,
+  limit,
+  showFilters = false,
+  viewAllHref,
+  headingLevel = "h3",
+}: AchievementsGridProps) {
+  const Heading = headingLevel;
   const [category, setCategory] = useState<AchievementCategory | "All">("All");
 
   const categories = Array.from(new Set(items.map((i) => i.category)));
@@ -91,7 +100,7 @@ export default function AchievementsGrid({ items, limit, showFilters = false, vi
                 </div>
 
                 <div className="flex flex-col flex-1 p-4">
-                  <h3 className={`text-sm sm:text-base font-bold text-strong leading-snug mb-2 ${outfit.className}`}>
+                  <Heading className={`text-sm sm:text-base font-bold text-strong leading-snug mb-2 ${outfit.className}`}>
                     {/* "Stretched link": the whole card is clickable, only this link is announced */}
                     <Link
                       href={`/certificates/${cert.slug}`}
@@ -100,7 +109,7 @@ export default function AchievementsGrid({ items, limit, showFilters = false, vi
                       {cert.title}
                       <span className="sr-only"> (certificate details)</span>
                     </Link>
-                  </h3>
+                  </Heading>
                   <p className="mt-auto flex items-center justify-between gap-2 text-xs text-slate-400">
                     <span className="flex items-center gap-1.5 font-medium text-pink-300">
                       <Building2 size={13} className="shrink-0" aria-hidden />

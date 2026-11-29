@@ -49,7 +49,7 @@ export default function AchievementsPage() {
           </div>
         </Reveal>
 
-        <AchievementsGrid items={achievements} showFilters />
+        <AchievementsGrid items={achievements} showFilters headingLevel="h2" />
       </div>
     </section>
   );

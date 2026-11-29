@@ -691,7 +691,12 @@ export default function ContributionSnake({
 
       {/* graph */}
       <div className="px-4 pt-4 pb-3">
-        <div ref={wrapRef} className="relative w-full">
+        <div
+          ref={wrapRef}
+          className="relative w-full"
+          // reserves the height of the graph before the canvas is drawn, so the page does not jump
+          style={{ aspectRatio: `${viewCols} / 7.6` }}
+        >
           <canvas
             ref={canvasRef}
             role="img"

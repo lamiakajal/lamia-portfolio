@@ -204,7 +204,7 @@ function SubHeading({
   return (
     <div className="flex items-center gap-3 mb-8">
       <span className="w-10 h-10 rounded-xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400 shadow-lg shadow-pink-500/10">
-        <Icon size={20} />
+        <Icon size={20} aria-hidden />
       </span>
       <h3
         className={`text-xl sm:text-2xl font-bold text-strong ${outfit.className}`}
@@ -397,7 +397,7 @@ export default function About() {
                       <Image
                         src={siteImages.about.src}
                         alt={siteImages.about.alt}
-                        quality={90}
+                        quality={80}
                         fill
                         sizes="(max-width: 640px) 80vw, (max-width: 1024px) 384px, 33vw"
                         className="object-cover"
@@ -463,11 +463,11 @@ export default function About() {
                       { "--bob-delay": `${i * 0.5}s` } as React.CSSProperties
                     }
                   >
-                    <h4
+                    <div
                       className={`text-2xl sm:text-3xl font-extrabold text-strong mb-1 transition-colors group-hover:text-pink-400 ${outfit.className}`}
                     >
                       <AnimatedCounter to={s.value} suffix={s.suffix} />
-                    </h4>
+                    </div>
                     <p className="text-[11px] sm:text-sm text-pink-300/80 font-medium leading-snug">
                       {s.label}
                     </p>
@@ -535,7 +535,7 @@ export default function About() {
                         <div className="relative group">
                           {/* Timeline dot */}
                           <span className="ring-pulse absolute -left-12 top-0 w-9 h-9 rounded-full bg-chip border-2 border-pink-500/60 flex items-center justify-center text-pink-400 shadow-[0_0_18px_rgba(236,72,153,0.35)] transition-transform duration-300 group-hover:scale-110">
-                            <Icon size={16} />
+                            <Icon size={16} aria-hidden />
                           </span>
                           <div
                             className="glow-card loop-bob p-5 rounded-2xl bg-card border border-line"
@@ -636,7 +636,7 @@ export default function About() {
                           } as React.CSSProperties
                         }
                       >
-                        <Icon size={22} />
+                        <Icon size={22} aria-hidden />
                       </span>
                     </div>
                     <h4
@@ -683,7 +683,7 @@ export default function About() {
                       className="absolute top-4 right-4 text-slate-500 transition-all duration-300 group-hover:text-pink-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                     <div className="w-11 h-11 mb-4 rounded-full bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
-                      <Icon size={20} />
+                      <Icon size={20} aria-hidden />
                     </div>
                     <h4
                       className={`text-base font-bold text-strong mb-1.5 ${outfit.className}`}

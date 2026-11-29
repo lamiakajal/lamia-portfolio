@@ -23,10 +23,10 @@ const outfit = Outfit({
 });
 
 const NAME = "Lamia Kajal";
-const LOAD_MS = 1100; // how long the progress bar takes (normal motion)
-const LOAD_MS_REDUCED = 600; // shorter for prefers-reduced-motion
+const LOAD_MS = 500; // how long the progress bar takes (normal motion)
+const LOAD_MS_REDUCED = 300; // shorter for prefers-reduced-motion
 const HOLD_MS = 150; // pause at 100% before the curtain opens
-const EXIT_MS = 900; // curtain animation length
+const EXIT_MS = 450; // curtain animation length
 
 type Phase = "loading" | "exiting" | "done";
 

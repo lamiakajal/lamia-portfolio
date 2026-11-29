@@ -116,7 +116,7 @@ export default function AuthForm({ next, providers }: AuthFormProps) {
                 className="flex items-center justify-center gap-2.5 rounded-xl border border-line bg-card px-4 py-3 text-sm font-semibold text-strong hover:border-pink-500/50 hover:-translate-y-0.5 active:scale-95 disabled:opacity-60 transition-all"
               >
                 {/* GitHub's real logo is black / white, so it follows the theme text colour */}
-                <FaGithub size={19} /> GitHub
+                <FaGithub size={19} aria-hidden /> GitHub
               </button>
             )}
             {providers.google && (

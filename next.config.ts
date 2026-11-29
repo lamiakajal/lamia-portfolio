@@ -6,18 +6,25 @@ const nextConfig: NextConfig = {
   // Smaller JavaScript: only the icons that are used are bundled
   experimental: {
     optimizePackageImports: ["react-icons", "lucide-react"],
+    // Puts the CSS inside the page instead of a separate file the browser must wait for
+    // (removes the "render-blocking request" in PageSpeed). If the build complains about
+    // this line, delete it.
+    inlineCss: true,
   },
-  // Browsers keep project / profile pictures for a day (instead of re-checking every visit)
+  // Browsers keep the pictures for 30 days (instead of re-checking often).
+  // If you replace a picture, give the new file a NEW name so visitors get the new one.
   async headers() {
     const cache = [
       {
         key: "Cache-Control",
-        value: "public, max-age=86400, stale-while-revalidate=604800",
+        value: "public, max-age=2592000, stale-while-revalidate=604800",
       },
     ];
     return [
       { source: "/projects/:path*", headers: cache },
       { source: "/assets/:path*", headers: cache },
+      { source: "/certificates/:path*", headers: cache },
+      { source: "/testimonials/:path*", headers: cache },
     ];
   },
   turbopack: {
@@ -29,8 +36,12 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    // 75 = normal pictures, 90 = profile photos (sharper)
-    qualities: [75, 90],
+    // 75 = normal pictures, 80 = profile photos (sharp but lighter than 90), 90 = kept for old uses
+    qualities: [75, 80, 90],
+    // AVIF is about 20-30% smaller than WebP; browsers that cannot show it get WebP
+    formats: ["image/avif", "image/webp"],
+    // Resized pictures are kept for 30 days (the default is only 4 hours)
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       {
         protocol: "https",

@@ -111,7 +111,7 @@ export default function ShareButtons({ url, title }: ShareButtonsProps) {
               borderColor: `color-mix(in srgb, ${s.color} 38%, transparent)`,
             }}
           >
-            <Icon size={18} />
+            <Icon size={18} aria-hidden />
           </a>
         );
       })}

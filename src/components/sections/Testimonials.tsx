@@ -97,7 +97,7 @@ function SourceBadge({ source }: { source: ReviewSource }) {
         borderColor: `color-mix(in srgb, ${b.color} 35%, transparent)`,
       }}
     >
-      <Icon size={12} />
+      <Icon size={12} aria-hidden />
       {b.kind}
     </span>
   );
@@ -105,7 +105,7 @@ function SourceBadge({ source }: { source: ReviewSource }) {
 
 function Stars({ rating }: { rating: number }) {
   return (
-    <div className="flex gap-0.5" aria-label={`${rating} out of 5 stars`}>
+    <div className="flex gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, n) => (
         <Star
           key={n}
@@ -123,11 +123,14 @@ function ReviewCard({
   onOpen,
   clamp = "line-clamp-6",
   className = "",
+  focusable = true,
 }: {
   t: Testimonial;
   onOpen: (t: Testimonial) => void;
   clamp?: string;
   className?: string;
+  /** false for the cards that are hidden from screen readers: their button and link are skipped by Tab */
+  focusable?: boolean;
 }) {
   const href = t.url ?? reviewPlatforms.find((p) => p.source === t.source)?.href;
   const b = brand[t.source];
@@ -157,6 +160,7 @@ function ReviewCard({
       {long && (
         <button
           type="button"
+          tabIndex={focusable ? undefined : -1}
           onClick={() => onOpen(t)}
           className="relative mt-2 self-start text-sm font-semibold text-pink-400 hover:text-pink-300 underline-offset-4 hover:underline"
         >
@@ -179,6 +183,7 @@ function ReviewCard({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
+            tabIndex={focusable ? undefined : -1}
             aria-label={`View on ${b.name}`}
             title={`View on ${b.name}`}
             className="shrink-0 w-9 h-9 rounded-lg border flex items-center justify-center transition-transform hover:scale-110"
@@ -188,7 +193,7 @@ function ReviewCard({
               borderColor: `color-mix(in srgb, ${b.color} 38%, transparent)`,
             }}
           >
-            <Icon size={17} />
+            <Icon size={17} aria-hidden />
           </a>
         )}
       </figcaption>
@@ -348,6 +353,7 @@ function Coverflow({
                 t={t}
                 onOpen={onOpen}
                 clamp="line-clamp-6 sm:line-clamp-7"
+                focusable={abs === 0}
                 className={`h-full ${
                   abs === 0
                     ? "shadow-lg shadow-pink-500/25 border-pink-500/50"
@@ -554,7 +560,7 @@ export default function Testimonials() {
                     borderColor: `color-mix(in srgb, ${b.color} 38%, transparent)`,
                   }}
                 >
-                  <Icon size={28} />
+                  <Icon size={28} aria-hidden />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className={`block text-base font-bold text-strong ${outfit.className}`}>{p.label}</span>

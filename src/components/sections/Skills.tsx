@@ -207,7 +207,7 @@ export default function Skills() {
                           : "bg-pink-500/10 border-pink-500/30 text-pink-400"
                       }`}
                     >
-                      <Icon size={20} />
+                      <Icon size={20} aria-hidden />
                     </span>
                     <span
                       className={`text-2xl sm:text-3xl font-extrabold tabular-nums ${outfit.className} ${
@@ -283,7 +283,7 @@ export default function Skills() {
                             } as React.CSSProperties
                           }
                         >
-                          <Icon size={28} />
+                          <Icon size={28} aria-hidden />
                         </span>
                       </span>
                       <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-500 group-hover:text-pink-400 transition-colors">

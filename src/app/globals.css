@@ -1185,3 +1185,29 @@ html[data-preloading="true"] .nav-drop {
     background-color: var(--bg-nav-solid) !important;
   }
 }
+
+/* ==========================================================================
+   PERFORMANCE: decorative loops that make the browser repaint every frame
+   (gradient text flow, rotating gradient border, glowing shadow, the travelling dot on the
+   education line) only run on large screens. On phones and tablets they stand still,
+   which keeps the main thread free (better Lighthouse score, longer battery).
+   Also: the page always reserves space for the scrollbar, so nothing shifts sideways when
+   the loading screen leaves.
+   ========================================================================== */
+html {
+  scrollbar-gutter: stable;
+}
+@media (max-width: 1023px) {
+  .animate-gradient-flow {
+    animation: none;
+  }
+  .spin-border::before {
+    animation: none;
+  }
+  .loop-glow {
+    animation: none;
+  }
+  .tl-pulse {
+    display: none;
+  }
+}
