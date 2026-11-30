@@ -1211,3 +1211,11 @@ html {
     display: none;
   }
 }
+
+/* Skills on phones: the small tiles stand still (no floating or breathing loops) */
+@media (max-width: 639px) {
+  .skill-pop .loop-bob,
+  .skill-pop .icon-breathe {
+    animation: none;
+  }
+}

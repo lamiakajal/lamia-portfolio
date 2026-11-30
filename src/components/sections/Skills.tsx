@@ -9,7 +9,7 @@
 
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { Outfit } from "next/font/google";
 import {
   Wrench,
@@ -18,6 +18,7 @@ import {
   Brain,
   Bot,
   Monitor,
+  ChevronDown,
   Network,
   KeyRound,
   type LucideIcon,
@@ -67,6 +68,8 @@ interface Skill {
   color: string;
   category: CategoryId;
   text: string;
+  /** A main skill: on phones, the "All Skills" tab shows only these until "Show all" is pressed */
+  main?: boolean;
 }
 
 // Used for logos that are black (dark mode needs white, light mode needs dark)
@@ -89,15 +92,15 @@ const skills: Skill[] = [
   { name: "HTML", icon: SiHtml5, color: "#E34F26", category: "frontend", text: "Semantic, accessible page structure." },
   { name: "CSS", icon: FaCss3Alt, color: "#1572B6", category: "frontend", text: "Responsive layouts, animations and theming." },
   { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", category: "frontend", text: "Modern ES6+ for interactive interfaces." },
-  { name: "TypeScript", icon: SiTypescript, color: "#3178C6", category: "frontend", text: "Type-safe code that scales with the project." },
-  { name: "React", icon: SiReact, color: "#61DAFB", category: "frontend", text: "Component-driven, reusable user interfaces." },
-  { name: "Next.js", icon: SiNextdotjs, color: ADAPTIVE, category: "frontend", text: "App Router, server rendering and fast full-stack apps." },
-  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", category: "frontend", text: "Rapid, consistent and responsive styling." },
+  { name: "TypeScript", icon: SiTypescript, color: "#3178C6", category: "frontend", main: true, text: "Type-safe code that scales with the project." },
+  { name: "React", icon: SiReact, color: "#61DAFB", category: "frontend", main: true, text: "Component-driven, reusable user interfaces." },
+  { name: "Next.js", icon: SiNextdotjs, color: ADAPTIVE, category: "frontend", main: true, text: "App Router, server rendering and fast full-stack apps." },
+  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", category: "frontend", main: true, text: "Rapid, consistent and responsive styling." },
   // Backend & data
-  { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E", category: "backend", text: "Fast, scalable server-side JavaScript." },
-  { name: "Express.js", icon: SiExpress, color: ADAPTIVE, category: "backend", text: "Lightweight REST API servers with clean routing." },
+  { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E", category: "backend", main: true, text: "Fast, scalable server-side JavaScript." },
+  { name: "Express.js", icon: SiExpress, color: ADAPTIVE, category: "backend", main: true, text: "Lightweight REST API servers with clean routing." },
   { name: "REST APIs", icon: Network, color: "#38BDF8", category: "backend", text: "Well-structured endpoints that front-ends can rely on." },
-  { name: "MongoDB", icon: SiMongodb, color: "#47A248", category: "backend", text: "Flexible document database design." },
+  { name: "MongoDB", icon: SiMongodb, color: "#47A248", category: "backend", main: true, text: "Flexible document database design." },
   { name: "Mongoose", icon: SiMongoose, color: "#E5484D", category: "backend", text: "Schemas, models and validation for MongoDB." },
   { name: "BetterAuth", icon: SiBetterauth, color: ADAPTIVE, category: "backend", text: "Secure authentication and user sessions." },
   { name: "NextAuth", icon: KeyRound, color: "#A855F7", category: "backend", text: "Sign-in and session management for Next.js apps." },
@@ -107,7 +110,7 @@ const skills: Skill[] = [
   { name: "GitHub", icon: SiGithub, color: ADAPTIVE, category: "tools", text: "Collaboration, pull requests and code hosting." },
   { name: "Vercel", icon: SiVercel, color: ADAPTIVE, category: "tools", text: "Fast deployments, previews and hosting for Next.js apps." },
   { name: "AI Mindset & Engineering", icon: Brain, color: "#F472B6", category: "tools", text: "Planning and building with AI as a partner." },
-  { name: "AI-Assisted Coding", icon: Bot, color: "#D946EF", category: "tools", text: "Shipping faster while owning the quality." },
+  { name: "AI-Assisted Coding", icon: Bot, color: "#D946EF", category: "tools", main: true, text: "Shipping faster while owning the quality." },
 ];
 
 const learningLines = [
@@ -128,6 +131,18 @@ const categoryLabel: Record<CategoryId, string> = {
 
 export default function Skills() {
   const [active, setActive] = useState<CategoryId | "all">("all");
+  // Phones: the "All Skills" tab shows the main skills only, until "Show all" is pressed
+  const [expanded, setExpanded] = useState(false);
+  const gridId = useId();
+  const mainCount = skills.filter((s) => s.main).length;
+  const collapsed = active === "all" && !expanded;
+
+  const showFewer = () => {
+    setExpanded(false);
+    // The page just got much shorter: bring the section back into view
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("skills")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
 
   const visible =
     active === "all" ? skills : skills.filter((s) => s.category === active);
@@ -152,7 +167,7 @@ export default function Skills() {
           <div className="flex flex-col gap-4 items-center text-center mb-12 sm:mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/30 text-xs sm:text-sm font-medium text-pink-300 shadow-lg shadow-pink-500/5 backdrop-blur-md">
               <Wrench size={16} />
-              <span>My Toolkit</span>
+              <span>My Skills</span>
             </div>
             <h2
               className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-strong leading-tight ${outfit.className}`}
@@ -173,8 +188,8 @@ export default function Skills() {
             CATEGORY TABS (overview cards with animated counters)
         ------------------------------------------------------------------ */}
         <div
-          role="tablist"
-          aria-label="Skill categories"
+          role="group"
+          aria-label="Filter skills by category"
           className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10 sm:mb-12"
         >
           {categories.map((cat, i) => {
@@ -184,8 +199,7 @@ export default function Skills() {
               <Reveal key={cat.id} direction="up" delay={i * 100}>
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   onClick={() => setActive(cat.id)}
                   className={`group relative w-full h-full text-left p-4 sm:p-5 rounded-2xl border overflow-hidden transition-all duration-300 hover:-translate-y-1 active:scale-95 ${
                     isActive
@@ -222,7 +236,7 @@ export default function Skills() {
                   >
                     {cat.label}
                   </p>
-                  <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     {cat.text}
                   </p>
                 </button>
@@ -237,7 +251,8 @@ export default function Skills() {
         <Reveal direction="up" delay={100} threshold={0.05}>
           <div
             key={active}
-            className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
+            id={gridId}
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"
           >
             {visible.map((skill, i) => {
               const Icon = skill.icon;
@@ -250,11 +265,13 @@ export default function Skills() {
               return (
                 <div
                   key={skill.name}
-                  className="skill-pop"
+                  // not a main skill and the list is collapsed: hidden on phones only
+                  data-skill-extra={!skill.main ? "" : undefined}
+                  className={`skill-pop ${!skill.main && collapsed ? "max-sm:hidden" : ""}`}
                   style={{ "--i": i } as React.CSSProperties}
                 >
                   <div
-                    className="glow-card loop-bob group relative h-full p-5 rounded-2xl bg-card border border-line overflow-hidden"
+                    className="glow-card loop-bob group relative h-full p-3.5 sm:p-5 rounded-2xl bg-card border border-line overflow-hidden"
                     style={
                       {
                         "--bob-delay": `${(i % 6) * 0.45}s`,
@@ -270,9 +287,9 @@ export default function Skills() {
                       }}
                     />
 
-                    <div className="relative flex items-start justify-between mb-4">
+                    <div className="relative flex items-start justify-between mb-2.5 sm:mb-4">
                       <span
-                        className="w-14 h-14 rounded-2xl border flex items-center justify-center transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110"
+                        className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl border flex items-center justify-center transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110"
                         style={tileStyle}
                       >
                         <span
@@ -286,17 +303,18 @@ export default function Skills() {
                           <Icon size={28} aria-hidden />
                         </span>
                       </span>
-                      <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-500 group-hover:text-pink-400 transition-colors">
+                      <span className="hidden sm:block text-[11px] font-semibold uppercase tracking-widest text-slate-500 group-hover:text-pink-400 transition-colors">
                         {categoryLabel[skill.category]}
                       </span>
                     </div>
 
                     <h3
-                      className={`relative text-base sm:text-lg font-bold text-strong mb-1.5 ${outfit.className}`}
+                      className={`relative text-sm sm:text-lg font-bold text-strong sm:mb-1.5 leading-snug ${outfit.className}`}
                     >
                       {skill.name}
                     </h3>
-                    <p className="relative text-sm text-slate-300 leading-relaxed">
+                    {/* The short description is shown from tablet size up; phones keep the list compact */}
+                    <p className="relative hidden sm:block text-sm text-slate-300 leading-relaxed">
                       {skill.text}
                     </p>
                   </div>
@@ -305,6 +323,33 @@ export default function Skills() {
             })}
           </div>
         </Reveal>
+
+        {active === "all" && (
+          <div className="sm:hidden mt-6 flex justify-center">
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls={gridId}
+              onClick={() => (expanded ? showFewer() : setExpanded(true))}
+              className="skills-toggle inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-full border border-pink-500/50 bg-pink-500/10 text-sm font-semibold text-strong hover:bg-pink-500/20 active:scale-95 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-400"
+            >
+              {expanded ? "Show fewer skills" : `Show all ${skills.length} skills`}
+              <ChevronDown
+                size={16}
+                aria-hidden
+                className={`text-pink-400 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}
+              />
+            </button>
+            <span className="sr-only" aria-live="polite">
+              Showing {collapsed ? mainCount : skills.length} of {skills.length} skills.
+            </span>
+          </div>
+        )}
+
+        {/* Without JavaScript the button cannot work, so every skill is shown */}
+        <noscript>
+          <style>{`[data-skill-extra]{display:block!important}.skills-toggle{display:none!important}`}</style>
+        </noscript>
 
         {/* ------------------------------------------------------------------
             ALWAYS LEARNING (typewriter)
@@ -315,7 +360,7 @@ export default function Skills() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
             </span>
-            <p className="text-sm sm:text-base font-medium text-slate-300 min-h-6">
+            <p className="text-sm sm:text-base font-medium text-slate-300 min-h-12 sm:min-h-6">
               <Typewriter words={learningLines} />
             </p>
           </div>
