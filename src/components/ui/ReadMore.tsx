@@ -73,12 +73,13 @@ export default function ReadMore({
             className={`text-pink-400 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
           />
         </button>
-      </div>
 
-      {/* Without JavaScript the button cannot work, so everything is shown instead */}
-      <noscript>
-        <style>{`[data-readmore-panel]{display:block!important}.readmore-btn{display:none!important}`}</style>
-      </noscript>
+        {/* Without JavaScript the button cannot work, so everything is shown instead.
+            (Kept inside this box, so it is not counted as a separate block in the page's spacing.) */}
+        <noscript>
+          <style>{`[data-readmore-panel]{display:block!important}.readmore-btn{display:none!important}`}</style>
+        </noscript>
+      </div>
     </>
   );
 }

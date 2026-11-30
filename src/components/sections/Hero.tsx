@@ -301,7 +301,7 @@ export default function Hero() {
               <a
                 href="/resume.pdf"
                 download="Lamia-Kajal-Resume.pdf"
-                className="cta-shine group relative overflow-hidden inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-linear-to-r from-pink-600 via-fuchsia-500 to-pink-500 text-white font-semibold text-sm shadow-[0_0_25px_rgba(236,72,153,0.5)] hover:shadow-[0_0_35px_rgba(236,72,153,0.8)] hover:scale-105 active:scale-95 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-300"
+                className="cta-shine group relative overflow-hidden inline-flex min-h-12 items-center gap-2.5 border border-transparent px-6 py-2.5 rounded-full bg-linear-to-r from-pink-600 via-fuchsia-500 to-pink-500 text-white font-semibold text-sm shadow-[0_0_25px_rgba(236,72,153,0.5)] hover:shadow-[0_0_35px_rgba(236,72,153,0.8)] hover:scale-105 active:scale-95 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-300"
               >
                 <span className="relative z-10">Download Resume</span>
                 <Download
@@ -312,7 +312,7 @@ export default function Hero() {
 
               <a
                 href="#contact"
-                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-pink-500/50 bg-pink-500/10 text-strong font-semibold text-sm hover:bg-pink-500/20 hover:scale-105 active:scale-95 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-300"
+                className="group inline-flex min-h-12 items-center gap-2.5 px-6 py-2.5 rounded-full border border-pink-500/50 bg-pink-500/10 text-strong font-semibold text-sm hover:bg-pink-500/20 hover:scale-105 active:scale-95 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-300"
               >
                 <span>Contact Me</span>
                 <Mail

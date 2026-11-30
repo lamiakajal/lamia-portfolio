@@ -128,7 +128,7 @@ const journey: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: ShieldCheck,
     title: "Going Full Stack",
-    text: "With Node.js, MongoDB, Mongoose and BetterAuth I learned to design APIs, model data and protect users with secure authentication.",
+    text: "With Node.js, Express.js, MongoDB, Mongoose and BetterAuth I learned to design REST APIs, model data and protect users with secure authentication.",
   },
   {
     icon: GraduationCap,
@@ -315,7 +315,7 @@ export default function About() {
             <div className="flex flex-col gap-4 items-center text-center mb-12 sm:mb-16">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/30 text-xs sm:text-sm font-medium text-pink-300 shadow-lg shadow-pink-500/5 backdrop-blur-md">
                 <User size={16} />
-                <span>Discover More</span>
+                <span>Get to know me</span>
               </div>
               <h2
                 className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-strong leading-tight ${outfit.className}`}
@@ -409,21 +409,21 @@ export default function About() {
 
                     {/* Floating badges */}
                     <div
-                      className="float-y absolute -left-2 sm:-left-8 top-8 z-20 flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-chip border border-pink-500/40 backdrop-blur-md shadow-lg shadow-pink-500/20 text-xs font-semibold text-strong"
+                      aria-hidden className="float-y absolute -left-2 sm:-left-8 top-8 z-20 flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-chip border border-pink-500/40 backdrop-blur-md shadow-lg shadow-pink-500/20 text-xs font-semibold text-strong"
                       style={{ "--float-delay": "0s" } as React.CSSProperties}
                     >
                       <Code2 size={14} className="text-pink-400" />
                       Full Stack Developer
                     </div>
                     <div
-                      className="float-y absolute -right-2 sm:-right-6 bottom-24 z-20 flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-chip border border-pink-500/40 backdrop-blur-md shadow-lg shadow-pink-500/20 text-xs font-semibold text-strong"
+                      aria-hidden className="float-y absolute -right-2 sm:-right-6 bottom-24 z-20 flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-chip border border-pink-500/40 backdrop-blur-md shadow-lg shadow-pink-500/20 text-xs font-semibold text-strong"
                       style={{ "--float-delay": "1.2s" } as React.CSSProperties}
                     >
                       <Layers size={14} className="text-pink-400" />
                       Next.js &amp; TypeScript
                     </div>
                     <div
-                      className="float-y absolute left-4 sm:left-2 -bottom-4 z-20 flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-chip border border-pink-500/40 backdrop-blur-md shadow-lg shadow-pink-500/20 text-xs font-semibold text-strong"
+                      aria-hidden className="float-y absolute left-4 sm:left-2 -bottom-4 z-20 flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-chip border border-pink-500/40 backdrop-blur-md shadow-lg shadow-pink-500/20 text-xs font-semibold text-strong"
                       style={{ "--float-delay": "2.4s" } as React.CSSProperties}
                     >
                       <span className="relative flex h-2 w-2">
@@ -468,7 +468,7 @@ export default function About() {
                     >
                       <AnimatedCounter to={s.value} suffix={s.suffix} />
                     </div>
-                    <p className="text-[11px] sm:text-sm text-pink-300/80 font-medium leading-snug">
+                    <p className="text-xs sm:text-sm text-pink-300 font-medium leading-snug">
                       {s.label}
                     </p>
                   </div>
@@ -481,7 +481,7 @@ export default function About() {
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <a
                   href="#contact"
-                  className="btn-shine group relative overflow-hidden inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-linear-to-r from-pink-600 via-fuchsia-500 to-pink-500 text-white font-semibold text-sm shadow-[0_0_25px_rgba(236,72,153,0.5)] hover:shadow-[0_0_35px_rgba(236,72,153,0.8)] hover:scale-105 active:scale-95 transition-all duration-300"
+                  className="btn-shine group relative overflow-hidden inline-flex items-center gap-2.5 min-h-12 border border-transparent px-6 py-2.5 rounded-full bg-linear-to-r from-pink-600 via-fuchsia-500 to-pink-500 text-white font-semibold text-sm shadow-[0_0_25px_rgba(236,72,153,0.5)] hover:shadow-[0_0_35px_rgba(236,72,153,0.8)] hover:scale-105 active:scale-95 transition-all duration-300"
                 >
                   <span className="relative z-10">
                     Let&apos;s Work Together
@@ -493,7 +493,7 @@ export default function About() {
                 </a>
                 <a
                   href="#projects"
-                  className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-pink-500/50 bg-pink-500/10 text-strong font-semibold text-sm hover:bg-pink-500/20 hover:scale-105 active:scale-95 transition-all duration-300"
+                  className="group inline-flex items-center gap-2 min-h-12 px-6 py-2.5 rounded-full border border-pink-500/50 bg-pink-500/10 text-strong font-semibold text-sm hover:bg-pink-500/20 hover:scale-105 active:scale-95 transition-all duration-300"
                 >
                   View My Projects
                   <ArrowUpRight
@@ -693,6 +693,7 @@ export default function About() {
                     <p className="text-sm text-slate-300 leading-relaxed">
                       {item.text}
                     </p>
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </Reveal>
               );
