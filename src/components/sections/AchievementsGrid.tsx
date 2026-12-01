@@ -33,6 +33,8 @@ interface AchievementsGridProps {
   viewAllHref?: string;
   /** Heading level of each card title: h4 under a group heading on the home page, h2 on /achievements */
   headingLevel?: "h2" | "h3" | "h4";
+  /** Columns on large screens: 4 (the /achievements page) or 3 (the home page preview) */
+  columns?: 3 | 4;
 }
 
 export default function AchievementsGrid({
@@ -41,6 +43,7 @@ export default function AchievementsGrid({
   showFilters = false,
   viewAllHref,
   headingLevel = "h3",
+  columns = 4,
 }: AchievementsGridProps) {
   const Heading = headingLevel;
   const [category, setCategory] = useState<AchievementCategory | "All">("All");
@@ -72,7 +75,12 @@ export default function AchievementsGrid({
         </div>
       )}
 
-      <ul key={category} className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      <ul
+        key={category}
+        className={`grid grid-cols-1 gap-5 sm:gap-6 ${
+          columns === 3 ? "sm:grid-cols-3" : "xs:grid-cols-2 lg:grid-cols-4"
+        }`}
+      >
         {shown.map((cert, i) => (
           <li key={cert.slug}>
             <Reveal direction="up" delay={(i % 4) * 110} className="h-full">

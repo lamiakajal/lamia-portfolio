@@ -59,7 +59,7 @@ export interface Achievement {
 }
 
 /** How many achievements the home page shows (the rest are on /achievements) */
-export const HOME_ACHIEVEMENT_LIMIT = 4;
+export const HOME_ACHIEVEMENT_LIMIT = 3;
 
 export const achievements: Achievement[] = [
   // The Programming Hero certificate goes HERE (first) when you have it. Use the template above.

@@ -192,25 +192,25 @@ function EduCard({
       <div className="relative flex flex-wrap items-center gap-2 mb-3">
         {item.status && (
           <span
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-widest border ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border ${
               ongoing
                 ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-500"
                 : "bg-pink-500/10 border-pink-500/30 text-pink-400"
             }`}
           >
             {ongoing ? (
-              <span className="relative flex h-2 w-2">
+              <span className="relative flex h-2 w-2" aria-hidden>
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
             ) : (
-              <CheckCircle2 size={12} />
+              <CheckCircle2 size={12} aria-hidden />
             )}
             {item.status}
           </span>
         )}
         {item.level && (
-          <span className="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-card border border-line text-slate-400">
+          <span className="px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-card border border-line text-slate-400">
             {item.level}
           </span>
         )}
@@ -240,7 +240,7 @@ function EduCard({
           {item.tags.map((tag) => (
             <span
               key={tag}
-              className="px-3 py-1 rounded-full text-xs font-medium bg-pink-500/10 border border-pink-500/25 text-slate-300 hover:text-pink-400 hover:border-pink-500/50 transition-colors duration-300"
+              className="px-3 py-1 rounded-full text-xs font-medium bg-pink-500/10 border border-pink-500/25 text-slate-300 transition-colors duration-300"
             >
               {tag}
             </span>
@@ -394,23 +394,28 @@ function EducationTabs({
         </button>
       </div>
 
-      {EDU_TABS.map(({ id }) => (
-        <div
-          key={id}
-          role="tabpanel"
-          id={`edu-panel-${id}`}
-          aria-labelledby={`edu-tab-${id}`}
-          hidden={tab !== id}
-          data-edu-panel
-          className={`space-y-8 ${tab === id ? "animate-fadeIn" : ""}`}
-        >
-          {panels[id]}
-        </div>
-      ))}
+      {/* Both panels are always in the page. The shown one opens and the other one closes
+          together (see .edu-panel in globals.css), so the page height glides instead of jumping. */}
+      {EDU_TABS.map(({ id }) => {
+        const shown = tab === id;
+        return (
+          <div key={id} className={`edu-panel ${shown ? "is-shown" : ""}`} data-edu-panel>
+            <div
+              role="tabpanel"
+              id={`edu-panel-${id}`}
+              aria-labelledby={`edu-tab-${id}`}
+              {...(!shown ? ({ inert: true } as object) : {})}
+              className="edu-panel-inner space-y-8"
+            >
+              {panels[id]}
+            </div>
+          </div>
+        );
+      })}
 
       {/* Without JavaScript the tabs cannot switch, so both panels are shown */}
       <noscript>
-        <style>{`[data-edu-panel]{display:block!important}[role="tablist"],[data-edu-pause]{display:none!important}`}</style>
+        <style>{`.edu-panel{grid-template-rows:1fr!important;opacity:1!important;visibility:visible!important}[role="tablist"],[data-edu-pause]{display:none!important}`}</style>
       </noscript>
     </div>
   );
@@ -521,7 +526,11 @@ export default function Education() {
             <Reveal direction="left">
               <GroupHeading icon={Music} title="Co-Curricular & Cultural Education" />
             </Reveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            <div
+              className={`grid grid-cols-1 gap-5 sm:gap-6 ${
+                cultural.length > 1 ? "md:grid-cols-2" : "max-w-2xl mx-auto"
+              }`}
+            >
               {cultural.map((item, i) => (
                 <Reveal key={item.title} direction="zoom" delay={i * 130}>
                   <EduCard item={item} index={i + 2} headingLevel="h4" />
@@ -545,6 +554,7 @@ export default function Education() {
             limit={HOME_ACHIEVEMENT_LIMIT}
             viewAllHref="/achievements"
             headingLevel="h4"
+            columns={3}
           />
         </div>
       </div>
