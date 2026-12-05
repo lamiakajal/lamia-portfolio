@@ -371,17 +371,14 @@ export default function Hero() {
                   <Image
                     src={siteImages.hero.src}
                     alt={siteImages.hero.alt}
-                    quality={80}
+                    quality={85}
                     fill
-                    sizes="(max-width: 640px) 224px, (max-width: 1024px) 272px, 304px"
+                    // Asks for about 1.5x more pixels than the box needs, so the face stays crisp on
+                    // sharp (2x / 3x) phone screens. The file itself is only about 60 KB.
+                    sizes="(max-width: 640px) 340px, (max-width: 1024px) 410px, 460px"
                     priority
                     className="object-cover"
-                    style={{
-                      objectPosition: siteImages.hero.position,
-                      // Zoom in around the face so the person looks bigger and closer
-                      transform: `scale(${siteImages.hero.zoom})`,
-                      transformOrigin: siteImages.hero.position,
-                    }}
+                    style={{ objectPosition: siteImages.hero.position }}
                   />
                 </div>
 

@@ -1,8 +1,9 @@
 // ==========================================
 // Component: Reveal
-// Description: Reusable scroll-animation wrapper. Animates its children in when they
-//              enter the viewport and plays again every time the user scrolls back
-//              (both scroll-down and scroll-up). Use it in every section.
+// Description: Reusable scroll-animation wrapper. Animates its children in ONCE when they
+//              enter the viewport, then they simply stay (no sliding in and out again while the
+//              visitor scrolls up and down, which made titles look jumpy). Pass once={false} to
+//              get the old "plays again every time" behaviour. Use it in every section.
 // Usage: <Reveal direction="left" delay={150}>...</Reveal>
 // ==========================================
 
@@ -18,7 +19,7 @@ interface RevealProps {
   direction?: RevealDirection;
   /** Stagger delay in milliseconds */
   delay?: number;
-  /** If true, the animation plays only once (does not replay on scroll back) */
+  /** true (default): plays only once and stays. false: plays again every time you scroll back */
   once?: boolean;
   className?: string;
   /** Intersection threshold (0 - 1) */
@@ -29,7 +30,7 @@ export default function Reveal({
   children,
   direction = "up",
   delay = 0,
-  once = false,
+  once = true,
   className = "",
   threshold = 0.15,
 }: RevealProps) {

@@ -352,16 +352,16 @@
   will-change: transform, opacity;
 }
 .reveal[data-dir="up"] {
-  transform: translate3d(0, 48px, 0);
+  transform: translate3d(0, 32px, 0);
 }
 .reveal[data-dir="down"] {
-  transform: translate3d(0, -48px, 0);
+  transform: translate3d(0, -24px, 0);
 }
 .reveal[data-dir="left"] {
-  transform: translate3d(-64px, 0, 0);
+  transform: translate3d(-40px, 0, 0);
 }
 .reveal[data-dir="right"] {
-  transform: translate3d(64px, 0, 0);
+  transform: translate3d(40px, 0, 0);
 }
 .reveal[data-dir="zoom"] {
   transform: scale(0.88);
@@ -369,6 +369,7 @@
 .reveal[data-visible="true"] {
   opacity: 1;
   transform: none;
+  will-change: auto; /* done animating: let the browser free the memory */
   /* The stagger delay applies only when appearing, not when hiding again */
   transition-delay: var(--reveal-delay, 0ms);
 }

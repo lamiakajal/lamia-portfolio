@@ -1,5 +1,5 @@
 // ==========================================
-// Component: ContributionSnake  ("github-activity.tsx" terminal card)
+// Component: ContributionSnake  (the terminal-style GitHub activity card)
 // Description: The GitHub contribution graph drawn on a <canvas> with a cute snake that glides
 //              smoothly (60 fps, requestAnimationFrame) and eats the coloured squares.
 //              - AI mode (default): the snake hunts the coloured squares by itself.
@@ -35,8 +35,10 @@ interface Props {
   firstDate: string;
   /** Contributions per day, in order, starting at firstDate */
   counts: number[];
-  /** One character "0" to "4" per day: the activity level */
+  /** One character "0" to "4" per day: the colour of that day */
   levels: string;
+  /** Smallest number of contributions per day for colours 1 to 4 (used for the legend) */
+  levelMin: number[];
   /** Total contributions in the last year */
   total: number;
   /** Number of days with at least one contribution */
@@ -99,6 +101,7 @@ export default function ContributionSnake({
   firstDate,
   counts,
   levels,
+  levelMin,
   total,
   activeDays,
   user,
@@ -587,6 +590,16 @@ export default function ContributionSnake({
     swipeRef.current = null;
   };
 
+  // Legend: "0", "1–3", "4–9", "10–19", "20+" (from levelMin)
+  const range = (from: number, to: number) => (to - 1 > from ? `${from}–${to - 1}` : `${from}`);
+  const legendItems = [
+    { color: LEVEL_COLORS[0], label: "0" },
+    { color: LEVEL_COLORS[1], label: range(levelMin[0], levelMin[1]) },
+    { color: LEVEL_COLORS[2], label: range(levelMin[1], levelMin[2]) },
+    { color: LEVEL_COLORS[3], label: range(levelMin[2], levelMin[3]) },
+    { color: LEVEL_COLORS[4], label: `${levelMin[3]}+` },
+  ];
+
   const pct = totalColored > 0 ? Math.min(100, Math.round((eaten / totalColored) * 100)) : 0;
   const playing = mode === "play";
   const status = playing
@@ -614,8 +627,7 @@ export default function ContributionSnake({
           <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
           <span className="w-3 h-3 rounded-full bg-[#28c840]" />
         </span>
-        <span className="mx-auto font-mono text-xs text-slate-400">github-activity.tsx</span>
-        <span className="w-13" aria-hidden />
+
       </div>
 
       {/* stats */}
@@ -757,12 +769,17 @@ export default function ContributionSnake({
                 ? "Arrow keys / WASD, swipe or D-pad. Esc to leave play mode."
                 : "The snake hunts the coloured squares by itself."}
           </p>
-          <span className="inline-flex items-center gap-1.5" aria-hidden>
-            Less
-            {LEVEL_COLORS.map((color) => (
-              <span key={color} className="inline-block h-3 w-3 rounded-[3px]" style={{ background: color }} />
+          <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1.5" aria-hidden>
+            <span>Per day:</span>
+            {legendItems.map((item) => (
+              <span key={item.label} className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-3 w-3 rounded-[3px]" style={{ background: item.color }} />
+                {item.label}
+              </span>
             ))}
-            More
+          </span>
+          <span className="sr-only">
+            Colours by contributions per day: {legendItems.map((i) => `${i.label}`).join(", ")}.
           </span>
         </div>
       </div>

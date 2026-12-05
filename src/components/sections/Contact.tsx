@@ -38,6 +38,7 @@ import {
   FaMedium,
   FaBlogger,
   FaWhatsapp,
+  FaDiscord,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import Reveal from "@/components/ui/Reveal";
@@ -72,6 +73,7 @@ type IconComponent = React.ComponentType<{ size?: number | string }>;
 const socialBrand: Record<string, { icon: IconComponent; color: string }> = {
   github: { icon: FaGithub, color: ADAPTIVE },
   linkedin: { icon: FaLinkedinIn, color: "#0A66C2" },
+  discord: { icon: FaDiscord, color: "#5865F2" },
   facebook: { icon: FaFacebookF, color: "#1877F2" },
   "facebook-page": { icon: FaFacebookF, color: "#1877F2" },
   instagram: { icon: FaInstagram, color: "#E4405F" },

@@ -410,6 +410,11 @@ export const socialLinks: SocialLink[] = [
     href: "https://www.linkedin.com/in/lamiakajal",
   },
   {
+    key: "discord",
+    label: "Discord",
+    href: "https://discord.com/users/1116216808559620126",
+  },
+  {
     key: "facebook",
     label: "Facebook",
     href: "https://www.facebook.com/lamiakajal",
@@ -516,11 +521,13 @@ export const completedCourses: string[] = [
 // photo is cropped ("50% 30%" = centre horizontally, 30% from the top).
 // ==========================================
 export const siteImages = {
+  // The zoom is already "baked" into this file (a sharp 929px crop), so the page no longer
+  // stretches a small picture with CSS (that was what made it look blurry).
   hero: {
-    src: "/assets/lamia-kajal-full-stack-developer.webp",
+    src: "/assets/lamia-kajal-full-stack-developer-hero.webp",
     alt: "Lamia Kajal, Full Stack Developer",
-    position: "50% 30%",
-    zoom: 1.35,
+    position: "50% 50%",
+    zoom: 1,
   },
   about: {
     src: "/assets/lamia-kajal-web-developer-portrait.webp",

@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     // 75 = normal pictures, 80 = profile photos (sharp but lighter than 90), 90 = kept for old uses
-    qualities: [75, 80, 90],
+    qualities: [75, 80, 85, 90],
     // AVIF is about 20-30% smaller than WebP; browsers that cannot show it get WebP
     formats: ["image/avif", "image/webp"],
     // Resized pictures are kept for 30 days (the default is only 4 hours)
