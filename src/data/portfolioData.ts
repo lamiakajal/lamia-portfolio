@@ -570,6 +570,12 @@ export interface Testimonial {
   /** Picture of the person, for example "/testimonials/zain-hanif.webp" (file goes in /public/testimonials/) */
   image?: string;
   url?: string;
+  /**
+   * true = shown at the very BACK: the review is not in the first view; it appears at the end
+   * only after the visitor presses "Show more reviews". Used for the reviews that are about
+   * WordPress (in the text or in the reviewer's job title).
+   */
+  atBack?: boolean;
 }
 
 export const testimonials: Testimonial[] = [
@@ -614,6 +620,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Sumon Babu",
+    atBack: true,
     image: "/testimonials/reviewer-04.webp",
     role: "Professional Web Designer And WordPress Developer",
     text: "Lamia Kajal did an excellent job revamping my website! The communication was great. She always responded quickly and made all changes and updates. She is a pleasure to work with, and she is professional, and I look forward to working with him again on future projects!",
@@ -622,6 +629,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Ahmed Emtiaz",
+    atBack: true,
     image: "/testimonials/reviewer-03.webp",
     role: "Aspiring Web Designer & WordPress Developer",
     text: "She is a wonderful person with strong skills. She has assisted me with many things.",
@@ -632,6 +640,7 @@ export const testimonials: Testimonial[] = [
   // ---- Reviews that mention WordPress are kept at the END on purpose (the text is unchanged) ----
   {
     name: "Abul Bassar",
+    atBack: true,
     image: "/testimonials/reviewer-01.webp",
     role: "Professional Web Developer & WordPress Expert",
     text: "I've had the pleasure of working with Lamia Kajal on multiple web development projects, and let me tell you \u2014 she's the real deal. Lamia brings a rare blend of technical skill, creative design thinking, and a \"get-it-done\" attitude that sets her apart in today's digital space.\n\nWhether it's building responsive WordPress sites, fine-tuning UI/UX details, or turning complex Figma designs into pixel-perfect pages, she handles it all with professionalism and precision.",
@@ -641,6 +650,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Riyadul Islam",
+    atBack: true,
     image: "/testimonials/reviewer-02.webp",
     role: "Professional WordPress WooCommerce Developer",
     text: "I've had the pleasure of working with Lamia Kajal, and she's an outstanding full-stack developer and WordPress designer. Her front-end work is clean and user-friendly, while her back-end skills ensure strong and reliable performance. Lamia is a quick learner, a great problem-solver, and always delivers high-quality work on time. Highly recommended.",
@@ -649,6 +659,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Md Habibur Rahman",
+    atBack: true,
     image: "/testimonials/reviewer-07.webp",
     role: "WordPress, eCommerce Developer",
     text: "Lamia Kajal is a talented and dedicated web developer with strong skills in WordPress, front-end, back-end, and e-commerce. As a classmate, I've seen her consistently produce smart, user-friendly designs and solve problems with ease. She's reliable, creative, and always willing to help others. I'm happy to recommend her to anyone looking for a skilled developer.",
@@ -658,6 +669,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Shihab UA",
+    atBack: true,
     image: "/testimonials/reviewer-05.webp",
     role: "Professional Web Developer & SEO Expert",
     text: "Lamia Kajal is a dedicated and skilled web developer with strong expertise in WordPress, proven through his successful work on Fiverr. He's detail-oriented, a great problem solver, and a reliable team player\u2014an asset to any team",

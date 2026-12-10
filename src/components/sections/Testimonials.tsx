@@ -203,10 +203,39 @@ function ReviewCard({
 
 // Full review in a pop-up
 function ReviewModal({ t, onClose }: { t: Testimonial; onClose: () => void }) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus(); // keyboard focus moves into the pop-up
+    document.body.style.overflow = "hidden"; // the page behind stays still
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      // keep Tab inside the pop-up
+      const items = boxRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+      if (!items || items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      opener?.focus(); // focus goes back to the review that was opened
+    };
   }, [onClose]);
 
   return (
@@ -218,14 +247,16 @@ function ReviewModal({ t, onClose }: { t: Testimonial; onClose: () => void }) {
       onClick={onClose}
     >
       <div
+        ref={boxRef}
         className="relative w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-3xl bg-drawer border border-pink-500/30 p-6 sm:p-8 shadow-2xl shadow-pink-500/20"
         onClick={(e) => e.stopPropagation()}
       >
         <button
+          ref={closeRef}
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 w-9 h-9 rounded-full border border-line bg-card flex items-center justify-center text-slate-300 hover:text-pink-400 hover:scale-110 active:scale-90 transition-all"
+          className="absolute top-4 right-4 w-11 h-11 rounded-full border border-line bg-card flex items-center justify-center text-slate-300 hover:text-pink-400 hover:scale-110 active:scale-90 transition-all"
         >
           <X size={18} />
         </button>
@@ -385,19 +416,24 @@ function Coverflow({
 
       {/* dots + play / pause */}
       <div className="mt-2 flex items-center justify-center gap-4">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Choose a review">
+        <div className="flex items-center" role="group" aria-label="Choose a review">
           {items.map((t, i) => (
             <button
               key={`${t.name}-dot-${i}`}
               type="button"
-              role="tab"
-              aria-selected={i === active}
-              aria-label={`Show review ${i + 1}`}
+              aria-label={`Show review ${i + 1} of ${items.length}`}
+              aria-current={i === active ? "true" : undefined}
               onClick={() => setActive(i)}
-              className={`h-2.5 rounded-full transition-all duration-500 ${
-                i === active ? "w-8 bg-linear-to-r from-pink-500 to-fuchsia-500" : "w-2.5 bg-pink-500/25 hover:bg-pink-500/50"
-              }`}
-            />
+              className="group/dot flex h-6 min-w-6 items-center justify-center px-0.5"
+            >
+              <span
+                className={`block h-2.5 rounded-full transition-all duration-500 ${
+                  i === active
+                    ? "w-8 bg-linear-to-r from-pink-500 to-fuchsia-500"
+                    : "w-2.5 bg-pink-500/25 group-hover/dot:bg-pink-500/50"
+                }`}
+              />
+            </button>
           ))}
         </div>
         <button
@@ -405,7 +441,7 @@ function Coverflow({
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
           aria-label={paused ? "Play carousel" : "Pause carousel"}
-          className="w-9 h-9 rounded-full border border-line bg-card flex items-center justify-center text-slate-300 hover:text-pink-400 hover:border-pink-500/50 active:scale-90 transition-all"
+          className="w-10 h-10 rounded-full border border-line bg-card flex items-center justify-center text-slate-300 hover:text-pink-400 hover:border-pink-500/50 active:scale-90 transition-all"
         >
           {paused ? <Play size={14} /> : <Pause size={14} />}
         </button>
@@ -444,7 +480,7 @@ function Wall({ items, onOpen }: { items: Testimonial[]; onOpen: (t: Testimonial
             {[0, 1].map((copy) =>
               col.map((t, i) => (
                 <div key={`${copy}-${t.name}-${i}`} aria-hidden={copy === 1} className="mb-5 sm:mb-6">
-                  <ReviewCard t={t} onOpen={onOpen} clamp="line-clamp-5" className="w-full" />
+                  <ReviewCard t={t} onOpen={onOpen} clamp="line-clamp-5" className="w-full" focusable={copy === 0} />
                 </div>
               )),
             )}
@@ -460,12 +496,20 @@ export default function Testimonials() {
   const [view, setView] = useState<"flow" | "wall">("flow");
   const [open, setOpen] = useState<Testimonial | null>(null);
 
-  const total = testimonials.length;
-  const small = total > 0 && total <= 3;
+  // Reviews flagged atBack (the WordPress ones) stay hidden until "Show more reviews" is pressed,
+  // and then they come at the very end.
+  const [showBack, setShowBack] = useState(false);
+  const front = testimonials.filter((t) => !t.atBack);
+  const back = testimonials.filter((t) => t.atBack);
+  const list = showBack ? [...front, ...back] : front;
+
+  const total = testimonials.length; // all reviews (for the sentence under the title)
+  const count = list.length; // reviews shown now
+  const small = count > 0 && count <= 3;
   const sources = Array.from(new Set(testimonials.map((t) => brand[t.source].name)));
 
   const tab = (active: boolean) =>
-    `inline-flex items-center gap-2 px-5 h-10 rounded-full text-sm font-semibold border transition-all duration-300 active:scale-95 ${
+    `inline-flex items-center gap-2 px-5 h-11 rounded-full text-sm font-semibold border transition-all duration-300 active:scale-95 ${
       active
         ? "spin-border bg-pink-500/15 border-pink-500/60 text-strong"
         : "bg-card border-line text-slate-300 hover:text-pink-400 hover:border-pink-500/40"
@@ -484,13 +528,13 @@ export default function Testimonials() {
               <Star size={16} />
               <span>Client Reviews</span>
             </div>
-            <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-strong leading-tight ${outfit.className}`}>
+            <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-strong leading-tight text-balance ${outfit.className}`}>
               What Clients{" "}
               <span className="animate-gradient-flow bg-linear-to-r from-pink-400 via-pink-200 to-fuchsia-400 bg-clip-text text-transparent">
                 Say
               </span>
             </h2>
-            <p className="max-w-xl text-sm sm:text-base text-slate-400">
+            <p className="max-w-xl text-sm sm:text-base text-slate-300 text-pretty">
               {total > 0
                 ? `${total} real reviews and recommendations from ${sources.join(", ").replace(/, ([^,]*)$/, " and $1")}, shown exactly as the people wrote them.`
                 : "Real feedback from the people I have worked with, shared on the platforms where they left it."}
@@ -499,13 +543,13 @@ export default function Testimonials() {
         </Reveal>
 
         {/* View switch (only when there are enough reviews for a carousel) */}
-        {total > 3 && (
+        {count > 3 && (
           <Reveal direction="up">
-            <div className="flex justify-center gap-3 mb-8" role="tablist" aria-label="Choose how to view reviews">
-              <button type="button" role="tab" aria-selected={view === "flow"} onClick={() => setView("flow")} className={tab(view === "flow")}>
+            <div className="flex justify-center gap-3 mb-8" role="group" aria-label="Choose how to view reviews">
+              <button type="button" aria-pressed={view === "flow"} onClick={() => setView("flow")} className={tab(view === "flow")}>
                 <GalleryHorizontal size={16} /> Carousel
               </button>
-              <button type="button" role="tab" aria-selected={view === "wall"} onClick={() => setView("wall")} className={tab(view === "wall")}>
+              <button type="button" aria-pressed={view === "wall"} onClick={() => setView("wall")} className={tab(view === "wall")}>
                 <Columns3 size={16} /> Wall
               </button>
             </div>
@@ -516,7 +560,7 @@ export default function Testimonials() {
       {/* Reviews */}
       {small && (
         <div className="w-full max-w-6xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12">
-          {testimonials.map((t, i) => (
+          {list.map((t, i) => (
             <Reveal key={`${t.name}-${i}`} direction="up" delay={i * 120}>
               <ReviewCard t={t} onOpen={setOpen} className="h-full" />
             </Reveal>
@@ -524,17 +568,30 @@ export default function Testimonials() {
         </div>
       )}
 
-      {total > 3 && view === "flow" && (
+      {count > 3 && view === "flow" && (
         <Reveal direction="up">
           <div className="relative z-10 mb-14">
-            <Coverflow items={testimonials} onOpen={setOpen} holdAutoplay={open !== null} />
+            <Coverflow key={list.length} items={list} onOpen={setOpen} holdAutoplay={open !== null} />
           </div>
         </Reveal>
       )}
 
-      {total > 3 && view === "wall" && (
+      {count > 3 && view === "wall" && (
         <div className="w-full max-w-6xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10 mb-14">
-          <Wall items={testimonials} onOpen={setOpen} />
+          <Wall key={list.length} items={list} onOpen={setOpen} />
+        </div>
+      )}
+
+      {back.length > 0 && count > 0 && (
+        <div className="relative z-10 flex justify-center px-4 -mt-6 sm:-mt-8 mb-14">
+          <button
+            type="button"
+            aria-expanded={showBack}
+            onClick={() => setShowBack((v) => !v)}
+            className="inline-flex min-h-11 items-center gap-2 px-6 rounded-full border border-pink-500/50 bg-pink-500/10 text-sm font-semibold text-strong hover:bg-pink-500/20 active:scale-95 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-400"
+          >
+            {showBack ? "Show fewer reviews" : `Show ${back.length} more review${back.length === 1 ? "" : "s"}`}
+          </button>
         </div>
       )}
 
