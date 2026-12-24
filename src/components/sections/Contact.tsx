@@ -144,12 +144,34 @@ const emptyForm = {
   website: "",
 };
 
-const inputClass =
-  "w-full rounded-xl bg-card border border-[color:var(--field-border)] px-4 py-3 text-sm text-strong placeholder:text-slate-500 outline-none transition-all duration-300 focus:border-pink-500/70 focus:ring-4 focus:ring-pink-500/15";
 
 /* ==========================================================================
    MAIN COMPONENT
    ========================================================================== */
+
+type FieldKey = "name" | "email" | "subject" | "message";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** The four fields that MUST be filled before a message can be sent. */
+function validateForm(f: { name: string; email: string; subject: string; message: string }) {
+  const e: Partial<Record<FieldKey, string>> = {};
+  if (f.name.trim().length < 2) e.name = "Please enter your name (at least 2 letters).";
+  if (!EMAIL_RE.test(f.email.trim())) e.email = "Please enter a valid email address.";
+  if (f.subject.trim().length < 2) e.subject = "Please add a short subject.";
+  if (f.message.trim().length < 10) e.message = "Please write a message (at least 10 characters).";
+  return e;
+}
+
+/* ==========================================================================
+   The input style (the same as it always was). Only one thing is new: the grey example text
+   inside an EMPTY box shrinks and fades away as soon as you click the box.
+   ========================================================================== */
+const inputBase =
+  "w-full rounded-xl bg-card border px-4 py-3 text-sm text-strong placeholder:text-slate-500 placeholder:transition-all placeholder:duration-300 focus:placeholder:opacity-0 focus:placeholder:text-[10px] outline-none transition-all duration-300 focus:ring-4";
+const inputOk =
+  "border-[color:var(--field-border)] focus:border-pink-500/70 focus:ring-pink-500/15";
+const inputBad = "border-red-500/70 focus:border-red-500 focus:ring-red-500/15";
 
 export default function Contact() {
   const [form, setForm] = useState(emptyForm);
@@ -164,6 +186,13 @@ export default function Contact() {
     (field: keyof typeof emptyForm) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       setForm((f) => ({ ...f, [field]: e.target.value }));
+
+  // ----- The 4 required fields (name, email, subject, message) -----
+  const [submitted, setSubmitted] = useState(false);
+  const errors = validateForm(form);
+  // After a failed "Send" the empty / wrong boxes get a red border
+  const bad = (k: FieldKey) => submitted && Boolean(errors[k]);
+  const fieldClass = (k: FieldKey) => `${inputBase} ${bad(k) ? inputBad : inputOk}`;
 
   // Copy text to the clipboard and show a check mark for 1.8 seconds
   const copy = async (key: string, text: string) => {
@@ -180,6 +209,17 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending" || uploading) return;
+
+    // All four fields are required: stop here and show what is missing
+    setSubmitted(true);
+    const missing = (["name", "email", "subject", "message"] as FieldKey[]).find((k) => errors[k]);
+    if (missing) {
+      setStatus("error");
+      setErrorText("Please fill in all the fields marked with * (name, email, subject and message).");
+      document.getElementById(`contact-${missing}`)?.focus();
+      return;
+    }
+
     setStatus("sending");
     setErrorText("");
 
@@ -196,6 +236,7 @@ export default function Contact() {
         toast.success("Thank you! I will reply to your email soon.", { title: "Message sent" });
         setForm(emptyForm);
         setAttachments([]);
+        setSubmitted(false);
         return;
       }
 
@@ -413,7 +454,7 @@ export default function Contact() {
                     className="space-y-4"
                     noValidate
                   >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <label className="block">
                         <span className="block text-xs font-semibold text-slate-300 mb-1.5">
                           Your name
@@ -423,11 +464,13 @@ export default function Contact() {
                           required
                           minLength={2}
                           maxLength={100}
+                          id="contact-name"
+                          aria-invalid={bad("name") || undefined}
                           autoComplete="name"
                           placeholder="Jane Doe"
                           value={form.name}
                           onChange={update("name")}
-                          className={inputClass}
+                          className={fieldClass("name")}
                         />
                       </label>
                       <label className="block">
@@ -438,11 +481,13 @@ export default function Contact() {
                           type="email"
                           required
                           maxLength={200}
+                          id="contact-email"
+                          aria-invalid={bad("email") || undefined}
                           autoComplete="email"
                           placeholder="jane@example.com"
                           value={form.email}
                           onChange={update("email")}
-                          className={inputClass}
+                          className={fieldClass("email")}
                         />
                       </label>
                     </div>
@@ -456,10 +501,12 @@ export default function Contact() {
                         required
                         minLength={2}
                         maxLength={150}
+                        id="contact-subject"
+                        aria-invalid={bad("subject") || undefined}
                         placeholder="What is this about?"
                         value={form.subject}
                         onChange={update("subject")}
-                        className={inputClass}
+                        className={fieldClass("subject")}
                       />
                     </label>
 
@@ -468,16 +515,19 @@ export default function Contact() {
                         Message
                       </span>
                       <textarea
-                        required={attachments.length === 0}
-                        minLength={attachments.length === 0 ? 10 : undefined}
+                        required
+                        minLength={10}
+                        id="contact-message"
+                        aria-invalid={bad("message") || undefined}
                         maxLength={5000}
                         rows={6}
                         placeholder="Tell me about your project or idea..."
                         value={form.message}
                         onChange={update("message")}
-                        className={`${inputClass} resize-y min-h-32`}
+                        className={`${fieldClass("message")} resize-y min-h-32`}
                       />
                     </label>
+
 
                     {/* Files, links and voice message (optional) */}
                     <div>

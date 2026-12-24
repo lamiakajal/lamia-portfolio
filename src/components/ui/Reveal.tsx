@@ -1,15 +1,21 @@
 // ==========================================
 // Component: Reveal
-// Description: Reusable scroll-animation wrapper. Animates its children in ONCE when they
-//              enter the viewport, then they simply stay (no sliding in and out again while the
-//              visitor scrolls up and down, which made titles look jumpy). Pass once={false} to
-//              get the old "plays again every time" behaviour. Use it in every section.
+// Description: Reusable scroll-animation wrapper. Every section and card slides in (from the
+//              left, right, bottom or top) when it enters the screen, and by default it plays
+//              AGAIN every time you scroll back to it (scroll down and scroll up).
+//              It will not flicker at the edge of the screen: an element appears only when a
+//              good part of it is visible, and disappears (to replay later) only when it has
+//              fully left the screen.
+//              To make everything play only the FIRST time instead, set REPLAY_ON_SCROLL to false.
 // Usage: <Reveal direction="left" delay={150}>...</Reveal>
 // ==========================================
 
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+
+/** true: the animation plays again every time you scroll back. false: only once. */
+const REPLAY_ON_SCROLL = true;
 
 export type RevealDirection = "up" | "down" | "left" | "right" | "zoom";
 
@@ -19,18 +25,21 @@ interface RevealProps {
   direction?: RevealDirection;
   /** Stagger delay in milliseconds */
   delay?: number;
-  /** true (default): plays only once and stays. false: plays again every time you scroll back */
+  /** true: plays only once and stays. false: plays again every time you scroll back */
   once?: boolean;
   className?: string;
-  /** Intersection threshold (0 - 1) */
+  /** How much of the element (0 - 1) must be visible before it appears */
   threshold?: number;
 }
+
+// Callbacks at many steps, so even very tall elements are noticed as soon as enough of them shows
+const STEPS = [0, 0.01, 0.02, 0.03, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.75, 1];
 
 export default function Reveal({
   children,
   direction = "up",
   delay = 0,
-  once = true,
+  once = !REPLAY_ON_SCROLL,
   className = "",
   threshold = 0.15,
 }: RevealProps) {
@@ -44,14 +53,19 @@ export default function Reveal({
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
-          if (once) observer.disconnect();
+          // "Enough" = the wanted share of the element, but never more than 120px
+          // (so a very tall element does not wait for 15% of its height)
+          const need = Math.min(entry.boundingClientRect.height * threshold, 120);
+          if (entry.intersectionRect.height >= need) {
+            setVisible(true);
+            if (once) observer.disconnect();
+          }
         } else if (!once) {
-          // Hide again so the animation replays when the user returns
+          // Completely out of the screen: get ready to play again when it comes back
           setVisible(false);
         }
       },
-      { threshold, rootMargin: "0px 0px -40px 0px" },
+      { threshold: STEPS, rootMargin: "0px 0px -40px 0px" },
     );
 
     observer.observe(el);

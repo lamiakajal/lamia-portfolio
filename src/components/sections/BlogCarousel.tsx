@@ -1,10 +1,10 @@
 // ==========================================
 // Component: BlogCarousel  (home page, between Contact and the footer)
-// Description: Shows the latest published blog posts in a looping carousel that moves by itself.
-//              - It pauses when the mouse is over it or a link inside has keyboard focus.
-//              - With 3 or more posts it loops. With fewer posts it shows them still (a loop of
-//                one or two cards would just repeat the same card).
-//              - With "reduced motion" it does not move: the cards are shown once, wrapped.
+// Description: Shows the latest published blog posts in a carousel (src/components/ui/BlogSlider.tsx)
+//              that you can control: arrows, dots, swipe, keyboard and a Pause button. It moves by
+//              itself too, and waits while the mouse is over it. If every card already fits on the
+//              screen (for example only one post), nothing moves and no buttons are shown.
+//              With "reduced motion" it never moves by itself.
 //              - If the database is not connected or there are no published posts, it shows nothing.
 //              New posts appear on the home page within a minute (see `revalidate` in app/page.tsx).
 // Author: Lamia Kajal (Full Stack Developer)
@@ -16,6 +16,7 @@ import { Outfit } from "next/font/google";
 import { ArrowRight, PenLine } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import BlogCard from "@/components/blog/BlogCard";
+import BlogSlider from "@/components/ui/BlogSlider";
 import { isDbConfigured } from "@/lib/mongodb";
 import { listPublishedPosts } from "@/lib/blog";
 import type { Post } from "@/lib/blog-types";
@@ -27,9 +28,6 @@ const outfit = Outfit({
 });
 
 const MAX_POSTS = 12; // how many of the newest posts the carousel shows
-const CARD_PX = 340; // width of one card
-const GAP_PX = 20; // space between cards
-const SPEED_PX_PER_SECOND = 45;
 
 export default async function BlogCarousel() {
   if (!isDbConfigured) return null;
@@ -41,12 +39,6 @@ export default async function BlogCarousel() {
     return null;
   }
   if (posts.length === 0) return null;
-
-  const moving = posts.length >= 3;
-  // Enough copies of the list so the loop has no gap even on very wide screens (an even number)
-  const listWidth = posts.length * (CARD_PX + GAP_PX);
-  const copies = moving ? Math.max(2, Math.ceil(2400 / listWidth / 2) * 2) : 1;
-  const duration = Math.round(((copies / 2) * listWidth) / SPEED_PX_PER_SECOND);
 
   return (
     <section
@@ -76,43 +68,14 @@ export default async function BlogCarousel() {
         </Reveal>
       </div>
 
-      {moving ? (
-        <Reveal direction="up">
-          <div className="blog-marquee marquee-wrap overflow-hidden mask-[linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
-            <div className="marquee-track items-stretch py-4" style={{ animationDuration: `${duration}s` }}>
-              {Array.from({ length: copies }).flatMap((_, copy) =>
-                posts.map((post, i) => {
-                  const dup = copy > 0;
-                  return (
-                    <div
-                      key={`${copy}-${post.id}`}
-                      aria-hidden={dup || undefined}
-                      {...(dup ? ({ inert: true } as object) : {})}
-                      data-dup={dup || undefined}
-                      className="shrink-0 mr-5"
-                      style={{ width: CARD_PX }}
-                    >
-                      <BlogCard post={post} index={i} headingLevel="h3" />
-                    </div>
-                  );
-                }),
-              )}
-            </div>
-          </div>
-        </Reveal>
-      ) : (
-        <div className="w-full max-w-6xl mx-auto px-4 xs:px-5 sm:px-6">
-          <div className="flex flex-wrap justify-center gap-5">
-            {posts.map((post, i) => (
-              <div key={post.id} className="w-full" style={{ maxWidth: CARD_PX }}>
-                <Reveal direction="up" delay={i * 120} className="h-full">
-                  <BlogCard post={post} index={i} headingLevel="h3" />
-                </Reveal>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      {/* Full width: the carousel runs from one edge of the screen to the other */}
+      <Reveal direction="up">
+        <BlogSlider label="Latest articles">
+          {posts.map((post, i) => (
+            <BlogCard key={post.id} post={post} index={i} headingLevel="h3" />
+          ))}
+        </BlogSlider>
+      </Reveal>
 
       <Reveal direction="up" delay={100}>
         <div className="flex justify-center mt-10 sm:mt-12 px-4">

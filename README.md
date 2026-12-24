@@ -235,6 +235,8 @@ The live site has a [Privacy page](https://www.lamiakajal.com/privacy). In short
 | [`.env.example`](.env.example) | The environment variables, with comments |
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | The CI: lint and build |
 | [`.github/ISSUE_TEMPLATE`](.github/ISSUE_TEMPLATE) and [`PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | Templates for issues and pull requests |
+| [`docs/PROJECT-HANDBOOK.md`](docs/PROJECT-HANDBOOK.md) | **A to Z description of the code** (for any developer or AI assistant who continues this project) |
+| [`docs/WHAT-CHANGED-FROM-THE-ORIGINAL.md`](docs/WHAT-CHANGED-FROM-THE-ORIGINAL.md) | The history: what the first version had and every change since |
 | [`docs/`](docs) | The banner and the how-to guides |
 | [`next.config.ts`](next.config.ts) | Next.js settings (image cache, React Compiler, package imports) |
 

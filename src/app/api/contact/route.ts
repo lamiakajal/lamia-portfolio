@@ -70,9 +70,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Please enter a valid email." }, { status: 400 });
   if (subject.length < 2 || subject.length > 150)
     return NextResponse.json({ ok: false, error: "Please enter a subject." }, { status: 400 });
-  if ((message.length < 10 && attachments.length === 0) || message.length > 5000)
+  // The message is always required (attachments, links and voice messages are extra)
+  if (message.length < 10 || message.length > 5000)
     return NextResponse.json(
-      { ok: false, error: "Write a message (10 to 5000 characters) or attach a file, link or voice message." },
+      { ok: false, error: "Please write a message (10 to 5000 characters)." },
       { status: 400 },
     );
 
