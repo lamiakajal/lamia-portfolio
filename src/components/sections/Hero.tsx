@@ -423,7 +423,7 @@ export default function Hero() {
 
       {/* Scroll hint */}
       <a
-        href="#about"
+        href="#projects"
         aria-label="Scroll to About section"
         className="hero-reveal absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-1 text-slate-500 hover:text-pink-400 transition-colors"
         style={{ "--d": "1200ms" } as React.CSSProperties}

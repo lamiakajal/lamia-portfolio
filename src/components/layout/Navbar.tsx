@@ -49,6 +49,7 @@ interface NavLink {
 
 const links: NavLink[] = [
   { id: "home", label: "Home" },
+  { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   {
     id: "skills",
@@ -59,7 +60,6 @@ const links: NavLink[] = [
       { id: "certificates", label: "Achievements", hint: "Certificates and completed courses", icon: Award },
     ],
   },
-  { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
 ];
 

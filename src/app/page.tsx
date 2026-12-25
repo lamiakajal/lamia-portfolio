@@ -30,33 +30,21 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <div className="min-h-screen text-slate-100 overflow-hidden">
-      {/* Hero Section */}
       <Hero />
-      <About />
-
-      {/* Skills Section */}
-      <Skills />
-
-      {/* Education Section */}
-      <Education />
-
-      {/* Projects Section */}
       <Projects />
-
       {/* What I can build: a thin looping band */}
       <ServicesMarquee />
-
+      <About />
+      <Skills />
+      {/* Client reviews */}
+      <Testimonials />
+      {/* Education and certificates */}
+      <Education />
       {/* GitHub activity: the snake card */}
       <Proof />
-
-      {/* Contact Section */}
-      {/* Client Reviews */}
-      <Testimonials />
-
-      <Contact />
-
       {/* Latest blog posts, moving by themselves */}
       <BlogCarousel />
+      <Contact />
     </div>
   );
 }
