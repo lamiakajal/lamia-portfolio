@@ -43,6 +43,7 @@ import {
 import { FaXTwitter } from "react-icons/fa6";
 import Reveal from "@/components/ui/Reveal";
 import { visitorId } from "@/components/ui/SiteTracker";
+import Turnstile, { TURNSTILE_SITE_KEY } from "@/components/ui/Turnstile";
 import Typewriter from "@/components/ui/Typewriter";
 import { AttachmentPicker } from "@/components/chat/Attachments";
 import type { Attachment } from "@/lib/chat-types";
@@ -178,6 +179,8 @@ export default function Contact() {
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState<Status>("idle");
   const [attachments, setAttachments] = useState<Attachment[]>([]);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileRound, setTurnstileRound] = useState(0); // a new number = a new token
   const [uploading, setUploading] = useState(false);
   const [errorText, setErrorText] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -228,9 +231,17 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, attachments, visitorId: visitorId() }),
+        body: JSON.stringify({
+          ...form,
+          attachments,
+          visitorId: visitorId(),
+          turnstileToken,
+        }),
       });
       const data = await res.json().catch(() => ({}));
+      // the token is used up now, whatever the answer was
+      setTurnstileToken("");
+      setTurnstileRound((round) => round + 1);
 
       if (res.ok && data.ok) {
         setStatus("success");
@@ -582,9 +593,15 @@ export default function Contact() {
                       </p>
                     )}
 
+                    <Turnstile key={turnstileRound} onToken={setTurnstileToken} />
+
                     <button
                       type="submit"
-                      disabled={status === "sending" || uploading}
+                      disabled={
+                        status === "sending" ||
+                        uploading ||
+                        Boolean(TURNSTILE_SITE_KEY && !turnstileToken)
+                      }
                       className="btn-shine group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-linear-to-r from-pink-600 via-fuchsia-500 to-pink-500 text-white font-semibold text-sm shadow-[0_0_25px_rgba(236,72,153,0.5)] hover:shadow-[0_0_35px_rgba(236,72,153,0.8)] hover:scale-105 active:scale-95 disabled:opacity-70 disabled:hover:scale-100 transition-all duration-300"
                     >
                       {status === "sending" ? (

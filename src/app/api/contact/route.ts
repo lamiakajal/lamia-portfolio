@@ -21,6 +21,7 @@ import { contactInfo } from "@/data/portfolioData";
 import { isDbConfigured } from "@/lib/mongodb";
 import { addMessage } from "@/lib/engagement";
 import { nameVisitor } from "@/lib/track";
+import { verifyTurnstile } from "@/lib/turnstile";
 import { parseAttachments } from "@/lib/chat-types";
 
 export const runtime = "nodejs";
@@ -72,6 +73,12 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { ok: false, error: "Too many messages. Please try again later." },
       { status: 429 },
+    );
+
+  if (!(await verifyTurnstile(String(body.turnstileToken ?? ""), clientIp(request))))
+    return NextResponse.json(
+      { ok: false, error: "Please complete the security check and try again." },
+      { status: 400 },
     );
 
   // Keep a copy in the admin inbox (/admin/inbox). Never blocks the email below.

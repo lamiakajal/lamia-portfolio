@@ -58,7 +58,8 @@ export default function PrivacyPage() {
             Messages and attached files are not deleted automatically: they stay until I delete them. To prevent spam, the site
             briefly counts how many messages and uploads come from the same network address; this count is saved in the
             database under a scrambled (hashed) form of the address, not the address itself, and is deleted automatically
-            shortly afterwards.
+            shortly afterwards. The contact form may also use Cloudflare Turnstile to check that a person, not a robot, is sending
+            the message.
           </p>
 
           <h2 className={h2}>Your choices</h2>
