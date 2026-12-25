@@ -25,6 +25,7 @@ import Reveal from "@/components/ui/Reveal";
 import ProjectCover from "@/components/ui/ProjectCover";
 import CaseStudy from "@/components/ui/CaseStudy";
 import { projectsData } from "@/data/portfolioData";
+import { getDemoLogin } from "@/lib/demo-login";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -205,7 +206,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </section>
             </Reveal>
 
-            {project.caseStudy && <CaseStudy data={project.caseStudy} />}
+            {(project.caseStudy || getDemoLogin(project.slug)) && (
+              <CaseStudy
+                data={{ ...project.caseStudy, demoLogin: getDemoLogin(project.slug) ?? project.caseStudy?.demoLogin }}
+              />
+            )}
 
             <section>
               <Reveal direction="left">
