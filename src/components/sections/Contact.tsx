@@ -42,6 +42,7 @@ import {
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import Reveal from "@/components/ui/Reveal";
+import { visitorId } from "@/components/ui/SiteTracker";
 import Typewriter from "@/components/ui/Typewriter";
 import { AttachmentPicker } from "@/components/chat/Attachments";
 import type { Attachment } from "@/lib/chat-types";
@@ -227,7 +228,7 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, attachments }),
+        body: JSON.stringify({ ...form, attachments, visitorId: visitorId() }),
       });
       const data = await res.json().catch(() => ({}));
 

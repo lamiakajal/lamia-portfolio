@@ -30,6 +30,7 @@ function ensureIndexes() {
   indexReady ??= Promise.all([
     events().createIndex({ createdAt: -1 }),
     events().createIndex({ type: 1, createdAt: -1 }),
+    events().createIndex({ visitorId: 1, createdAt: -1 }),
     // delete events older than 90 days automatically
     events().createIndex({ createdAt: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 }),
   ]).catch(() => {
@@ -40,7 +41,23 @@ function ensureIndexes() {
 
 export async function recordEvent(input: Omit<EventDoc, "createdAt">) {
   await ensureIndexes();
-  await events().insertOne({ ...input, createdAt: new Date() });
+  let { userName } = input;
+  // This browser already told us a name (contact form or an earlier login): keep showing it
+  if (!userName && input.visitorId !== "anonymous") {
+    const known = await events().findOne(
+      { visitorId: input.visitorId, userName: { $ne: null } },
+      { sort: { createdAt: -1 }, projection: { userName: 1 } },
+    );
+    userName = known?.userName ?? null;
+  }
+  await events().insertOne({ ...input, userName, createdAt: new Date() });
+}
+
+/** After a contact message: show the sender's name on this browser's earlier visits too */
+export async function nameVisitor(visitorId: string, name: string) {
+  if (!visitorId || visitorId === "anonymous") return;
+  await ensureIndexes();
+  await events().updateMany({ visitorId, userName: null }, { $set: { userName: name } });
 }
 
 const toItem = (d: EventDoc & { _id: ObjectId }): ActivityItem => ({

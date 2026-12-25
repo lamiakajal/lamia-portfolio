@@ -12,7 +12,7 @@ import { usePathname } from "next/navigation";
 
 const KEY = "visitor-id";
 
-function visitorId(): string {
+export function visitorId(): string {
   try {
     let id = localStorage.getItem(KEY);
     if (!id) {
