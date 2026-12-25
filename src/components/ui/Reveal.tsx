@@ -65,7 +65,8 @@ export default function Reveal({
           setVisible(false);
         }
       },
-      { threshold: STEPS, rootMargin: "0px 0px -40px 0px" },
+      // Start when the element is clearly inside the screen, so the movement is seen
+      { threshold: STEPS, rootMargin: "0px 0px -10% 0px" },
     );
 
     observer.observe(el);

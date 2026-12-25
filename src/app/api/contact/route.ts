@@ -19,6 +19,7 @@ import { NextResponse } from "next/server";
 import { contactInfo } from "@/data/portfolioData";
 import { isDbConfigured } from "@/lib/mongodb";
 import { addMessage } from "@/lib/engagement";
+import { nameVisitor } from "@/lib/track";
 import { parseAttachments } from "@/lib/chat-types";
 
 export const runtime = "nodejs";
@@ -90,6 +91,11 @@ export async function POST(request: Request) {
       await addMessage({ name, email, subject, message, userId: null, source: "contact", attachments });
     } catch {
       /* the email is still sent */
+    }
+    try {
+      await nameVisitor(String(body.visitorId ?? "").slice(0, 64), name);
+    } catch {
+      /* statistics must never block a message */
     }
   }
 

@@ -11,7 +11,7 @@ import { requireAdmin } from "@/lib/session";
 
 export const runtime = "nodejs";
 
-const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
+const MAX_BYTES = 4 * 1024 * 1024; // 4 MB (Vercel rejects request bodies over 4.5 MB)
 const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 
 export async function POST(request: Request) {
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     );
   }
   if (file.size > MAX_BYTES) {
-    return NextResponse.json({ ok: false, error: "Image must be 5 MB or smaller." }, { status: 400 });
+    return NextResponse.json({ ok: false, error: "Image must be 4 MB or smaller." }, { status: 400 });
   }
 
   // Signed upload: signature = sha1("folder=...&timestamp=..." + api_secret)

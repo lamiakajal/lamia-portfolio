@@ -53,9 +53,8 @@ const personJsonLd = {
 };
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
   twitter: { card: "summary_large_image" },
-  metadataBase: new URL("https://lamiakajal.com"),
+  metadataBase: new URL(contactInfo.website),
   title: "Lamia Kajal | Full Stack Developer (Next.js, Node.js, TypeScript)",
   description:
     "Full-stack developer Lamia Kajal (Farhana Shahid) builds Next.js, Node.js and MongoDB apps with auth and payments. Open to remote roles and freelance work.",
@@ -82,7 +81,6 @@ export const metadata: Metadata = {
     title: "Lamia Kajal | Full Stack Developer (Next.js, Node.js, TypeScript)",
     description:
       "Full-stack developer building Next.js, Node.js and MongoDB apps. See my work: PizzaHub, Mewazar, UnityPulse and more.",
-    url: "https://lamiakajal.com",
     siteName: "Lamia Kajal Portfolio",
     type: "website",
   },

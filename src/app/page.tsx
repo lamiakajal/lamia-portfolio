@@ -5,6 +5,7 @@
 // ==========================================
 
 import React from "react";
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
@@ -23,36 +24,27 @@ const Contact = dynamic(() => import("@/components/sections/Contact"));
 // appears in the "Latest Articles" carousel soon after you publish it.
 export const revalidate = 60;
 
+// Set here, not in the layout: a layout canonical is inherited by every page below it
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   return (
     <div className="min-h-screen text-slate-100 overflow-hidden">
-      {/* Hero Section */}
       <Hero />
-      <About />
-
-      {/* Skills Section */}
-      <Skills />
-
-      {/* Education Section */}
-      <Education />
-
-      {/* Projects Section */}
       <Projects />
-
       {/* What I can build: a thin looping band */}
       <ServicesMarquee />
-
+      <About />
+      <Skills />
+      {/* Client reviews */}
+      <Testimonials />
+      {/* Education and certificates */}
+      <Education />
       {/* GitHub activity: the snake card */}
       <Proof />
-
-      {/* Contact Section */}
-      {/* Client Reviews */}
-      <Testimonials />
-
-      <Contact />
-
       {/* Latest blog posts, moving by themselves */}
       <BlogCarousel />
+      <Contact />
     </div>
   );
 }

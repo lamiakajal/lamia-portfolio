@@ -30,6 +30,7 @@ function ensureIndexes() {
   indexReady ??= Promise.all([
     events().createIndex({ createdAt: -1 }),
     events().createIndex({ type: 1, createdAt: -1 }),
+    events().createIndex({ visitorId: 1, createdAt: -1 }),
     // delete events older than 90 days automatically
     events().createIndex({ createdAt: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 }),
   ]).catch(() => {
@@ -40,7 +41,23 @@ function ensureIndexes() {
 
 export async function recordEvent(input: Omit<EventDoc, "createdAt">) {
   await ensureIndexes();
-  await events().insertOne({ ...input, createdAt: new Date() });
+  let { userName } = input;
+  // This browser already told us a name (contact form or an earlier login): keep showing it
+  if (!userName && input.visitorId !== "anonymous") {
+    const known = await events().findOne(
+      { visitorId: input.visitorId, userName: { $ne: null } },
+      { sort: { createdAt: -1 }, projection: { userName: 1 } },
+    );
+    userName = known?.userName ?? null;
+  }
+  await events().insertOne({ ...input, userName, createdAt: new Date() });
+}
+
+/** After a contact message: show the sender's name on this browser's earlier visits too */
+export async function nameVisitor(visitorId: string, name: string) {
+  if (!visitorId || visitorId === "anonymous") return;
+  await ensureIndexes();
+  await events().updateMany({ visitorId, userName: null }, { $set: { userName: name } });
 }
 
 const toItem = (d: EventDoc & { _id: ObjectId }): ActivityItem => ({
@@ -73,8 +90,10 @@ export async function getTrafficStats() {
   await ensureIndexes();
   const now = Date.now();
   const since = (days: number) => new Date(now - days * 24 * 60 * 60 * 1000);
-  const startOfToday = new Date();
-  startOfToday.setHours(0, 0, 0, 0);
+  // "Today" and the daily chart follow Bangladesh time (UTC+6, no daylight saving), not the server's UTC
+  const offset = 6 * 60 * 60 * 1000;
+  const day = 24 * 60 * 60 * 1000;
+  const startOfToday = new Date(Math.floor((now + offset) / day) * day - offset);
 
   const visitsSince = (from: Date) => ({ type: "visit" as const, createdAt: { $gte: from } });
   const top = (field: string, from: Date, extra: object = {}) =>
@@ -121,7 +140,7 @@ export async function getTrafficStats() {
     events()
       .aggregate<Counted>([
         { $match: { type: "visit", createdAt: { $gte: since(14) } } },
-        { $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } }, count: { $sum: 1 } } },
+        { $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt", timezone: "Asia/Dhaka" } }, count: { $sum: 1 } } },
         { $sort: { _id: 1 } },
       ])
       .toArray(),

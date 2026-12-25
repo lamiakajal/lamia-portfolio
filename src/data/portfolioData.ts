@@ -106,28 +106,28 @@ export const projectsData: Project[] = [
     shortDescription:
       "A full-stack pizza ordering and delivery platform where people browse local pizza shops, pick from menus and order hot, fresh pizza, powered by a dedicated Express.js REST API.",
     fullDescription:
-      "PizzaHub connects hungry customers with local pizza shops. Visitors explore featured and premium menu items, browse signature pizzas by category (classic, specialty and gourmet, meat lovers, vegetarian), add sides, appetizers, drinks and desserts, and order for delivery in a few taps. Vendors can join the platform and put their menu in front of nearby customers. The interface supports dark and light mode, sign-in works with Google OAuth and BetterAuth, and payments are handled with Stripe (test mode). The client is built with Next.js (App Router), TypeScript and Tailwind CSS, and talks to a separate Express.js REST API backed by a MongoDB Atlas database. The server code is on GitHub at github.com/lamiakajal/pizzahub-server.",
+      "PizzaHub connects hungry customers with local pizza shops. Visitors explore featured and premium menu items, browse signature pizzas by category (classic, specialty and gourmet, meat lovers, vegetarian), add sides, appetizers, drinks and desserts, and order for delivery in a few taps. Vendors can join the platform, publish their menu, and accept or reject incoming order requests. The interface supports dark and light mode, sign-in works with Google OAuth and BetterAuth, and Stripe (test mode) powers vendor Premium subscriptions. Customer food orders are order requests and are not charged online. The client is built with Next.js (App Router), TypeScript and Tailwind CSS, and talks to a separate Express.js REST API backed by a MongoDB Atlas database. The server code is on GitHub at github.com/lamiakajal/pizzahub-server.",
     liveLink: "https://pizzahub-lamiakajal.vercel.app/",
     githubLink: "https://github.com/lamiakajal/pizzahub-client",
     challenges: [
       "Splitting the app into a Next.js client and a separate Express.js REST API that work together smoothly.",
       "Combining Google OAuth and BetterAuth sign-in with protected routes.",
-      "Adding Stripe test payments to the ordering flow.",
+      "Adding Stripe test-mode Premium subscriptions for vendors.",
       "Keeping dark and light themes consistent across every page.",
     ],
     futurePlans: [
       "Add live order tracking for customers.",
-      "Build a vendor dashboard to manage menus and incoming orders.",
+      "Add online payment for customer orders.",
       "Add ratings and reviews for pizza shops.",
     ],
     caseStudy: {
       problem:
         "Local pizza shops often have no simple way to sell online, and customers have to jump between menus, phone calls and delivery apps just to order.",
       solution:
-        "One platform where shops publish their menus and customers browse by category, order for delivery and pay securely. A Next.js client sits on top of a dedicated Express.js REST API and a MongoDB Atlas database.",
+        "One platform where shops publish their menus and customers browse by category, send delivery order requests that vendors accept or reject. A Next.js client sits on top of a dedicated Express.js REST API and a MongoDB Atlas database.",
       architecture: {
         flow: ["Browser", "Next.js client (App Router)", "Express.js REST API", "MongoDB Atlas"],
-        services: ["BetterAuth + Google OAuth sign-in", "Stripe test payments"],
+        services: ["BetterAuth + Google OAuth sign-in", "Stripe test-mode vendor subscriptions"],
       },
     },
   },
@@ -457,7 +457,7 @@ export const getSocial = (key: string): string =>
 
 export const contactInfo = {
   email: "contact@lamiakajal.com",
-  website: "https://lamiakajal.com",
+  website: "https://www.lamiakajal.com",
   // Leave empty to HIDE the phone card on the website. When you are ready, write the number
   // here (for example "+880 1XXX-XXXXXX") and in `phoneHref` (digits and + only).
   phone: "",
@@ -483,8 +483,10 @@ export const techStack: string[] = [
   "BetterAuth",
   "NextAuth",
   "Stripe",
-  "Git & GitHub",
+  "Git",
+  "GitHub",
   "Vercel",
+  "AI Mindset & Engineering",
   "AI-Assisted Coding",
 ];
 
