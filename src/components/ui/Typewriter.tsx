@@ -1,31 +1,13 @@
 // ==========================================
-// Component: Typewriter
-// Description: Reusable typewriter text with a blinking cursor.
-// Usage: <Typewriter words={["First line", "Second line"]} />
+// Typed text, in its own component so that only this line re-renders on each letter
+// (before, the whole Hero with its orbiting icons re-rendered).
 // ==========================================
 
 "use client";
 
-import React from "react";
 import { useTypewriter } from "@/hooks/useTypewriter";
 
-interface TypewriterProps {
-  words: string[];
-  className?: string;
-}
-
-export default function Typewriter({ words, className = "" }: TypewriterProps) {
-  const text = useTypewriter(words);
-  return (
-    <span className={className}>
-      {/* Screen readers get the full lines once, not every typed letter */}
-      <span className="sr-only">
-        {words.map((w) => (/[.!?]$/.test(w) ? w : `${w}.`)).join(" ")}
-      </span>
-      <span aria-hidden>
-        {text}
-        <span className="type-cursor" />
-      </span>
-    </span>
-  );
+export default function Typewriter({ words }: { words: string[] }) {
+  const typed = useTypewriter(words);
+  return <span className="text-strong">{typed}</span>;
 }
