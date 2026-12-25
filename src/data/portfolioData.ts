@@ -483,8 +483,10 @@ export const techStack: string[] = [
   "BetterAuth",
   "NextAuth",
   "Stripe",
-  "Git & GitHub",
+  "Git",
+  "GitHub",
   "Vercel",
+  "AI Mindset & Engineering",
   "AI-Assisted Coding",
 ];
 
