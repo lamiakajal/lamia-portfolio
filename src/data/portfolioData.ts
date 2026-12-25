@@ -457,7 +457,7 @@ export const getSocial = (key: string): string =>
 
 export const contactInfo = {
   email: "contact@lamiakajal.com",
-  website: "https://lamiakajal.com",
+  website: "https://www.lamiakajal.com",
   // Leave empty to HIDE the phone card on the website. When you are ready, write the number
   // here (for example "+880 1XXX-XXXXXX") and in `phoneHref` (digits and + only).
   phone: "",

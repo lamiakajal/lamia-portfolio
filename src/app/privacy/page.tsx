@@ -11,6 +11,7 @@ import { contactInfo } from "@/data/portfolioData";
 const outfit = Outfit({ subsets: ["latin"], weight: ["600", "700", "800"], display: "swap" });
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy | Lamia Kajal",
   description: "What this website collects and why.",
 };

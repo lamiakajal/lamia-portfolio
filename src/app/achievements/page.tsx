@@ -15,6 +15,7 @@ import { achievements } from "@/data/achievements";
 const outfit = Outfit({ subsets: ["latin"], weight: ["600", "700", "800"], display: "swap" });
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/achievements" },
   title: "Achievements & Certificates | Lamia Kajal",
   description: "Courses completed and certificates earned by Lamia Kajal in web development, AI tools and design.",
 };

@@ -5,6 +5,7 @@
 // ==========================================
 
 import React from "react";
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
@@ -22,6 +23,9 @@ const Contact = dynamic(() => import("@/components/sections/Contact"));
 // The home page is rebuilt in the background at most once a minute, so a new blog post
 // appears in the "Latest Articles" carousel soon after you publish it.
 export const revalidate = 60;
+
+// Set here, not in the layout: a layout canonical is inherited by every page below it
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

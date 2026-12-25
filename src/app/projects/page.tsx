@@ -19,6 +19,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/projects" },
   title: "All Projects | Lamia Kajal",
   description:
     "Every web project built by Lamia Kajal: full-stack apps, landing pages and more.",

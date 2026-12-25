@@ -23,6 +23,7 @@ const outfit = Outfit({
 export const revalidate = 60;
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog | Lamia Kajal",
   description:
     "Articles about web development, learning and building things, by Lamia Kajal.",
