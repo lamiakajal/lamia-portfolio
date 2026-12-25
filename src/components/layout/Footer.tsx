@@ -75,11 +75,9 @@ export default function Footer() {
         @keyframes floatWaveIconOnly {
           0%, 100% {
             transform: translate3d(0, 0, 0) scale(1);
-            color: color-mix(in srgb, var(--fg-strong) 70%, transparent);
           }
           50% {
             transform: translate3d(0, -5px, 0) scale(1.08);
-            color: #f472b6;
           }
         }
         .animate-brand-wave {
@@ -88,6 +86,7 @@ export default function Footer() {
           transform: translate3d(0, 0, 0);
         }
         .animate-axit-wave-icon {
+          color: color-mix(in srgb, var(--fg-strong) 70%, transparent);
           animation: floatWaveIconOnly 4.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
           will-change: transform;
           transform: translate3d(0, 0, 0);
@@ -98,7 +97,7 @@ export default function Footer() {
 
       {/* Animated Pulsing Ambient Glow Background */}
       <div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-75 sm:w-112.5 h-32 sm:h-40 bg-pink-500/15 blur-[100px] sm:blur-[130px] pointer-events-none rounded-full animate-pulse"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-75 sm:w-112.5 h-32 sm:h-40 soft-glow soft-glow-pink scale-150 pointer-events-none rounded-full animate-pulse"
         style={{ animationDuration: "6s" }}
       ></div>
 

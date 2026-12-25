@@ -11,6 +11,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CursorSpotlight from "@/components/ui/CursorSpotlight";
 import ScrollToTop from "@/components/ui/ScrollToTop";
+import OffscreenPause from "@/components/ui/OffscreenPause";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import SiteTracker from "@/components/ui/SiteTracker";
 import {
@@ -138,6 +139,7 @@ export default function RootLayout({
         </ToastProvider>
         {/* Visitor statistics: own tracker (see /admin/activity) */}
         <SiteTracker />
+        <OffscreenPause />
       </body>
     </html>
   );
