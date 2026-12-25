@@ -169,6 +169,12 @@ export default function Hero() {
         }
         .hero-reveal { animation: heroReveal 0.35s ease-out both; }
         .hero-pop { animation: heroPop 0.35s ease-out both; }
+        /* Large text blocks (the other LCP candidates) move in without fading */
+        h1.hero-reveal, p.hero-reveal { animation-name: heroSlide; }
+        @keyframes heroSlide {
+          from { transform: translate3d(0, 10px, 0); }
+          to   { transform: translate3d(0, 0, 0); }
+        }
 
         /* CTA shine sweep */
         @keyframes shine {
@@ -212,7 +218,7 @@ export default function Hero() {
 
         @media (prefers-reduced-motion: reduce) {
           /* The entrance animation is skipped (the global rule in globals.css also stops the loops) */
-          .hero-reveal, .hero-pop { animation: none; }
+          .hero-reveal, h1.hero-reveal, p.hero-reveal, .hero-pop { animation: none; }
         }
       `,
         }}

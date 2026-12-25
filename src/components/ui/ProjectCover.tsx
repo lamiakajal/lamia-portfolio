@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import type { Project } from "@/data/portfolioData";
 
 const gradients = [
@@ -16,6 +17,7 @@ interface ProjectCoverProps {
     Project,
     "title" | "slug" | "image" | "techStack" | "liveLink"
   > & {
+    imageSize?: [number, number];
     imageSmall?: string;
   };
   size?: "card" | "full";
@@ -62,12 +64,20 @@ export default function ProjectCover({
             </span>
           </div>
           <div className="shot-frame relative flex-1 overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            {/* width/height give the aspect ratio; "sizes" makes the browser fetch a small copy */}
+            <Image
               src={src}
               alt={`${project.title} preview`}
-              loading={priority ? "eager" : "lazy"}
-              decoding="async"
+              width={project.imageSize?.[0] ?? 1200}
+              height={project.imageSize?.[1] ?? 2400}
+              sizes={
+                size === "card"
+                  ? "(max-width: 767px) 78vw, (max-width: 1023px) 38vw, 300px"
+                  : "(max-width: 1023px) 80vw, 640px"
+              }
+              quality={75}
+              preload={priority}
+              loading={priority ? undefined : "lazy"}
               className="shot-scroll block w-full h-auto"
             />
           </div>

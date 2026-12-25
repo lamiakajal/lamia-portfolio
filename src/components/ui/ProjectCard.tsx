@@ -45,7 +45,6 @@ export default function ProjectCard({
         <ProjectCover
           project={project}
           size="card"
-          priority={index < 3}
           className="aspect-16/10 w-full"
         />
       </Link>

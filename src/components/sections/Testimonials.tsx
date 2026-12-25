@@ -427,7 +427,7 @@ function Coverflow({
               className="group/dot flex h-6 min-w-6 items-center justify-center px-0.5"
             >
               <span
-                className={`block h-2.5 rounded-full transition-all duration-500 ${
+                className={`block h-2.5 rounded-full transition-colors duration-300 ${
                   i === active
                     ? "w-8 bg-linear-to-r from-pink-500 to-fuchsia-500"
                     : "w-2.5 bg-pink-500/25 group-hover/dot:bg-pink-500/50"
