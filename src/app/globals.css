@@ -346,32 +346,32 @@
    -------------------------------------------------------------------------- */
 .reveal {
   opacity: 0;
+  /* only transform and opacity: the GPU can animate them without layout or paint.
+     No permanent will-change: the browser makes a layer while the transition runs, then frees it. */
   transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity;
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal[data-dir="up"] {
-  transform: translate3d(0, 80px, 0) scale(0.95);
+  transform: translate3d(0, 56px, 0) scale(0.97);
 }
 .reveal[data-dir="down"] {
-  transform: translate3d(0, -64px, 0) scale(0.95);
+  transform: translate3d(0, -40px, 0) scale(0.97);
 }
 .reveal[data-dir="left"] {
-  transform: translate3d(-88px, 0, 0);
+  transform: translate3d(-56px, 0, 0);
 }
 .reveal[data-dir="right"] {
-  transform: translate3d(88px, 0, 0);
+  transform: translate3d(56px, 0, 0);
 }
 .reveal[data-dir="zoom"] {
-  transform: scale(0.82);
+  transform: scale(0.9);
 }
 .reveal[data-visible="true"] {
   opacity: 1;
   transform: none;
-  will-change: auto; /* done animating: let the browser free the memory */
   /* The stagger delay applies only when appearing, not when hiding again */
-  transition-delay: var(--reveal-delay, 0ms);
+  transition-delay: min(var(--reveal-delay, 0ms), 240ms);
 }
 
 /* Skill cards pop in again each time the grid scrolls into view (not while off screen) */
