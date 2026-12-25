@@ -74,12 +74,29 @@ export function AttachmentPicker({ value, onAdd, onRemove, onBusyChange, classNa
     }
     busy(uploading + 1);
     try {
+      // 1) ask our server to check the file and sign the upload
+      const res = await fetch("/api/upload/attachment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: file.name, type: file.type, size: file.size }),
+      });
+      const signed = (await res.json().catch(() => ({}))) as {
+        kind?: Attachment["kind"];
+        uploadUrl?: string;
+        fields?: Record<string, string>;
+        error?: string;
+      };
+      if (!res.ok || !signed.uploadUrl || !signed.fields || !signed.kind)
+        throw new Error(signed.error ?? "Upload failed.");
+
+      // 2) send the file straight to Cloudinary (Vercel would reject bodies over 4.5 MB)
       const form = new FormData();
+      for (const [key, value] of Object.entries(signed.fields)) form.append(key, value);
       form.append("file", file);
-      const res = await fetch("/api/upload/attachment", { method: "POST", body: form });
-      const data = (await res.json().catch(() => ({}))) as { attachment?: Attachment; error?: string };
-      if (!res.ok || !data.attachment) throw new Error(data.error ?? "Upload failed.");
-      onAdd(data.attachment);
+      const up = await fetch(signed.uploadUrl, { method: "POST", body: form });
+      const stored = (await up.json().catch(() => ({}))) as { secure_url?: string };
+      if (!up.ok || !stored.secure_url) throw new Error("Upload failed. Please try again.");
+      onAdd({ url: stored.secure_url, name: file.name.slice(0, 120) || "file", kind: signed.kind, size: file.size });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Upload failed.");
     } finally {
