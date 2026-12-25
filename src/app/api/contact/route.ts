@@ -15,6 +15,7 @@
 // automatically opens the visitor's email app instead (so it never silently fails).
 // ==========================================
 
+import { clientIp, isRateLimited } from "@/lib/rate-limit";
 import { NextResponse } from "next/server";
 import { contactInfo } from "@/data/portfolioData";
 import { isDbConfigured } from "@/lib/mongodb";
@@ -34,17 +35,6 @@ const escapeHtml = (value: string) =>
     .replace(/'/g, "&#39;");
 
 const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-
-// Very small in-memory rate limit: max 5 messages per IP per 10 minutes
-// (resets when the server restarts; good enough to stop simple spam)
-const hits = new Map<string, number[]>();
-function tooMany(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60 * 1000);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > 5;
-}
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -78,8 +68,7 @@ export async function POST(request: Request) {
       { status: 400 },
     );
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (tooMany(ip))
+  if (await isRateLimited("contact", clientIp(request), 5, 10 * 60_000))
     return NextResponse.json(
       { ok: false, error: "Too many messages. Please try again later." },
       { status: 429 },

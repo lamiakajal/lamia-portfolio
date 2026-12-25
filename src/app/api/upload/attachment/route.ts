@@ -7,6 +7,7 @@
 // Needs CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET.
 // ==========================================
 
+import { clientIp, isRateLimited } from "@/lib/rate-limit";
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import type { AttachmentKind } from "@/lib/chat-types";
@@ -41,16 +42,6 @@ function kindOf(type: string): AttachmentKind | null {
   return null;
 }
 
-// 8 uploads per person (by network address) per 10 minutes, kept in memory
-const recent = new Map<string, number[]>();
-function tooMany(key: string) {
-  const now = Date.now();
-  const list = (recent.get(key) ?? []).filter((t) => now - t < 10 * 60_000);
-  list.push(now);
-  recent.set(key, list);
-  return list.length > 8;
-}
-
 const fail = (error: string, status: number) =>
   NextResponse.json({ ok: false, error }, { status });
 
@@ -60,8 +51,7 @@ export async function POST(request: Request) {
   const secret = process.env.CLOUDINARY_API_SECRET;
   if (!cloud || !apiKey || !secret) return fail("File upload is not set up yet.", 503);
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (tooMany(ip)) return fail("Too many uploads. Please wait a few minutes.", 429);
+  if (await isRateLimited("upload", clientIp(request), 8, 10 * 60_000)) return fail("Too many uploads. Please wait a few minutes.", 429);
 
   const body = (await request.json().catch(() => null)) as {
     type?: unknown;

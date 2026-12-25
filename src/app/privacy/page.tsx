@@ -56,8 +56,9 @@ export default function PrivacyPage() {
           </p>
           <p>
             Messages and attached files are not deleted automatically: they stay until I delete them. To prevent spam, the site
-            briefly counts how many messages and uploads come from the same network address; this count is kept only in the
-            server&apos;s memory (it is not saved in the database) and disappears when the server restarts.
+            briefly counts how many messages and uploads come from the same network address; this count is saved in the
+            database under a scrambled (hashed) form of the address, not the address itself, and is deleted automatically
+            shortly afterwards.
           </p>
 
           <h2 className={h2}>Your choices</h2>
