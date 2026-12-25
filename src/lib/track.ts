@@ -90,8 +90,10 @@ export async function getTrafficStats() {
   await ensureIndexes();
   const now = Date.now();
   const since = (days: number) => new Date(now - days * 24 * 60 * 60 * 1000);
-  const startOfToday = new Date();
-  startOfToday.setHours(0, 0, 0, 0);
+  // "Today" and the daily chart follow Bangladesh time (UTC+6, no daylight saving), not the server's UTC
+  const offset = 6 * 60 * 60 * 1000;
+  const day = 24 * 60 * 60 * 1000;
+  const startOfToday = new Date(Math.floor((now + offset) / day) * day - offset);
 
   const visitsSince = (from: Date) => ({ type: "visit" as const, createdAt: { $gte: from } });
   const top = (field: string, from: Date, extra: object = {}) =>
@@ -138,7 +140,7 @@ export async function getTrafficStats() {
     events()
       .aggregate<Counted>([
         { $match: { type: "visit", createdAt: { $gte: since(14) } } },
-        { $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } }, count: { $sum: 1 } } },
+        { $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt", timezone: "Asia/Dhaka" } }, count: { $sum: 1 } } },
         { $sort: { _id: 1 } },
       ])
       .toArray(),
