@@ -88,7 +88,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
-      <div className="absolute top-20 right-0 translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-pink-600/10 blur-[130px] pointer-events-none rounded-full animate-pulse-glow" />
+      <div className="absolute top-20 right-0 translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 soft-glow soft-glow-pink scale-150 pointer-events-none rounded-full animate-pulse-glow" />
 
       <div className="w-full max-w-3xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10">
         <Reveal direction="right">

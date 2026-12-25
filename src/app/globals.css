@@ -322,11 +322,9 @@
 
 .animate-orb-1 {
   animation: floatOrb 12s ease-in-out infinite;
-  will-change: transform;
 }
 .animate-orb-2 {
   animation: floatOrb 15s ease-in-out infinite reverse;
-  will-change: transform;
 }
 .animate-pulse-glow {
   animation: pulseGlow 4s ease-in-out infinite;
@@ -335,9 +333,9 @@
   animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 /* Reusable animated gradient text: add with bg-linear-to-r + bg-clip-text */
+/* A still gradient: moving background-position repaints the text on every frame */
 .animate-gradient-flow {
   background-size: 200% auto;
-  animation: gradientFlow 6s linear infinite;
 }
 
 /* --------------------------------------------------------------------------
@@ -1097,9 +1095,10 @@ html {
   scrollbar-gutter: stable;
 }
 @media (max-width: 1023px) {
-  .animate-gradient-flow {
-    animation: none;
-  }
+  /* A still gradient: moving background-position repaints the text on every frame */
+.animate-gradient-flow {
+  background-size: 200% auto;
+}
   .spin-border::before {
     animation: none;
   }
@@ -1153,4 +1152,20 @@ html {
   .edu-panel.is-shown {
     transition: none;
   }
+}
+
+/* Soft background glows: a gradient looks like the old blurred circle but costs no filter */
+.soft-glow-pink {
+  background: radial-gradient(closest-side, rgb(236 72 153 / 0.16), transparent);
+}
+.soft-glow-fuchsia {
+  background: radial-gradient(closest-side, rgb(192 38 211 / 0.16), transparent);
+}
+
+/* Loops in sections that are off screen wait (set by components/ui/OffscreenPause.tsx) */
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
 }

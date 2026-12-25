@@ -219,7 +219,7 @@ export default function Hero() {
       />
 
       {/* Background Ambient Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-87.5 sm:w-137.5 h-87.5 sm:h-137.5 bg-pink-500/10 blur-[150px] pointer-events-none rounded-full"></div>
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-87.5 sm:w-137.5 h-87.5 sm:h-137.5 soft-glow soft-glow-pink scale-150 pointer-events-none rounded-full"></div>
 
       {/* Same container as Navbar & Footer: max-w-6xl mx-auto px-6 */}
       <div className="w-full max-w-6xl mx-auto px-6 relative z-10 pt-8 sm:pt-10 pb-20">
