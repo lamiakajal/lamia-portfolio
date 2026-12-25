@@ -347,24 +347,24 @@
 .reveal {
   opacity: 0;
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform, opacity;
 }
 .reveal[data-dir="up"] {
-  transform: translate3d(0, 48px, 0);
+  transform: translate3d(0, 80px, 0) scale(0.95);
 }
 .reveal[data-dir="down"] {
-  transform: translate3d(0, -48px, 0);
+  transform: translate3d(0, -64px, 0) scale(0.95);
 }
 .reveal[data-dir="left"] {
-  transform: translate3d(-64px, 0, 0);
+  transform: translate3d(-88px, 0, 0);
 }
 .reveal[data-dir="right"] {
-  transform: translate3d(64px, 0, 0);
+  transform: translate3d(88px, 0, 0);
 }
 .reveal[data-dir="zoom"] {
-  transform: scale(0.88);
+  transform: scale(0.82);
 }
 .reveal[data-visible="true"] {
   opacity: 1;
@@ -372,6 +372,11 @@
   will-change: auto; /* done animating: let the browser free the memory */
   /* The stagger delay applies only when appearing, not when hiding again */
   transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Skill cards pop in again each time the grid scrolls into view (not while off screen) */
+.reveal:not([data-visible="true"]) .skill-pop {
+  animation: none;
 }
 
 /* --------------------------------------------------------------------------
