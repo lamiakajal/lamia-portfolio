@@ -124,6 +124,7 @@ export default function ActivityFeed({ initial }: { initial: ActivityItem[] }) {
                 <div className="min-w-0 flex-1">
                   <p className="text-sm text-slate-200 break-words">
                     <span className={a.loggedIn ? "font-semibold text-pink-300" : ""}>{d.text}</span>
+                    {a.ref && <span className="ml-2 rounded-full bg-pink-500/10 px-2 py-0.5 text-[11px] text-pink-300">via {a.ref}</span>}
                   </p>
                   <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
                     {where && (

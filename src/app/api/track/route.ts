@@ -52,6 +52,7 @@ export async function POST(request: Request) {
     visitorId?: unknown;
     referrer?: unknown;
     platform?: unknown;
+    ref?: unknown;
   } | null;
   if (!body) return ok();
 
@@ -89,6 +90,10 @@ export async function POST(request: Request) {
     if (created && Date.now() - new Date(created).getTime() < 3 * 60_000) finalType = "signup";
   }
 
+  // company tag from "?ref=": only short simple words are accepted
+  const tag = typeof body.ref === "string" ? body.ref.trim().toLowerCase() : "";
+  const ref = /^[a-z0-9][a-z0-9_-]{0,39}$/.test(tag) ? tag : null;
+
   const city = request.headers.get("x-vercel-ip-city");
   try {
     await recordEvent({
@@ -103,6 +108,7 @@ export async function POST(request: Request) {
       browser: browserOf(ua),
       referrer,
       platform,
+      ref,
     });
   } catch {
     /* tracking must never break the website */

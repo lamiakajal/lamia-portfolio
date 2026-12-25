@@ -25,6 +25,23 @@ export function visitorId(): string {
   }
 }
 
+const REF_KEY = "ref-link";
+const REF_DAYS = 30;
+
+/** "?ref=acme" from a CV link, remembered in this browser for 30 days */
+function companyRef(): string | undefined {
+  const fromUrl = new URLSearchParams(window.location.search).get("ref") ?? "";
+  try {
+    if (fromUrl) localStorage.setItem(REF_KEY, JSON.stringify({ ref: fromUrl, at: Date.now() }));
+    const saved = JSON.parse(localStorage.getItem(REF_KEY) ?? "null") as { ref: string; at: number } | null;
+    if (saved && Date.now() - saved.at < REF_DAYS * 86_400_000) return saved.ref;
+    localStorage.removeItem(REF_KEY);
+  } catch {
+    /* storage blocked: use the address only */
+  }
+  return fromUrl || undefined;
+}
+
 /** Used by other components (share buttons, login) to log an event */
 export function trackEvent(type: "visit" | "login" | "share", extra: { platform?: string } = {}) {
   try {
@@ -33,6 +50,7 @@ export function trackEvent(type: "visit" | "login" | "share", extra: { platform?
       path: window.location.pathname,
       visitorId: visitorId(),
       referrer: document.referrer,
+      ref: companyRef(),
       ...extra,
     });
     // sendBeacon survives page changes; fetch is the fallback

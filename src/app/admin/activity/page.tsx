@@ -119,6 +119,30 @@ export default async function ActivityPage() {
           </>
         )}
 
+        {stats && (
+          <div className="rounded-3xl bg-card border border-line p-5">
+            <h2 className={`text-sm font-bold text-strong mb-1 ${outfit.className}`}>Company links (last 90 days)</h2>
+            <p className="text-xs text-slate-500 mb-3 break-all">
+              Share a link like https://www.lamiakajal.com/?ref=companyname
+            </p>
+            {stats.companies.length === 0 ? (
+              <p className="text-xs text-slate-500">No visits from a company link yet.</p>
+            ) : (
+              <ul className="divide-y divide-line">
+                {stats.companies.map((c) => (
+                  <li key={c.ref} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5 text-sm">
+                    <span className="font-semibold text-strong break-all">{c.ref}</span>
+                    <span className="text-xs text-slate-400 tabular-nums">
+                      {c.views} page views, {c.people} {c.people === 1 ? "person" : "people"}, last on{" "}
+                      {new Date(c.last).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Dhaka" })}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
         <div>
           <h2 className={`text-lg font-bold text-strong mb-4 ${outfit.className}`}>Latest activity</h2>
           <ActivityFeed initial={feed} />
