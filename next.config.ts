@@ -20,7 +20,18 @@ const nextConfig: NextConfig = {
         value: "public, max-age=2592000, stale-while-revalidate=604800",
       },
     ];
+    // Basic protection for every page. No full script/style policy on purpose: it would
+    // need testing with inline styles, OAuth, Cloudinary and Turnstile.
+    const security = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      // the microphone stays allowed for this site: visitors can record voice messages
+      { key: "Permissions-Policy", value: "camera=(), geolocation=(), microphone=(self)" },
+      { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'" },
+    ];
     return [
+      { source: "/:path*", headers: security },
       { source: "/projects/:path*", headers: cache },
       { source: "/assets/:path*", headers: cache },
       { source: "/certificates/:path*", headers: cache },
