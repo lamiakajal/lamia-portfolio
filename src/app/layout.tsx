@@ -9,7 +9,6 @@ import "./globals.css";
 import GlowBackground from "@/components/ui/GlowBackground";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import Preloader from "@/components/ui/Preloader";
 import CursorSpotlight from "@/components/ui/CursorSpotlight";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import { ToastProvider } from "@/components/ui/ToastProvider";
@@ -88,11 +87,6 @@ export const metadata: Metadata = {
 
 const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();`;
 
-// Shows the loading screen once, then not again for 30 minutes (same browser).
-// Runs before the page paints, so repeat visitors never see a flash of the loading screen.
-// To change the time, change 30 below (minutes). If the browser blocks storage, the loading screen simply shows.
-const preloaderScript = `(function(){try{var k="preloader-last-shown",n=Date.now(),l=Number(localStorage.getItem(k)||0);if(l&&n>=l&&n-l<30*60*1000){var h=document.documentElement;h.removeAttribute("data-preloading");h.setAttribute("data-skip-preloader","true");}else{localStorage.setItem(k,String(n));}}catch(e){}})();`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -102,18 +96,16 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="light"
-      data-preloading="true"
       className="scroll-smooth"
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script dangerouslySetInnerHTML={{ __html: preloaderScript }} />
         <noscript>
           <style
             dangerouslySetInnerHTML={{
               __html:
-                ".preloader{display:none!important}html[data-preloading] *{animation-play-state:running!important}.reveal{opacity:1!important;filter:none!important;transform:none!important}",
+                ".reveal{opacity:1!important;filter:none!important;transform:none!important}",
             }}
           />
         </noscript>
@@ -133,7 +125,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <ToastProvider>
-        <Preloader />
         <GlowBackground />
         <CursorSpotlight />
         <ScrollToTop />
