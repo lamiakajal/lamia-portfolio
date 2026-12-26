@@ -229,13 +229,13 @@ export default function ServicesMarquee() {
           </h3>
           <div className="relative">
             <span className="svc-line hidden md:block" aria-hidden />
-            <ol className="relative grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            <ol className="relative grid grid-cols-1 md:grid-cols-4 gap-3 sm:gap-4">
               {STEPS.map((step, i) => (
-                <li key={step.title} className="group flex flex-col items-center text-center">
-                  <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-pink-500/50 bg-chip text-pink-400 shadow-[0_0_20px_rgba(236,72,153,0.25)] transition-transform duration-300 motion-safe:group-hover:scale-110">
+                <li key={step.title} className="group flex items-center gap-3 md:flex-col md:gap-0 md:text-center">
+                  <span className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-pink-500/50 bg-chip text-pink-400 shadow-[0_0_20px_rgba(236,72,153,0.25)] transition-transform duration-300 motion-safe:group-hover:scale-110">
                     <step.icon size={22} aria-hidden />
                   </span>
-                  <div className="mt-3 w-full flex-1 rounded-2xl border border-line bg-card p-4">
+                  <div className="min-w-0 w-full flex-1 md:mt-3 rounded-2xl border border-line bg-card p-4">
                     <span className="text-xs font-bold tabular-nums text-pink-400">0{i + 1}</span>
                     <p className="mt-1 text-sm font-semibold text-strong">{step.title}</p>
                     <p className="mt-1 text-xs text-slate-400 leading-relaxed">{step.text}</p>
