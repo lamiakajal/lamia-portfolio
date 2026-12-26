@@ -322,11 +322,9 @@
 
 .animate-orb-1 {
   animation: floatOrb 12s ease-in-out infinite;
-  will-change: transform;
 }
 .animate-orb-2 {
   animation: floatOrb 15s ease-in-out infinite reverse;
-  will-change: transform;
 }
 .animate-pulse-glow {
   animation: pulseGlow 4s ease-in-out infinite;
@@ -335,9 +333,9 @@
   animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 /* Reusable animated gradient text: add with bg-linear-to-r + bg-clip-text */
+/* A still gradient: moving background-position repaints the text on every frame */
 .animate-gradient-flow {
   background-size: 200% auto;
-  animation: gradientFlow 6s linear infinite;
 }
 
 /* --------------------------------------------------------------------------
@@ -346,32 +344,32 @@
    -------------------------------------------------------------------------- */
 .reveal {
   opacity: 0;
+  /* only transform and opacity: the GPU can animate them without layout or paint.
+     No permanent will-change: the browser makes a layer while the transition runs, then frees it. */
   transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity;
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal[data-dir="up"] {
-  transform: translate3d(0, 80px, 0) scale(0.95);
+  transform: translate3d(0, 56px, 0) scale(0.97);
 }
 .reveal[data-dir="down"] {
-  transform: translate3d(0, -64px, 0) scale(0.95);
+  transform: translate3d(0, -40px, 0) scale(0.97);
 }
 .reveal[data-dir="left"] {
-  transform: translate3d(-88px, 0, 0);
+  transform: translate3d(-56px, 0, 0);
 }
 .reveal[data-dir="right"] {
-  transform: translate3d(88px, 0, 0);
+  transform: translate3d(56px, 0, 0);
 }
 .reveal[data-dir="zoom"] {
-  transform: scale(0.82);
+  transform: scale(0.9);
 }
 .reveal[data-visible="true"] {
   opacity: 1;
   transform: none;
-  will-change: auto; /* done animating: let the browser free the memory */
   /* The stagger delay applies only when appearing, not when hiding again */
-  transition-delay: var(--reveal-delay, 0ms);
+  transition-delay: min(var(--reveal-delay, 0ms), 240ms);
 }
 
 /* Skill cards pop in again each time the grid scrolls into view (not while off screen) */
@@ -579,113 +577,6 @@
 /* ==========================================================================
    7. PRELOADER (see Preloader.tsx)
    ========================================================================== */
-
-/* Repeat visitors (within 30 minutes) never see the loading screen (see layout.tsx) */
-html[data-skip-preloader="true"] .preloader {
-  display: none !important;
-}
-
-/* Hero / Navbar entrance animations wait until the preloader curtain opens */
-html[data-preloading="true"] .hero-reveal,
-html[data-preloading="true"] .hero-pop,
-html[data-preloading="true"] .nav-drop {
-  animation-play-state: paused !important;
-}
-
-@keyframes plLetter {
-  from {
-    opacity: 0;
-    transform: translateY(26px) scale(0.9);
-    filter: blur(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-.pl-letter {
-  display: inline-block;
-  opacity: 0;
-  background-size: 200% auto;
-  animation:
-    plLetter 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-    gradientFlow 4s linear infinite;
-  animation-delay: calc(var(--i) * 60ms + 250ms), 0s;
-}
-
-@keyframes plFade {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.pl-fade {
-  opacity: 0;
-  animation: plFade 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1s forwards;
-}
-
-@keyframes plLogoPop {
-  0% {
-    transform: scale(0.4) rotate(-90deg);
-    opacity: 0;
-  }
-  70% {
-    transform: scale(1.1) rotate(8deg);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
-}
-.pl-logo-pop {
-  animation: plLogoPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes plSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.pl-orbit {
-  animation: plSpin 2.4s linear infinite;
-}
-.pl-orbit-reverse {
-  animation: plSpin 3.2s linear infinite reverse;
-}
-
-@keyframes plBarShine {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(400%);
-  }
-}
-.pl-bar-shine {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.55),
-    transparent
-  );
-  animation: plBarShine 1.2s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pl-letter,
-  .pl-fade {
-    opacity: 1;
-    animation: none;
-  }
-  .cursor-spotlight {
-    transition: none;
-  }
-}
 
 /* Skills cards: staggered pop-in (replays when the tab changes) */
 @keyframes skillPop {
@@ -1204,9 +1095,10 @@ html {
   scrollbar-gutter: stable;
 }
 @media (max-width: 1023px) {
-  .animate-gradient-flow {
-    animation: none;
-  }
+  /* A still gradient: moving background-position repaints the text on every frame */
+.animate-gradient-flow {
+  background-size: 200% auto;
+}
   .spin-border::before {
     animation: none;
   }
@@ -1260,4 +1152,20 @@ html {
   .edu-panel.is-shown {
     transition: none;
   }
+}
+
+/* Soft background glows: a gradient looks like the old blurred circle but costs no filter */
+.soft-glow-pink {
+  background: radial-gradient(closest-side, rgb(236 72 153 / 0.16), transparent);
+}
+.soft-glow-fuchsia {
+  background: radial-gradient(closest-side, rgb(192 38 211 / 0.16), transparent);
+}
+
+/* Loops in sections that are off screen wait (set by components/ui/OffscreenPause.tsx) */
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
 }

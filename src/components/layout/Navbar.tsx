@@ -7,7 +7,7 @@
 
 "use client";
 
-import React, { useEffect, useId, useState } from "react";
+import React, { useEffect, useId, useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -146,7 +146,7 @@ function NavDropdown({ link, active }: { link: NavLink; active: string }) {
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
   const [spyActive, setSpyActive] = useState("home");
   const [skillsOpen, setSkillsOpen] = useState(false);
   const pathname = usePathname();
@@ -177,7 +177,8 @@ export default function Navbar() {
         const y = window.scrollY;
         const max = document.documentElement.scrollHeight - window.innerHeight;
         setScrolled(y > 24);
-        setProgress(max > 0 ? Math.min(100, (y / max) * 100) : 0);
+        const progress = max > 0 ? Math.min(1, y / max) : 0;
+        if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
         ticking = false;
       });
     };
@@ -251,8 +252,9 @@ export default function Navbar() {
       {/* Reading progress bar */}
       <div
         aria-hidden
-        className="absolute bottom-0 left-0 h-0.5 bg-linear-to-r from-pink-500 via-fuchsia-400 to-pink-300 shadow-[0_0_12px_rgba(236,72,153,0.8)] transition-[width] duration-150 ease-out"
-        style={{ width: `${progress}%` }}
+        className="absolute bottom-0 left-0 h-0.5 bg-linear-to-r from-pink-500 via-fuchsia-400 to-pink-300 shadow-[0_0_12px_rgba(236,72,153,0.8)] w-full origin-left"
+        ref={progressRef}
+        style={{ transform: "scaleX(0)" }}
       />
 
       {/* Shared container: max-w-6xl mx-auto px-6 (Hero & Footer use the same) */}

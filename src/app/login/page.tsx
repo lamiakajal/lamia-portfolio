@@ -19,7 +19,7 @@ export default async function LoginPage({ searchParams }: PageProps) {
 
   return (
     <section className="relative w-full pt-10 pb-24 overflow-hidden">
-      <div className="absolute top-10 left-0 -translate-x-1/2 w-80 h-80 bg-fuchsia-600/10 blur-[130px] pointer-events-none rounded-full animate-pulse-glow" />
+      <div className="absolute top-10 left-0 -translate-x-1/2 w-80 h-80 soft-glow soft-glow-fuchsia scale-150 pointer-events-none rounded-full animate-pulse-glow" />
       <div className="w-full max-w-md mx-auto px-4 xs:px-5 relative z-10">
         <AuthForm
           next={next ?? "/blog"}

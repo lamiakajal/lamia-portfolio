@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import type { Project } from "@/data/portfolioData";
 
 const gradients = [
@@ -16,6 +17,7 @@ interface ProjectCoverProps {
     Project,
     "title" | "slug" | "image" | "techStack" | "liveLink"
   > & {
+    imageSize?: [number, number];
     imageSmall?: string;
   };
   size?: "card" | "full";
@@ -49,8 +51,8 @@ export default function ProjectCover({
         aria-label={`${project.title} preview`}
       >
         <div className="absolute inset-0 bg-pro-grid opacity-70" />
-        <div className="absolute -top-10 -left-10 w-48 h-48 rounded-full bg-pink-500/30 blur-3xl animate-orb-1" />
-        <div className="absolute -bottom-12 -right-8 w-52 h-52 rounded-full bg-fuchsia-500/30 blur-3xl animate-orb-2" />
+        <div className="absolute -top-10 -left-10 w-48 h-48 rounded-full soft-glow soft-glow-pink scale-150 animate-orb-1" />
+        <div className="absolute -bottom-12 -right-8 w-52 h-52 rounded-full soft-glow soft-glow-fuchsia scale-150 animate-orb-2" />
 
         <div className="absolute inset-x-[7%] top-[9%] bottom-[-4%] flex flex-col rounded-xl bg-[#0d0618] border border-white/15 shadow-2xl shadow-black/40 overflow-hidden transition-transform duration-700 group-hover:-translate-y-1.5">
           <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/10 shrink-0">
@@ -62,12 +64,20 @@ export default function ProjectCover({
             </span>
           </div>
           <div className="shot-frame relative flex-1 overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            {/* width/height give the aspect ratio; "sizes" makes the browser fetch a small copy */}
+            <Image
               src={src}
               alt={`${project.title} preview`}
-              loading={priority ? "eager" : "lazy"}
-              decoding="async"
+              width={project.imageSize?.[0] ?? 1200}
+              height={project.imageSize?.[1] ?? 2400}
+              sizes={
+                size === "card"
+                  ? "(max-width: 767px) 78vw, (max-width: 1023px) 38vw, 300px"
+                  : "(max-width: 1023px) 80vw, 640px"
+              }
+              quality={75}
+              preload={priority}
+              loading={priority ? undefined : "lazy"}
               className="shot-scroll block w-full h-auto"
             />
           </div>
@@ -83,8 +93,8 @@ export default function ProjectCover({
       aria-label={`${project.title} preview`}
     >
       <div className="absolute inset-0 bg-pro-grid opacity-70" />
-      <div className="absolute -top-10 -left-10 w-48 h-48 rounded-full bg-pink-500/30 blur-3xl animate-orb-1" />
-      <div className="absolute -bottom-12 -right-8 w-52 h-52 rounded-full bg-fuchsia-500/30 blur-3xl animate-orb-2" />
+      <div className="absolute -top-10 -left-10 w-48 h-48 rounded-full soft-glow soft-glow-pink scale-150 animate-orb-1" />
+      <div className="absolute -bottom-12 -right-8 w-52 h-52 rounded-full soft-glow soft-glow-fuchsia scale-150 animate-orb-2" />
 
       <div className="absolute inset-x-[10%] top-[14%] bottom-[-8%] rounded-xl bg-[#0d0618]/90 border border-white/15 shadow-2xl shadow-black/40 transition-transform duration-700 group-hover:-translate-y-2">
         <div className="flex items-center gap-1.5 px-3 py-2.5 border-b border-white/10">

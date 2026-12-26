@@ -6,14 +6,14 @@
 
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowUp } from "lucide-react";
 
 const RADIUS = 20;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 export default function ScrollToTop() {
-  const [progress, setProgress] = useState(0);
+  const ring = useRef<SVGCircleElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -24,7 +24,8 @@ export default function ScrollToTop() {
       requestAnimationFrame(() => {
         const y = window.scrollY;
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        setProgress(max > 0 ? Math.min(1, y / max) : 0);
+        const progress = max > 0 ? Math.min(1, y / max) : 0;
+        ring.current?.setAttribute("stroke-dashoffset", String(CIRCUMFERENCE * (1 - progress)));
         setVisible(y > 320);
         ticking = false;
       });
@@ -72,8 +73,8 @@ export default function ScrollToTop() {
           strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray={CIRCUMFERENCE}
-          strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
-          style={{ transition: "stroke-dashoffset 0.15s linear" }}
+          ref={ring}
+          strokeDashoffset={CIRCUMFERENCE}
         />
         <defs>
           <linearGradient id="scrollRingGradient" x1="0" y1="0" x2="1" y2="1">

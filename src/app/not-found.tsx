@@ -25,7 +25,7 @@ export default function NotFound() {
 
   return (
     <section className="relative w-full min-h-[70vh] flex items-center justify-center px-4 py-20 overflow-hidden">
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-pink-600/15 blur-[130px] rounded-full pointer-events-none animate-pulse-glow" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 soft-glow soft-glow-pink scale-150 rounded-full pointer-events-none animate-pulse-glow" />
       <div className="relative z-10 flex flex-col items-center text-center max-w-lg">
         <p
           className={`loop-bob text-8xl sm:text-9xl font-extrabold leading-none animate-gradient-flow bg-linear-to-r from-pink-500 via-fuchsia-400 to-pink-300 bg-clip-text text-transparent ${outfit.className}`}
