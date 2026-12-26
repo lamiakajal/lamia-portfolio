@@ -13,10 +13,10 @@ export default function GlowBackground() {
       <div className="absolute inset-0 bg-pro-grid" />
 
       {/* Primary Fuchsia Glowing Orb */}
-      <div className="absolute top-[-10%] left-[10%] w-125 h-125 rounded-full soft-glow soft-glow-fuchsia scale-150 animate-orb-1" />
+      <div className="absolute top-[-10%] left-[10%] w-125 h-125 rounded-full bg-fuchsia-600/15 blur-[140px] animate-orb-1" />
 
       {/* Secondary Pink Glowing Orb */}
-      <div className="absolute top-[45%] right-[-5%] w-112.5 h-112.5 rounded-full soft-glow soft-glow-pink scale-150 animate-orb-2" />
+      <div className="absolute top-[45%] right-[-5%] w-112.5 h-112.5 rounded-full bg-pink-600/15 blur-[140px] animate-orb-2" />
     </div>
   );
 }

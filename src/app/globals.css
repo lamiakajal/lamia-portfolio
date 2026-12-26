@@ -1155,14 +1155,6 @@ html {
   }
 }
 
-/* Soft background glows: a gradient looks like a blurred circle but costs no filter */
-.soft-glow-pink {
-  background: radial-gradient(closest-side, rgb(236 72 153 / 0.16), transparent);
-}
-.soft-glow-fuchsia {
-  background: radial-gradient(closest-side, rgb(192 38 211 / 0.16), transparent);
-}
-
 /* Loops in sections that are off screen wait (set by components/ui/OffscreenPause.tsx) */
 [data-offscreen],
 [data-offscreen] *,

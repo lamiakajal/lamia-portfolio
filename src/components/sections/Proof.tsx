@@ -54,8 +54,8 @@ export default async function Proof() {
       className="force-dark relative w-full bg-[#05010a] py-20 sm:py-28 lg:py-32 overflow-hidden"
     >
       {/* soft glows, same style as the dark mode of the rest of the site */}
-      <div className="absolute top-0 right-0 translate-x-1/3 -translate-y-1/3 w-72 sm:w-[28rem] h-72 sm:h-[28rem] soft-glow soft-glow-pink scale-150 pointer-events-none rounded-full" />
-      <div className="absolute bottom-0 left-0 -translate-x-1/3 translate-y-1/3 w-72 sm:w-[28rem] h-72 sm:h-[28rem] soft-glow soft-glow-fuchsia scale-150 pointer-events-none rounded-full" />
+      <div className="absolute top-0 right-0 translate-x-1/3 -translate-y-1/3 w-72 sm:w-[28rem] h-72 sm:h-[28rem] bg-pink-600/20 blur-[130px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-0 left-0 -translate-x-1/3 translate-y-1/3 w-72 sm:w-[28rem] h-72 sm:h-[28rem] bg-fuchsia-600/15 blur-[130px] pointer-events-none rounded-full" />
 
       <div className="w-full max-w-4xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10">
         <Reveal direction="down">
