@@ -1170,3 +1170,96 @@ html {
 [data-offscreen] *::after {
   animation-play-state: paused !important;
 }
+
+/* ---- Services: crossing ribbons ---- */
+.svc-ribbon {
+  padding-block: 0.8rem;
+  width: 106%;
+  margin-left: -3%;
+}
+.svc-ribbon-front {
+  position: relative;
+  color: #fff;
+  background: linear-gradient(90deg, #be185d, #a21caf, #be185d);
+  box-shadow: 0 14px 40px rgb(190 24 93 / 0.35);
+  rotate: -1.6deg;
+}
+.svc-ribbon-back {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  translate: 0 -50%;
+  rotate: 2.4deg;
+  color: #db2777;
+  border-block: 1px solid rgb(236 72 153 / 0.35);
+  background: rgb(236 72 153 / 0.1);
+}
+.svc-ribbon .marquee-track {
+  animation-duration: 36s;
+}
+.svc-ribbon .marquee-reverse {
+  animation-direction: reverse;
+}
+.svc-ribbon-front .svc-chip {
+  background: #fff;
+  color: #be185d;
+}
+.svc-ribbon-back .svc-chip {
+  border: 1px solid rgb(236 72 153 / 0.4);
+}
+.svc-spark {
+  opacity: 0.75;
+}
+@media (min-width: 640px) {
+  .svc-ribbon {
+    padding-block: 1.15rem;
+  }
+}
+
+/* Light line that sweeps across the top of a service card on hover or focus */
+.svc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #ec4899, #c026d3, #f472b6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease;
+}
+.svc-card:hover::before,
+.svc-card:focus-within::before {
+  transform: scaleX(1);
+}
+
+/* "How I Work": the line draws itself when the steps scroll into view */
+.svc-line {
+  position: absolute;
+  top: 1.75rem;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, #ec4899, #c026d3);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s ease 0.3s;
+}
+.reveal[data-visible="true"] .svc-line {
+  transform: scaleX(1);
+}
+
+/* Reduced motion: one straight, still ribbon */
+@media (prefers-reduced-motion: reduce) {
+  .svc-ribbon-back {
+    display: none;
+  }
+  .svc-ribbon-front {
+    rotate: 0deg;
+    width: 100%;
+    margin-left: 0;
+  }
+  .svc-line {
+    transform: none;
+    transition: none;
+  }
+}

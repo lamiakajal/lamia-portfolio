@@ -1,7 +1,7 @@
 // ==========================================
 // Component: ServicesMarquee  (the "Services" section on the home page)
-// Description: A thin looping ribbon, four service cards (each linking to a real project as
-//              proof) and a short "How I work" strip. The ribbon pauses on hover and stays
+// Description: Two crossing looping ribbons, four service cards (each linking to a real project as
+//              proof) and a short "How I work" strip. A ribbon pauses on hover and stays
 //              still for visitors who asked for reduced motion (see globals.css).
 //              To change the words, edit SERVICES, CARDS and STEPS below.
 // Author: Lamia Kajal (Full Stack Developer)
@@ -15,12 +15,16 @@ import {
   Briefcase,
   CalendarCheck,
   Check,
+  Code2,
+  Lightbulb,
+  ShieldCheck as TestIcon,
   Layers,
   LayoutDashboard,
   Network,
   Rocket,
   ShieldCheck,
   ShoppingCart,
+  Sparkles,
 } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 
@@ -78,22 +82,26 @@ const CARDS = [
 ];
 
 const STEPS = [
-  { title: "Idea", text: "We agree on the goal and the pages." },
-  { title: "Design & Build", text: "You see progress on a preview link." },
-  { title: "Test & Polish", text: "Phones, forms and edge cases." },
-  { title: "Launch", text: "Deployed and handed over." },
+  { title: "Idea", icon: Lightbulb, text: "We agree on the goal and the pages." },
+  { title: "Design & Build", icon: Code2, text: "You see progress on a preview link." },
+  { title: "Test & Polish", icon: TestIcon, text: "Phones, forms and edge cases." },
+  { title: "Launch", icon: Rocket, text: "Deployed and handed over." },
 ];
 
 function Card({ card }: { card: (typeof CARDS)[number] }) {
   const Icon = card.icon;
   return (
     <article
-      className={`group flex h-full flex-col gap-4 rounded-3xl border bg-card p-5 sm:p-6 transition-[border-color,box-shadow] duration-300 hover:border-pink-500/60 hover:shadow-[0_0_30px_rgba(236,72,153,0.18)] focus-within:border-pink-500/60 focus-within:shadow-[0_0_30px_rgba(236,72,153,0.18)] ${
+      className={`svc-card group relative overflow-hidden flex h-full flex-col gap-4 rounded-3xl border bg-card p-5 sm:p-6 transition-[border-color,box-shadow,translate] duration-300 motion-safe:hover:-translate-y-1.5 hover:border-pink-500/60 hover:shadow-[0_0_30px_rgba(236,72,153,0.18)] focus-within:border-pink-500/60 focus-within:shadow-[0_0_30px_rgba(236,72,153,0.18)] ${
         card.lead ? "border-pink-500/30" : "border-line"
       }`}
     >
+      <Icon
+        aria-hidden
+        className="pointer-events-none absolute -right-6 -top-6 h-32 w-32 text-pink-500 opacity-[0.07] transition-transform duration-500 motion-safe:group-hover:rotate-12 motion-safe:group-hover:scale-110"
+      />
       <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-pink-500/30 bg-pink-500/10 text-pink-400">
+        <span className="transition-transform duration-300 motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-pink-500/30 bg-pink-500/10 text-pink-400">
           <Icon size={20} aria-hidden />
         </span>
         <h3 className={`font-bold text-strong leading-snug ${card.lead ? "text-xl sm:text-2xl" : "text-lg"} ${outfit.className}`}>
@@ -134,25 +142,51 @@ function Card({ card }: { card: (typeof CARDS)[number] }) {
   );
 }
 
-function Row({ hidden = false }: { hidden?: boolean }) {
+function Row({ items, hidden = false }: { items: typeof SERVICES; hidden?: boolean }) {
   return (
     <ul
       className="flex items-center shrink-0"
       aria-hidden={hidden || undefined}
       data-dup={hidden || undefined}
     >
-      {SERVICES.map(({ label, icon: Icon }) => (
-        <li key={label} className="flex items-center gap-2 px-3 sm:px-4">
-          <Icon size={14} className="text-pink-500 shrink-0" aria-hidden />
-          <span className="whitespace-nowrap text-xs sm:text-sm font-semibold bg-linear-to-r from-pink-500 via-fuchsia-500 to-pink-400 bg-clip-text text-transparent">
+      {items.map(({ label, icon: Icon }) => (
+        <li key={label} className="flex items-center gap-3 pl-5 sm:pl-7">
+          <span className="svc-chip flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full">
+            <Icon size={18} aria-hidden />
+          </span>
+          <span className={`whitespace-nowrap text-base sm:text-xl font-extrabold tracking-tight ${outfit.className}`}>
             {label}
           </span>
-          <span className="ml-3 sm:ml-4 text-pink-400/60" aria-hidden>
-            &bull;
-          </span>
+          <Sparkles size={16} aria-hidden className="svc-spark ml-2 sm:ml-4 shrink-0" />
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Two crossing ribbons: the solid one moves left, the soft one behind it moves right */
+function Ribbons() {
+  const reversed = [...SERVICES].reverse();
+  return (
+    <div className="svc-ribbons relative py-8 sm:py-12">
+      {/* decoration only: the same words as the front ribbon */}
+      <div className="svc-ribbon svc-ribbon-back" aria-hidden>
+        <div className="marquee-wrap overflow-hidden">
+          <div className="marquee-track marquee-reverse">
+            <Row items={reversed} hidden />
+            <Row items={reversed} hidden />
+          </div>
+        </div>
+      </div>
+      <div className="svc-ribbon svc-ribbon-front">
+        <div className="service-marquee marquee-wrap overflow-hidden">
+          <div className="marquee-track">
+            <Row items={SERVICES} />
+            <Row items={SERVICES} hidden />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -189,15 +223,8 @@ export default function ServicesMarquee() {
         </Reveal>
       </div>
 
-      <Reveal direction="up">
-        <div className="w-full border-y border-line bg-card py-2.5">
-          <div className="service-marquee marquee-wrap overflow-hidden mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-            <div className="marquee-track">
-              <Row />
-              <Row hidden />
-            </div>
-          </div>
-        </div>
+      <Reveal direction="zoom">
+        <Ribbons />
       </Reveal>
 
       <div className="w-full max-w-6xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10">
@@ -218,15 +245,23 @@ export default function ServicesMarquee() {
           <h3 className={`mt-12 sm:mt-16 mb-5 text-center text-xl font-bold text-strong ${outfit.className}`}>
             How I Work
           </h3>
-          <ol className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-            {STEPS.map((step, i) => (
-              <li key={step.title} className="rounded-2xl border border-line bg-card p-4">
-                <span className="text-xs font-bold tabular-nums text-pink-400">0{i + 1}</span>
-                <p className="mt-1 text-sm font-semibold text-strong">{step.title}</p>
-                <p className="mt-1 text-xs text-slate-400 leading-relaxed">{step.text}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="relative">
+            <span className="svc-line hidden md:block" aria-hidden />
+            <ol className="relative grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+              {STEPS.map((step, i) => (
+                <li key={step.title} className="group flex flex-col items-center text-center">
+                  <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-pink-500/50 bg-chip text-pink-400 shadow-[0_0_20px_rgba(236,72,153,0.25)] transition-transform duration-300 motion-safe:group-hover:scale-110">
+                    <step.icon size={22} aria-hidden />
+                  </span>
+                  <div className="mt-3 w-full flex-1 rounded-2xl border border-line bg-card p-4">
+                    <span className="text-xs font-bold tabular-nums text-pink-400">0{i + 1}</span>
+                    <p className="mt-1 text-sm font-semibold text-strong">{step.title}</p>
+                    <p className="mt-1 text-xs text-slate-400 leading-relaxed">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </Reveal>
 
         <Reveal direction="up" delay={100}>
