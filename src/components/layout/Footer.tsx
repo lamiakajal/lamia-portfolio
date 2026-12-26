@@ -251,6 +251,9 @@ export default function Footer() {
           </p>
 
           <div className="flex items-center space-x-6 flex-wrap justify-center">
+            <Link href="/hire" className="hover:text-pink-400 transition">
+              Hire me
+            </Link>
             <Link href="/privacy" className="hover:text-pink-400 transition">
               Privacy
             </Link>
