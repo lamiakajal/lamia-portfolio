@@ -92,7 +92,7 @@ export default function AchievementsGrid({
                   {/* The title below is the link, so the picture itself is decorative */}
                   <Image
                     src={cert.imageSmall}
-                    alt=""
+                    alt={`${cert.title} certificate, ${cert.issuer}, awarded to Lamia Kajal`}
                     fill
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 22vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"

@@ -75,6 +75,8 @@ export const metadata: Metadata = {
     "MongoDB",
   ],
   authors: [{ name: "Lamia Kajal" }],
+  // lets Google show large picture previews and include the pictures in Google Images
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1, "max-snippet": -1 },
   // Icons and share images come from files in this folder (Next.js picks them up by name):
   // icon.svg, favicon.ico, apple-icon.png, opengraph-image.jpg, twitter-image.jpg
   openGraph: {
