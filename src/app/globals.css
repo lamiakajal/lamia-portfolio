@@ -1171,55 +1171,6 @@ html {
   animation-play-state: paused !important;
 }
 
-/* ---- Services: crossing ribbons ---- */
-.svc-ribbon {
-  padding-block: 0.8rem;
-  width: 106%;
-  margin-left: -3%;
-}
-.svc-ribbon-front {
-  position: relative;
-  color: #fff;
-  background: linear-gradient(90deg, #be185d, #a21caf, #be185d);
-  box-shadow: 0 14px 40px rgb(190 24 93 / 0.35);
-  rotate: -2deg;
-}
-.svc-ribbon-back {
-  position: absolute;
-  inset-inline: 0;
-  top: 50%;
-  translate: 0 -50%;
-  rotate: 3.5deg;
-  color: #be185d;
-  border-block: 1px solid rgb(236 72 153 / 0.35);
-  background: #fbcfe8;
-}
-html[data-theme="dark"] .svc-ribbon-back {
-  color: #fbcfe8;
-  background: #4a1038;
-}
-.svc-ribbon .marquee-track {
-  animation-duration: 36s;
-}
-.svc-ribbon .marquee-reverse {
-  animation-direction: reverse;
-}
-.svc-ribbon-front .svc-chip {
-  background: #fff;
-  color: #be185d;
-}
-.svc-ribbon-back .svc-chip {
-  border: 1px solid rgb(236 72 153 / 0.4);
-}
-.svc-spark {
-  opacity: 0.75;
-}
-@media (min-width: 640px) {
-  .svc-ribbon {
-    padding-block: 1.15rem;
-  }
-}
-
 /* Light line that sweeps across the top of a service card on hover or focus */
 .svc-card::before {
   content: "";
@@ -1254,14 +1205,6 @@ html[data-theme="dark"] .svc-ribbon-back {
 
 /* Reduced motion: one straight, still ribbon */
 @media (prefers-reduced-motion: reduce) {
-  .svc-ribbon-back {
-    display: none;
-  }
-  .svc-ribbon-front {
-    rotate: 0deg;
-    width: 100%;
-    margin-left: 0;
-  }
   .svc-line {
     transform: none;
     transition: none;

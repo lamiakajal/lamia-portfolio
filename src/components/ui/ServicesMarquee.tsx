@@ -1,6 +1,6 @@
 // ==========================================
 // Component: ServicesMarquee  (the "Services" section on the home page)
-// Description: Two crossing looping ribbons, four service cards (each linking to a real project as
+// Description: Two looping rows of service chips, four service cards (each linking to a real project as
 //              proof) and a short "How I work" strip. A ribbon pauses on hover and stays
 //              still for visitors who asked for reduced motion (see globals.css).
 //              To change the words, edit SERVICES, CARDS and STEPS below.
@@ -24,7 +24,6 @@ import {
   Rocket,
   ShieldCheck,
   ShoppingCart,
-  Sparkles,
 } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 
@@ -35,13 +34,13 @@ const outfit = Outfit({
 });
 
 const SERVICES = [
-  { label: "Full-Stack Web Apps", icon: Layers },
-  { label: "E-commerce Stores", icon: ShoppingCart },
-  { label: "Admin Dashboards", icon: LayoutDashboard },
-  { label: "Auth & Payments", icon: ShieldCheck },
-  { label: "REST APIs", icon: Network },
-  { label: "Booking Platforms", icon: CalendarCheck },
-  { label: "SaaS Landing Pages", icon: Rocket },
+  { label: "Full-Stack Web Apps", icon: Layers, color: "#ec4899" },
+  { label: "E-commerce Stores", icon: ShoppingCart, color: "#f59e0b" },
+  { label: "Admin Dashboards", icon: LayoutDashboard, color: "#8b5cf6" },
+  { label: "Auth & Payments", icon: ShieldCheck, color: "#10b981" },
+  { label: "REST APIs", icon: Network, color: "#0ea5e9" },
+  { label: "Booking Platforms", icon: CalendarCheck, color: "#f43f5e" },
+  { label: "SaaS Landing Pages", icon: Rocket, color: "#d946ef" },
 ];
 
 // Each proof must be a slug from portfolioData.ts, and the project must really show the service
@@ -142,49 +141,29 @@ function Card({ card }: { card: (typeof CARDS)[number] }) {
   );
 }
 
-function Row({ items, hidden = false }: { items: typeof SERVICES; hidden?: boolean }) {
+// Same card style as the "My everyday toolkit" band in the About section
+function Row({ items, reverse = false }: { items: typeof SERVICES; reverse?: boolean }) {
   return (
-    <ul
-      className="flex items-center shrink-0"
-      aria-hidden={hidden || undefined}
-      data-dup={hidden || undefined}
-    >
-      {items.map(({ label, icon: Icon }) => (
-        <li key={label} className="flex items-center gap-3 pl-5 sm:pl-7">
-          <span className="svc-chip flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full">
-            <Icon size={18} aria-hidden />
-          </span>
-          <span className={`whitespace-nowrap text-base sm:text-xl font-extrabold tracking-tight ${outfit.className}`}>
-            {label}
-          </span>
-          <Sparkles size={16} aria-hidden className="svc-spark ml-2 sm:ml-4 shrink-0" />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Two crossing ribbons: the solid one moves left, the soft one behind it moves right */
-function Ribbons() {
-  const reversed = [...SERVICES].reverse();
-  return (
-    <div className="svc-ribbons relative py-12 sm:py-16">
-      {/* decoration only: the same words as the front ribbon */}
-      <div className="svc-ribbon svc-ribbon-back" aria-hidden>
-        <div className="marquee-wrap overflow-hidden">
-          <div className="marquee-track marquee-reverse">
-            <Row items={reversed} hidden />
-            <Row items={reversed} hidden />
-          </div>
-        </div>
-      </div>
-      <div className="svc-ribbon svc-ribbon-front">
-        <div className="service-marquee marquee-wrap overflow-hidden">
-          <div className="marquee-track">
-            <Row items={SERVICES} />
-            <Row items={SERVICES} hidden />
-          </div>
-        </div>
+    <div className="service-marquee marquee-wrap overflow-hidden mask-[linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+      <div
+        className="marquee-track py-2"
+        style={{ animationDuration: "46s", animationDirection: reverse ? "reverse" : "normal" }}
+      >
+        {/* Four copies, so the loop is seamless even on very wide screens (-50% needs an even number) */}
+        {[0, 1, 2, 3].flatMap((copy) =>
+          items.map(({ label, icon: Icon, color }) => (
+            <span
+              key={`${copy}-${label}`}
+              // the second row repeats the first one, so screen readers hear each service once
+              aria-hidden={copy > 0 || reverse || undefined}
+              data-dup={copy > 0 || reverse || undefined}
+              className="mr-4 shrink-0 inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-card border border-line text-sm sm:text-base font-semibold text-slate-300 shadow-sm hover:text-pink-400 hover:border-pink-500/50 hover:-translate-y-0.5 transition-all duration-300"
+            >
+              <Icon size={24} aria-hidden style={{ color }} />
+              {label}
+            </span>
+          )),
+        )}
       </div>
     </div>
   );
@@ -223,8 +202,11 @@ export default function ServicesMarquee() {
         </Reveal>
       </div>
 
-      <Reveal direction="zoom">
-        <Ribbons />
+      <Reveal direction="up">
+        <div className="flex flex-col gap-2">
+          <Row items={SERVICES} />
+          <Row items={[...SERVICES].reverse()} reverse />
+        </div>
       </Reveal>
 
       <div className="w-full max-w-6xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10">
