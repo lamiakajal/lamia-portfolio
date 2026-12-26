@@ -85,7 +85,6 @@ export default async function Proof() {
             firstDate={days[0].date}
             counts={days.map((d) => d.count)}
             levels={days.map((d) => levelOf(d.count)).join("")}
-            levelMin={LEVEL_MIN}
             total={total}
             activeDays={days.filter((d) => d.count > 0).length}
             user={GITHUB_USER}
