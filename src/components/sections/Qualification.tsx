@@ -432,8 +432,8 @@ export default function Education() {
       className="relative w-full py-20 sm:py-28 lg:py-32 overflow-hidden"
     >
       {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-0 -translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 soft-glow soft-glow-pink scale-150 pointer-events-none rounded-full animate-pulse-glow" />
-      <div className="absolute bottom-1/3 right-0 translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 soft-glow soft-glow-fuchsia scale-150 pointer-events-none rounded-full animate-pulse-glow" />
+      <div className="absolute top-1/4 left-0 -translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-pink-600/10 blur-[130px] pointer-events-none rounded-full animate-pulse-glow" />
+      <div className="absolute bottom-1/3 right-0 translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-fuchsia-600/10 blur-[130px] pointer-events-none rounded-full animate-pulse-glow" />
 
       <div className="w-full max-w-6xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10 space-y-20 sm:space-y-24">
         {/* ------------------------------------------------------------------

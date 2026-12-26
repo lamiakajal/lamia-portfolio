@@ -116,8 +116,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         }}
       />
       {/* Ambient background glows */}
-      <div className="absolute top-20 right-0 translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 soft-glow soft-glow-pink scale-150 pointer-events-none rounded-full animate-pulse-glow" />
-      <div className="absolute bottom-40 left-0 -translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 soft-glow soft-glow-fuchsia scale-150 pointer-events-none rounded-full animate-pulse-glow" />
+      <div className="absolute top-20 right-0 translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-pink-600/10 blur-[130px] pointer-events-none rounded-full animate-pulse-glow" />
+      <div className="absolute bottom-40 left-0 -translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-fuchsia-600/10 blur-[130px] pointer-events-none rounded-full animate-pulse-glow" />
 
       <div className="w-full max-w-6xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10">
         {/* Back link */}
