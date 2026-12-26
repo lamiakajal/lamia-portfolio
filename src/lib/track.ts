@@ -20,6 +20,7 @@ interface EventDoc {
   browser: string;
   referrer: string | null;
   platform: string | null;
+  ref?: string | null;
   createdAt: Date;
 }
 
@@ -72,6 +73,7 @@ const toItem = (d: EventDoc & { _id: ObjectId }): ActivityItem => ({
   browser: d.browser,
   referrer: d.referrer,
   platform: d.platform,
+  ref: d.ref ?? null,
   createdAt: d.createdAt.toISOString(),
 });
 
@@ -122,6 +124,7 @@ export async function getTrafficStats() {
     referrers,
     shareBy,
     daily,
+    companies,
   ] = await Promise.all([
     events().countDocuments(visitsSince(startOfToday)),
     events().countDocuments(visitsSince(since(7))),
@@ -144,6 +147,21 @@ export async function getTrafficStats() {
         { $sort: { _id: 1 } },
       ])
       .toArray(),
+    events()
+      .aggregate<{ _id: string; views: number; people: string[]; last: Date }>([
+        { $match: { type: "visit", ref: { $type: "string" }, createdAt: { $gte: since(90) } } },
+        {
+          $group: {
+            _id: "$ref",
+            views: { $sum: 1 },
+            people: { $addToSet: "$visitorId" },
+            last: { $max: "$createdAt" },
+          },
+        },
+        { $sort: { last: -1 } },
+        { $limit: 50 },
+      ])
+      .toArray(),
   ]);
 
   return {
@@ -158,5 +176,11 @@ export async function getTrafficStats() {
     referrers,
     shareBy,
     daily,
+    companies: companies.map((c) => ({
+      ref: c._id,
+      views: c.views,
+      people: c.people.length,
+      last: c.last.toISOString(),
+    })),
   };
 }

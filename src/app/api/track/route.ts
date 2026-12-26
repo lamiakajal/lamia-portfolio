@@ -4,6 +4,7 @@
 // Ignores robots, the admin's own visits and the admin / api pages.
 // ==========================================
 
+import { clientIp, isRateLimited } from "@/lib/rate-limit";
 import { NextResponse } from "next/server";
 import { getSession, isAdminUser } from "@/lib/session";
 import { recordEvent } from "@/lib/track";
@@ -11,16 +12,6 @@ import { isDbConfigured } from "@/lib/mongodb";
 import { SHARE_PLATFORMS, type EventType } from "@/lib/track-types";
 
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|lighthouse|headless|pingdom|uptime/i;
-
-// Max 90 events per visitor per minute (in memory)
-const recent = new Map<string, number[]>();
-function tooMany(id: string) {
-  const now = Date.now();
-  const list = (recent.get(id) ?? []).filter((t) => now - t < 60_000);
-  list.push(now);
-  recent.set(id, list);
-  return list.length > 90;
-}
 
 function deviceOf(ua: string) {
   if (/ipad|tablet/i.test(ua)) return "tablet";
@@ -61,6 +52,7 @@ export async function POST(request: Request) {
     visitorId?: unknown;
     referrer?: unknown;
     platform?: unknown;
+    ref?: unknown;
   } | null;
   if (!body) return ok();
 
@@ -70,7 +62,7 @@ export async function POST(request: Request) {
   const visitorId = typeof body.visitorId === "string" ? body.visitorId.slice(0, 64) : "";
   if (!path.startsWith("/") || !visitorId) return ok();
   if (path.startsWith("/admin") || path.startsWith("/api")) return ok();
-  if (tooMany(visitorId)) return ok();
+  if (await isRateLimited("track", clientIp(request), 90, 60_000)) return ok();
 
   const session = await getSession().catch(() => null);
   if (isAdminUser(session?.user)) return ok(); // do not count Lamia herself
@@ -98,6 +90,10 @@ export async function POST(request: Request) {
     if (created && Date.now() - new Date(created).getTime() < 3 * 60_000) finalType = "signup";
   }
 
+  // company tag from "?ref=": only short simple words are accepted
+  const tag = typeof body.ref === "string" ? body.ref.trim().toLowerCase() : "";
+  const ref = /^[a-z0-9][a-z0-9_-]{0,39}$/.test(tag) ? tag : null;
+
   const city = request.headers.get("x-vercel-ip-city");
   try {
     await recordEvent({
@@ -112,6 +108,7 @@ export async function POST(request: Request) {
       browser: browserOf(ua),
       referrer,
       platform,
+      ref,
     });
   } catch {
     /* tracking must never break the website */

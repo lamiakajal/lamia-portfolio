@@ -33,7 +33,8 @@ export default function PrivacyPage() {
             the network, not your exact location), the type of device and browser, and which website sent you. A random
             number saved in your browser counts how many different people visit. <strong className="text-strong">No IP address is stored</strong> and
             no tracking cookies are used. If you send a message with the contact form or log in, the name you gave is
-            shown next to the visits made from the same browser. These records are deleted after 90 days.
+            shown next to the visits made from the same browser. If you open a link that ends in &quot;?ref=&quot; (for example
+            from a job application), that short tag is saved with your visits and remembered in your browser for 30 days. These records are deleted after 90 days.
           </p>
 
           <h2 className={h2}>If you create an account</h2>
@@ -56,8 +57,10 @@ export default function PrivacyPage() {
           </p>
           <p>
             Messages and attached files are not deleted automatically: they stay until I delete them. To prevent spam, the site
-            briefly counts how many messages and uploads come from the same network address; this count is kept only in the
-            server&apos;s memory (it is not saved in the database) and disappears when the server restarts.
+            briefly counts how many messages and uploads come from the same network address; this count is saved in the
+            database under a scrambled (hashed) form of the address, not the address itself, and is deleted automatically
+            shortly afterwards. The contact form may also use Cloudflare Turnstile to check that a person, not a robot, is sending
+            the message.
           </p>
 
           <h2 className={h2}>Your choices</h2>

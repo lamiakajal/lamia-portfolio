@@ -16,6 +16,7 @@ export interface ActivityItem {
   browser: string;
   referrer: string | null;
   platform: string | null; // for shares: facebook, x, linkedin ...
+  ref: string | null; // company tag from a "?ref=" link
   createdAt: string;
 }
 

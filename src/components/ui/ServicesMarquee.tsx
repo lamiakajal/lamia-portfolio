@@ -1,19 +1,20 @@
 // ==========================================
 // Component: ServicesMarquee  (the "Services" section on the home page)
-// Description: A section of its own, between Projects and the GitHub activity:
-//              a heading, a looping band with what Lamia can build, and a button to the
-//              contact form. The band pauses on hover and stays still (shown once, wrapped)
-//              for visitors who asked for reduced motion (see "service-marquee" in globals.css).
-//              To change the words, edit the SERVICES list below.
+// Description: A thin looping ribbon, four service cards (each linking to a real project as
+//              proof) and a short "How I work" strip. The ribbon pauses on hover and stays
+//              still for visitors who asked for reduced motion (see globals.css).
+//              To change the words, edit SERVICES, CARDS and STEPS below.
 // Author: Lamia Kajal (Full Stack Developer)
 // ==========================================
 
 import React from "react";
+import Link from "next/link";
 import { Outfit } from "next/font/google";
 import {
   ArrowRight,
   Briefcase,
   CalendarCheck,
+  Check,
   Layers,
   LayoutDashboard,
   Network,
@@ -39,6 +40,100 @@ const SERVICES = [
   { label: "SaaS Landing Pages", icon: Rocket },
 ];
 
+// Each proof must be a slug from portfolioData.ts, and the project must really show the service
+const CARDS = [
+  {
+    title: "Full-Stack Web Apps",
+    icon: Layers,
+    text: "From an idea to a live product: interface, server, database and deployment in one place.",
+    tech: ["Next.js", "TypeScript", "MongoDB"],
+    included: ["Responsive UI", "Database and API", "Deployment"],
+    proof: { slug: "codenest-academy", name: "CodeNest Academy" },
+    lead: true,
+  },
+  {
+    title: "E-commerce Stores",
+    icon: ShoppingCart,
+    text: "Sell online and run daily orders yourself, without editing code.",
+    tech: ["Next.js", "MongoDB", "NextAuth"],
+    included: ["Cart and orders", "Product management", "Cash on Delivery"],
+    proof: { slug: "mewazar", name: "Mewazar" },
+  },
+  {
+    title: "Dashboards & Auth",
+    icon: LayoutDashboard,
+    text: "Give each signed-in user a private space to manage what is theirs.",
+    tech: ["Next.js", "OAuth", "REST API"],
+    included: ["Secure sign-in", "Protected pages", "Create, edit and delete"],
+    proof: { slug: "unitypulse", name: "UnityPulse" },
+  },
+  {
+    title: "REST APIs & Ordering",
+    icon: Network,
+    text: "A separate API that keeps ordering flows and data organised.",
+    tech: ["Express.js", "MongoDB", "Stripe (test)"],
+    included: ["REST endpoints", "Order requests", "Payment testing"],
+    proof: { slug: "pizzahub", name: "PizzaHub" },
+  },
+];
+
+const STEPS = [
+  { title: "Idea", text: "We agree on the goal and the pages." },
+  { title: "Design & Build", text: "You see progress on a preview link." },
+  { title: "Test & Polish", text: "Phones, forms and edge cases." },
+  { title: "Launch", text: "Deployed and handed over." },
+];
+
+function Card({ card }: { card: (typeof CARDS)[number] }) {
+  const Icon = card.icon;
+  return (
+    <article
+      className={`group flex h-full flex-col gap-4 rounded-3xl border bg-card p-5 sm:p-6 transition-[border-color,box-shadow] duration-300 hover:border-pink-500/60 hover:shadow-[0_0_30px_rgba(236,72,153,0.18)] focus-within:border-pink-500/60 focus-within:shadow-[0_0_30px_rgba(236,72,153,0.18)] ${
+        card.lead ? "border-pink-500/30" : "border-line"
+      }`}
+    >
+      <div className="flex items-center gap-3">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-pink-500/30 bg-pink-500/10 text-pink-400">
+          <Icon size={20} aria-hidden />
+        </span>
+        <h3 className={`font-bold text-strong leading-snug ${card.lead ? "text-xl sm:text-2xl" : "text-lg"} ${outfit.className}`}>
+          {card.title}
+        </h3>
+      </div>
+      <p className="text-sm text-slate-300 leading-relaxed">{card.text}</p>
+      <ul className="flex flex-wrap gap-2" aria-label="Technologies">
+        {card.tech.map((t) => (
+          <li key={t} className="rounded-full border border-line px-2.5 py-1 text-xs text-slate-300">
+            {t}
+          </li>
+        ))}
+      </ul>
+      <ul
+        className={`grid gap-2 ${card.lead ? "sm:grid-cols-3" : ""}`}
+        aria-label="What is included"
+      >
+        {card.included.map((item) => (
+          <li key={item} className="flex items-center gap-2 text-sm text-slate-300">
+            <Check
+              size={15}
+              aria-hidden
+              className="shrink-0 text-pink-400 transition-transform duration-300 motion-safe:group-hover:scale-125 motion-safe:group-focus-within:scale-125"
+            />
+            {item}
+          </li>
+        ))}
+      </ul>
+      <Link
+        href={`/projects/${card.proof.slug}`}
+        className="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-pink-400 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-400"
+      >
+        See proof: {card.proof.name}
+        <ArrowRight size={15} aria-hidden />
+      </Link>
+    </article>
+  );
+}
+
 function Row({ hidden = false }: { hidden?: boolean }) {
   return (
     <ul
@@ -47,12 +142,12 @@ function Row({ hidden = false }: { hidden?: boolean }) {
       data-dup={hidden || undefined}
     >
       {SERVICES.map(({ label, icon: Icon }) => (
-        <li key={label} className="flex items-center gap-3 px-5 sm:px-7">
-          <Icon size={20} className="text-pink-500 shrink-0" aria-hidden />
-          <span className="whitespace-nowrap text-lg sm:text-2xl font-extrabold tracking-tight bg-linear-to-r from-pink-500 via-fuchsia-500 to-pink-400 bg-clip-text text-transparent">
+        <li key={label} className="flex items-center gap-2 px-3 sm:px-4">
+          <Icon size={14} className="text-pink-500 shrink-0" aria-hidden />
+          <span className="whitespace-nowrap text-xs sm:text-sm font-semibold bg-linear-to-r from-pink-500 via-fuchsia-500 to-pink-400 bg-clip-text text-transparent">
             {label}
           </span>
-          <span className="ml-5 sm:ml-7 text-pink-400/60" aria-hidden>
+          <span className="ml-3 sm:ml-4 text-pink-400/60" aria-hidden>
             &bull;
           </span>
         </li>
@@ -95,7 +190,7 @@ export default function ServicesMarquee() {
       </div>
 
       <Reveal direction="up">
-        <div className="w-full border-y border-line bg-card py-4 sm:py-5">
+        <div className="w-full border-y border-line bg-card py-2.5">
           <div className="service-marquee marquee-wrap overflow-hidden mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
             <div className="marquee-track">
               <Row />
@@ -106,6 +201,34 @@ export default function ServicesMarquee() {
       </Reveal>
 
       <div className="w-full max-w-6xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10">
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          {CARDS.map((card, i) => (
+            <Reveal
+              key={card.title}
+              direction="up"
+              delay={i * 90}
+              className={card.lead ? "md:col-span-2 lg:col-span-3" : i === CARDS.length - 1 ? "md:col-span-2 lg:col-span-1" : ""}
+            >
+              <Card card={card} />
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal direction="up">
+          <h3 className={`mt-12 sm:mt-16 mb-5 text-center text-xl font-bold text-strong ${outfit.className}`}>
+            How I Work
+          </h3>
+          <ol className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            {STEPS.map((step, i) => (
+              <li key={step.title} className="rounded-2xl border border-line bg-card p-4">
+                <span className="text-xs font-bold tabular-nums text-pink-400">0{i + 1}</span>
+                <p className="mt-1 text-sm font-semibold text-strong">{step.title}</p>
+                <p className="mt-1 text-xs text-slate-400 leading-relaxed">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+
         <Reveal direction="up" delay={100}>
           <div className="mt-10 sm:mt-12 flex flex-col items-center gap-4 text-center">
             <p className="text-sm sm:text-base text-slate-300">Have a project in mind?</p>

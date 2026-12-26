@@ -1,22 +1,13 @@
 // GET    /api/posts/[id]/comments                 -> list comments (everyone)
 // POST   /api/posts/[id]/comments  { content }    -> add a comment (logged-in)
 // DELETE /api/posts/[id]/comments?commentId=...   -> delete (the author or the admin)
+import { isRateLimited } from "@/lib/rate-limit";
 import { NextResponse } from "next/server";
 import { getSession, isAdminUser } from "@/lib/session";
 import { isPublishedPostId } from "@/lib/blog";
 import { addComment, deleteComment, listComments } from "@/lib/engagement";
 
 type Context = { params: Promise<{ id: string }> };
-
-// Max 6 comments per person per minute (in memory; enough to stop simple spam)
-const recent = new Map<string, number[]>();
-function tooFast(userId: string) {
-  const now = Date.now();
-  const list = (recent.get(userId) ?? []).filter((t) => now - t < 60_000);
-  list.push(now);
-  recent.set(userId, list);
-  return list.length > 6;
-}
 
 export async function GET(_request: Request, { params }: Context) {
   const { id } = await params;
@@ -39,7 +30,7 @@ export async function POST(request: Request, { params }: Context) {
   if (content.length < 2 || content.length > 1000) {
     return NextResponse.json({ ok: false, error: "A comment must be 2 to 1000 characters." }, { status: 400 });
   }
-  if (tooFast(session.user.id)) {
+  if (await isRateLimited("comment", session.user.id, 6, 60_000)) {
     return NextResponse.json({ ok: false, error: "You are commenting too fast. Please wait a moment." }, { status: 429 });
   }
 

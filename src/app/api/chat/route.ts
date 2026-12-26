@@ -1,5 +1,6 @@
 // GET  /api/chat           -> my conversation with Lamia (opening it marks her replies as read)
 // POST /api/chat { text }  -> send Lamia a message
+import { isRateLimited } from "@/lib/rate-limit";
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/session";
 import { getUserChat, sendUserMessage } from "@/lib/chat";
@@ -7,16 +8,6 @@ import { emailAdminNewMessage } from "@/lib/notify";
 import { MAX_CHAT_LENGTH, parseAttachments } from "@/lib/chat-types";
 
 export const dynamic = "force-dynamic";
-
-// Max 12 messages per person per 10 minutes
-const recent = new Map<string, number[]>();
-function tooMany(userId: string) {
-  const now = Date.now();
-  const list = (recent.get(userId) ?? []).filter((t) => now - t < 10 * 60_000);
-  list.push(now);
-  recent.set(userId, list);
-  return list.length > 12;
-}
 
 export async function GET() {
   const session = await getSession();
@@ -38,7 +29,7 @@ export async function POST(request: Request) {
   if (text.length > MAX_CHAT_LENGTH || (text.length < 1 && attachments.length === 0)) {
     return NextResponse.json({ ok: false, error: `Write a message (up to ${MAX_CHAT_LENGTH} characters) or attach something.` }, { status: 400 });
   }
-  if (tooMany(session.user.id)) {
+  if (await isRateLimited("chat", session.user.id, 12, 10 * 60_000)) {
     return NextResponse.json({ ok: false, error: "Too many messages. Please wait a few minutes." }, { status: 429 });
   }
 
