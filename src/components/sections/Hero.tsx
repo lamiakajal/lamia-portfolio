@@ -156,24 +156,34 @@ export default function Hero() {
         }
         .orbit-item.reverse { animation-name: orbitReverse; }
 
-        /* Quick entrance: only transform and opacity, so it never delays the first paint.
-           Opacity starts just above 0 so the browser counts the text as painted at once. */
+        /* Staggered entrance */
         @keyframes heroReveal {
-          from { opacity: 0.01; transform: translate3d(0, 10px, 0); }
-          to   { opacity: 1;    transform: translate3d(0, 0, 0); }
+          from { opacity: 0; transform: translate3d(0, 28px, 0); filter: blur(6px); }
+          to   { opacity: 1; transform: translate3d(0, 0, 0);    filter: blur(0); }
         }
-        /* The portrait (largest element) is visible from the first frame: it only scales */
         @keyframes heroPop {
-          from { transform: scale(0.96); }
-          to   { transform: scale(1); }
+          from { opacity: 0; transform: scale(0.85); filter: blur(8px); }
+          to   { opacity: 1; transform: scale(1);    filter: blur(0); }
         }
-        .hero-reveal { animation: heroReveal 0.35s ease-out both; }
-        .hero-pop { animation: heroPop 0.35s ease-out both; }
-        /* Large text blocks (the other LCP candidates) move in without fading */
-        h1.hero-reveal, p.hero-reveal { animation-name: heroSlide; }
-        @keyframes heroSlide {
-          from { transform: translate3d(0, 10px, 0); }
-          to   { transform: translate3d(0, 0, 0); }
+        .hero-reveal {
+          opacity: 0;
+          animation: heroReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation-delay: var(--d, 0ms);
+        }
+        .hero-pop {
+          opacity: 0;
+          animation: heroPop 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation-delay: var(--d, 0ms);
+        }
+
+        /* Animated gradient on name */
+        @keyframes gradientShift {
+          0%   { background-position: 0% 50%; }
+          100% { background-position: 200% 50%; }
+        }
+        .name-gradient {
+          background-size: 200% auto;
+          animation: gradientShift 6s linear infinite;
         }
 
         /* CTA shine sweep */
@@ -218,14 +228,14 @@ export default function Hero() {
 
         @media (prefers-reduced-motion: reduce) {
           /* The entrance animation is skipped (the global rule in globals.css also stops the loops) */
-          .hero-reveal, h1.hero-reveal, p.hero-reveal, .hero-pop { animation: none; }
+          .hero-reveal, .hero-pop { animation: none; opacity: 1; filter: none; transform: none; }
         }
       `,
         }}
       />
 
       {/* Background Ambient Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-87.5 sm:w-137.5 h-87.5 sm:h-137.5 soft-glow soft-glow-pink scale-150 pointer-events-none rounded-full"></div>
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-87.5 sm:w-137.5 h-87.5 sm:h-137.5 bg-pink-500/10 blur-[150px] pointer-events-none rounded-full"></div>
 
       {/* Same container as Navbar & Footer: max-w-6xl mx-auto px-6 */}
       <div className="w-full max-w-6xl mx-auto px-6 relative z-10 pt-8 sm:pt-10 pb-20">
@@ -234,6 +244,7 @@ export default function Hero() {
           <div className="min-w-0 lg:col-span-7 space-y-6 text-center lg:text-left">
             <div
               className="hero-reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/30 text-xs sm:text-sm font-medium text-pink-300 shadow-lg shadow-pink-500/10 backdrop-blur-md"
+              style={{ "--d": "100ms" } as React.CSSProperties}
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
@@ -245,14 +256,16 @@ export default function Hero() {
             <div className="space-y-2 sm:space-y-3">
               <h1
                 className={`hero-reveal text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-strong leading-tight ${outfit.className}`}
+                style={{ "--d": "250ms" } as React.CSSProperties}
               >
                 Hi, I&apos;m{" "}
-                <span className="bg-linear-to-r from-pink-400 via-pink-200 to-fuchsia-400 bg-clip-text text-transparent">
+                <span className="name-gradient bg-linear-to-r from-pink-400 via-pink-200 to-fuchsia-400 bg-clip-text text-transparent">
                   Lamia Kajal
                 </span>
               </h1>
               <p
                 className="hero-reveal max-w-xl mx-auto lg:mx-0 text-base sm:text-lg lg:text-xl font-semibold leading-snug text-pink-300/90"
+                style={{ "--d": "400ms" } as React.CSSProperties}
               >
                 Full-stack developer who ships Next.js + Express apps with auth and payments
               </p>
@@ -261,6 +274,7 @@ export default function Hero() {
             {/* Typewriter line */}
             <p
               className="hero-reveal text-sm sm:text-base text-slate-400 font-medium min-h-10 sm:min-h-6"
+              style={{ "--d": "550ms" } as React.CSSProperties}
             >
               I craft <span className="sr-only">{roles.join(", ")}</span>
               <span aria-hidden>
@@ -271,6 +285,7 @@ export default function Hero() {
 
             <p
               className="hero-reveal text-sm sm:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal"
+              style={{ "--d": "700ms" } as React.CSSProperties}
             >
               I design and build modern full-stack web applications, from
               pixel-perfect, responsive interfaces to secure back-end APIs,
@@ -280,6 +295,7 @@ export default function Hero() {
 
             <div
               className="hero-reveal flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2"
+              style={{ "--d": "850ms" } as React.CSSProperties}
             >
               <a
                 href="/resume.pdf"
@@ -324,6 +340,7 @@ export default function Hero() {
           {/* Right Column: Profile Circle + Orbiting Icons */}
           <div
             className="hero-pop min-w-0 lg:col-span-5 flex items-center justify-center relative py-12 lg:py-16"
+            style={{ "--d": "400ms" } as React.CSSProperties}
           >
             <div className="float-slow">
               <div
@@ -384,7 +401,7 @@ export default function Hero() {
                       >
                         <div
                           title={skill.name}
-                          className="w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full bg-chip border-2 flex items-center justify-center"
+                          className="w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full bg-chip border-2 flex items-center justify-center backdrop-blur-md"
                           style={{
                             color: skill.color,
                             borderColor: `color-mix(in srgb, ${skill.color} 70%, transparent)`,
@@ -408,6 +425,7 @@ export default function Hero() {
         href="#projects"
         aria-label="Scroll to Projects section"
         className="hero-reveal absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-1 text-slate-500 hover:text-pink-400 transition-colors"
+        style={{ "--d": "1200ms" } as React.CSSProperties}
       >
         <span className="text-[11px] tracking-wide">Scroll</span>
         <ChevronDown size={18} className="scroll-nudge" />

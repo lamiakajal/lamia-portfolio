@@ -322,9 +322,11 @@
 
 .animate-orb-1 {
   animation: floatOrb 12s ease-in-out infinite;
+  will-change: transform;
 }
 .animate-orb-2 {
   animation: floatOrb 15s ease-in-out infinite reverse;
+  will-change: transform;
 }
 .animate-pulse-glow {
   animation: pulseGlow 4s ease-in-out infinite;
@@ -333,9 +335,9 @@
   animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 /* Reusable animated gradient text: add with bg-linear-to-r + bg-clip-text */
-/* A still gradient: moving background-position repaints the text on every frame */
 .animate-gradient-flow {
   background-size: 200% auto;
+  animation: gradientFlow 6s linear infinite;
 }
 
 /* --------------------------------------------------------------------------
@@ -344,32 +346,32 @@
    -------------------------------------------------------------------------- */
 .reveal {
   opacity: 0;
-  /* only transform and opacity: the GPU can animate them without layout or paint.
-     No permanent will-change: the browser makes a layer while the transition runs, then frees it. */
   transition:
-    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
 }
 .reveal[data-dir="up"] {
-  transform: translate3d(0, 56px, 0) scale(0.97);
+  transform: translate3d(0, 80px, 0) scale(0.95);
 }
 .reveal[data-dir="down"] {
-  transform: translate3d(0, -40px, 0) scale(0.97);
+  transform: translate3d(0, -64px, 0) scale(0.95);
 }
 .reveal[data-dir="left"] {
-  transform: translate3d(-56px, 0, 0);
+  transform: translate3d(-88px, 0, 0);
 }
 .reveal[data-dir="right"] {
-  transform: translate3d(56px, 0, 0);
+  transform: translate3d(88px, 0, 0);
 }
 .reveal[data-dir="zoom"] {
-  transform: scale(0.9);
+  transform: scale(0.82);
 }
 .reveal[data-visible="true"] {
   opacity: 1;
   transform: none;
+  will-change: auto; /* done animating: let the browser free the memory */
   /* The stagger delay applies only when appearing, not when hiding again */
-  transition-delay: min(var(--reveal-delay, 0ms), 240ms);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 /* Skill cards pop in again each time the grid scrolls into view (not while off screen) */
@@ -1095,10 +1097,9 @@ html {
   scrollbar-gutter: stable;
 }
 @media (max-width: 1023px) {
-  /* A still gradient: moving background-position repaints the text on every frame */
-.animate-gradient-flow {
-  background-size: 200% auto;
-}
+  .animate-gradient-flow {
+    animation: none;
+  }
   .spin-border::before {
     animation: none;
   }
@@ -1154,7 +1155,7 @@ html {
   }
 }
 
-/* Soft background glows: a gradient looks like the old blurred circle but costs no filter */
+/* Soft background glows: a gradient looks like a blurred circle but costs no filter */
 .soft-glow-pink {
   background: radial-gradient(closest-side, rgb(236 72 153 / 0.16), transparent);
 }
