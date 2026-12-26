@@ -186,6 +186,25 @@ export default function Hero() {
           animation: gradientShift 6s linear infinite;
         }
 
+        /* The biggest things on screen (name, text, portrait) start early and without blur,
+           so phones can paint them quickly. Same fade and movement as before. */
+        @keyframes heroRise {
+          from { opacity: 0.01; transform: translate3d(0, 28px, 0); }
+          to   { opacity: 1;    transform: translate3d(0, 0, 0); }
+        }
+        @keyframes heroGrow {
+          from { opacity: 0.01; transform: scale(0.85); }
+          to   { opacity: 1;    transform: scale(1); }
+        }
+        h1.hero-reveal, p.hero-reveal {
+          animation-name: heroRise;
+          animation-delay: calc(var(--d, 0ms) * 0.25);
+        }
+        .hero-pop {
+          animation-name: heroGrow;
+          animation-delay: 80ms;
+        }
+
         /* CTA shine sweep */
         @keyframes shine {
           0%   { transform: translateX(-120%) skewX(-20deg); }
@@ -228,7 +247,7 @@ export default function Hero() {
 
         @media (prefers-reduced-motion: reduce) {
           /* The entrance animation is skipped (the global rule in globals.css also stops the loops) */
-          .hero-reveal, .hero-pop { animation: none; opacity: 1; filter: none; transform: none; }
+          .hero-reveal, h1.hero-reveal, p.hero-reveal, .hero-pop { animation: none; opacity: 1; filter: none; transform: none; }
         }
       `,
         }}
