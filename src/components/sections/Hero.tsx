@@ -370,10 +370,11 @@ export default function Hero() {
                   <Image
                     src={siteImages.hero.src}
                     alt={siteImages.hero.alt}
-                    quality={85}
+                    quality={90}
                     fill
-                    // The real size of the circle at each breakpoint (the browser adds 2x for sharp screens)
-                    sizes="(max-width: 639px) 224px, (max-width: 1023px) 272px, 304px"
+                    // Asks for about 1.5x more pixels than the box needs, so the face stays crisp
+                    // (the floating and tilting circle softens an exact-size picture)
+                    sizes="(max-width: 639px) 340px, (max-width: 1023px) 410px, 460px"
                     preload
                     fetchPriority="high"
                     className="object-cover"
