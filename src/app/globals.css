@@ -1182,17 +1182,21 @@ html {
   color: #fff;
   background: linear-gradient(90deg, #be185d, #a21caf, #be185d);
   box-shadow: 0 14px 40px rgb(190 24 93 / 0.35);
-  rotate: -1.6deg;
+  rotate: -2deg;
 }
 .svc-ribbon-back {
   position: absolute;
   inset-inline: 0;
   top: 50%;
   translate: 0 -50%;
-  rotate: 2.4deg;
-  color: #db2777;
+  rotate: 3.5deg;
+  color: #be185d;
   border-block: 1px solid rgb(236 72 153 / 0.35);
-  background: rgb(236 72 153 / 0.1);
+  background: #fbcfe8;
+}
+html[data-theme="dark"] .svc-ribbon-back {
+  color: #fbcfe8;
+  background: #4a1038;
 }
 .svc-ribbon .marquee-track {
   animation-duration: 36s;

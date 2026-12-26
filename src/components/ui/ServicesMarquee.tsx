@@ -168,7 +168,7 @@ function Row({ items, hidden = false }: { items: typeof SERVICES; hidden?: boole
 function Ribbons() {
   const reversed = [...SERVICES].reverse();
   return (
-    <div className="svc-ribbons relative py-8 sm:py-12">
+    <div className="svc-ribbons relative py-12 sm:py-16">
       {/* decoration only: the same words as the front ribbon */}
       <div className="svc-ribbon svc-ribbon-back" aria-hidden>
         <div className="marquee-wrap overflow-hidden">
