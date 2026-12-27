@@ -311,6 +311,9 @@ export default function Contact() {
               </span>
               Open to work &amp; collaboration
             </span>
+            <a href="/hire" className="ml-3 text-xs font-bold text-pink-400 underline underline-offset-4 hover:text-pink-300">
+              See the hiring summary
+            </a>
           </div>
         </Reveal>
 
