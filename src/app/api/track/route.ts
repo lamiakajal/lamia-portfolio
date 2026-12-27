@@ -104,6 +104,7 @@ export async function POST(request: Request) {
       userName: session?.user?.name ?? null,
       country: countryName(request.headers.get("x-vercel-ip-country")),
       city: city ? decodeURIComponent(city) : null,
+      region: request.headers.get("x-vercel-ip-country-region"),
       device: deviceOf(ua),
       browser: browserOf(ua),
       referrer,

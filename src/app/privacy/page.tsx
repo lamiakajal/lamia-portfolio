@@ -29,7 +29,7 @@ export default function PrivacyPage() {
 
           <h2 className={h2}>Visitor statistics</h2>
           <p>
-            To understand how the site is used, it records which pages are opened, the country and city (taken from
+            To understand how the site is used, it records which pages are opened, the country, region and city (taken from
             the network, not your exact location), the type of device and browser, and which website sent you. A random
             number saved in your browser counts how many different people visit. <strong className="text-strong">No IP address is stored</strong> and
             no tracking cookies are used. If you send a message with the contact form or log in, the name you gave is

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import NotAdmin from "@/components/blog/NotAdmin";
+import CompanyLink from "@/components/admin/CompanyLink";
 import { getSession, isAdminEmail, isAdminUser } from "@/lib/session";
 import { getDashboardStats } from "@/lib/stats";
 
@@ -91,27 +92,21 @@ export default async function AdminDashboardPage() {
           >
             <LayoutDashboard className="text-pink-400" /> Dashboard
           </h1>
-          <div className="flex flex-wrap gap-3 text-sm font-semibold">
-            <Link
-              href="/admin/activity"
-              className="px-4 py-2 rounded-full border border-pink-500/50 bg-pink-500/10 text-strong hover:bg-pink-500/20"
-            >
-              Visitor activity
-            </Link>
-            <Link
-              href="/admin/blog"
-              className="px-4 py-2 rounded-full border border-line bg-card text-slate-200 hover:text-pink-400 hover:border-pink-500/50"
-            >
-              Manage posts
-            </Link>
-            <Link
-              href="/admin/inbox"
-              className="px-4 py-2 rounded-full border border-pink-500/50 bg-pink-500/10 text-strong hover:bg-pink-500/20"
-            >
-              Inbox
-            </Link>
-          </div>
         </div>
+
+        {/* Things to do first */}
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[
+            { href: "/admin/inbox", label: stats?.unread ? `Answer ${stats.unread} unread` : "Open inbox", icon: Inbox },
+            { href: "/admin/activity", label: "See who visited", icon: Users },
+            { href: "/admin/blog/new", label: "Write a post", icon: FileText },
+          ].map((q) => (
+            <Link key={q.href} href={q.href} className="flex min-h-14 items-center gap-3 rounded-2xl border border-pink-500/40 bg-pink-500/10 px-5 text-sm font-semibold text-strong hover:bg-pink-500/20">
+              <q.icon size={18} className="text-pink-400" aria-hidden /> {q.label}
+            </Link>
+          ))}
+        </div>
+        <CompanyLink />
 
         {!stats ? (
           <p className="rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-500">
@@ -218,11 +213,6 @@ export default async function AdminDashboardPage() {
               </div>
             </div>
 
-            <p className="text-xs text-slate-500 leading-relaxed">
-              These numbers cover registered members and blog readers. To see
-              ALL website visitors (countries, devices, pages), open
-              Visitor activity from your avatar menu.
-            </p>
           </>
         )}
       </div>

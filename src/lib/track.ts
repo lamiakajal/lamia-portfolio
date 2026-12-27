@@ -16,6 +16,7 @@ interface EventDoc {
   userName: string | null;
   country: string | null;
   city: string | null;
+  region?: string | null;
   device: string;
   browser: string;
   referrer: string | null;
