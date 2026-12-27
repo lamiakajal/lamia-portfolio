@@ -271,7 +271,8 @@ export default function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
               </span>
-              <span>Open to remote roles &amp; freelance work worldwide</span>
+              <span className="sm:hidden">Open to work</span>
+              <span className="hidden sm:inline">Open to remote roles &amp; freelance work worldwide</span>
               <span className="inline-flex items-center gap-1 font-bold underline underline-offset-4">
                 Hire me <span aria-hidden className="transition-transform group-hover:translate-x-1">&rarr;</span>
               </span>
