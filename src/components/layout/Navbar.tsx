@@ -429,6 +429,14 @@ export default function Navbar() {
                 </Link>
               );
             })}
+            <Link
+              href="/hire"
+              onClick={closeMenu}
+              tabIndex={isOpen ? 0 : -1}
+              className="flex w-full min-h-11 items-center py-2 border-l-2 border-transparent pl-4 font-bold text-pink-400 hover:border-pink-500/50"
+            >
+              Hire Me
+            </Link>
           </div>
         </div>
       </div>

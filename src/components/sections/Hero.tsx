@@ -22,6 +22,7 @@ import {
   SiJavascript,
   SiHtml5,
 } from "react-icons/si";
+import Link from "next/link";
 import Typewriter from "@/components/ui/Typewriter";
 
 const outfit = Outfit({
@@ -261,16 +262,21 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Text & CTA */}
           <div className="min-w-0 lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div
-              className="hero-reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/30 text-xs sm:text-sm font-medium text-pink-300 shadow-lg shadow-pink-500/10 backdrop-blur-md"
+            <Link
+              href="/hire"
+              className="group hero-reveal inline-flex flex-wrap justify-center hover:border-pink-500 hover:bg-pink-500/20 transition-colors items-center gap-2 px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/30 text-xs sm:text-sm font-medium text-pink-300 shadow-lg shadow-pink-500/10 backdrop-blur-md"
               style={{ "--d": "100ms" } as React.CSSProperties}
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
               </span>
-              <span>Open to remote roles &amp; freelance work worldwide</span>
-            </div>
+              <span className="sm:hidden">Open to work</span>
+              <span className="hidden sm:inline">Open to remote roles &amp; freelance work worldwide</span>
+              <span className="inline-flex items-center gap-1 font-bold underline underline-offset-4">
+                Hire me <span aria-hidden className="transition-transform group-hover:translate-x-1">&rarr;</span>
+              </span>
+            </Link>
 
             <div className="space-y-2 sm:space-y-3">
               <h1

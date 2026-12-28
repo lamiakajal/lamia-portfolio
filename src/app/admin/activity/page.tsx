@@ -9,6 +9,9 @@ import { redirect } from "next/navigation";
 import { Outfit } from "next/font/google";
 import { Activity } from "lucide-react";
 import ActivityFeed from "@/components/admin/ActivityFeed";
+import AdminTabs from "@/components/admin/AdminTabs";
+import CompanyLink from "@/components/admin/CompanyLink";
+import VisitorList from "@/components/admin/VisitorList";
 import NotAdmin from "@/components/blog/NotAdmin";
 import { getSession, isAdminEmail, isAdminUser } from "@/lib/session";
 import { getActivityFeed, getTrafficStats } from "@/lib/track";
@@ -71,12 +74,17 @@ export default async function ActivityPage() {
           <Activity className="text-pink-400" /> Visitor activity
         </h1>
 
-        {!stats ? (
-          <p className="rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-500">
-            Could not load the numbers. Is MONGODB_URI set correctly?
-          </p>
-        ) : (
-          <>
+        <AdminTabs
+          tabs={[
+            { label: "Visitors", content: <VisitorList /> },
+            {
+              label: "Numbers",
+              content: !stats ? (
+                <p className="rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-500">
+                  Could not load the numbers. Is MONGODB_URI set correctly?
+                </p>
+              ) : (
+                <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {[
                 { label: "Visits today", value: stats.visits.today, sub: `${stats.unique.today} different people` },
@@ -116,10 +124,15 @@ export default async function ActivityPage() {
               <Top title="Where visitors came from (30 days)" rows={stats.referrers} />
               <Top title="Blog shares by app (30 days)" rows={stats.shareBy} />
             </div>
-          </>
-        )}
-
-        {stats && (
+                </div>
+              ),
+            },
+            {
+              label: "Company links",
+              content: (
+                <div className="space-y-4">
+                  <CompanyLink />
+                  {stats && (
           <div className="rounded-3xl bg-card border border-line p-5">
             <h2 className={`text-sm font-bold text-strong mb-1 ${outfit.className}`}>Company links (last 90 days)</h2>
             <p className="text-xs text-slate-500 mb-3 break-all">
@@ -141,15 +154,16 @@ export default async function ActivityPage() {
               </ul>
             )}
           </div>
-        )}
-
-        <div>
-          <h2 className={`text-lg font-bold text-strong mb-4 ${outfit.className}`}>Latest activity</h2>
-          <ActivityFeed initial={feed} />
-        </div>
+                  )}
+                </div>
+              ),
+            },
+            { label: "Live feed", content: <ActivityFeed initial={feed} /> },
+          ]}
+        />
 
         <p className="text-xs text-slate-500 leading-relaxed">
-          Your own visits are not counted. Robots (Google, link previews) are ignored. Only the country and city (from the
+          Your own visits are not counted. Robots (Google, link previews) are ignored. Only the country, region and city (from the
           visitor&apos;s network, no IP address stored) are kept, and records older than 90 days are deleted automatically.
         </p>
       </div>

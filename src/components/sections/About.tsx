@@ -501,6 +501,12 @@ export default function About() {
                     className="text-pink-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </a>
+                <a
+                  href="/hire"
+                  className="group inline-flex items-center gap-2 min-h-12 px-6 py-2.5 rounded-full border border-pink-500/50 bg-pink-500/10 text-strong font-semibold text-sm hover:bg-pink-500/20 hover:scale-105 active:scale-95 transition-all duration-300"
+                >
+                  Hire Me
+                </a>
               </div>
             </Reveal>
           </div>

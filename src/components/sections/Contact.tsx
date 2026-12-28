@@ -304,13 +304,15 @@ export default function Contact() {
             <p className="max-w-xl min-h-6 text-sm sm:text-base text-slate-400">
               <Typewriter words={taglines} />
             </p>
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-semibold text-emerald-500">
+            <a href="/hire" className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full hover:border-emerald-500 transition-colors bg-emerald-500/10 border border-emerald-500/30 text-xs font-semibold text-emerald-500">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
               Open to work &amp; collaboration
-            </span>
+              <span aria-hidden>&middot;</span>
+              <span className="underline underline-offset-4">Hire me</span>
+            </a>
           </div>
         </Reveal>
 
