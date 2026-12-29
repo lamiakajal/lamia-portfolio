@@ -14,7 +14,7 @@
 //   Set  featured: false  on the old project and  featured: true  on the new one.
 //   The old project is NOT deleted: it moves to the "View All Projects" page (/projects).
 //   Home page shows the featured projects in the order they appear in this list.
-//   ORDER: the project at the top of the list is shown first. The home page shows the first 6 featured ones.
+//   ORDER: the project at the top of the list is shown first. The home page shows the featured ones.
 //
 // TEMPLATE (copy this):
 // {
@@ -87,6 +87,24 @@ export interface Project {
 export const projectsData: Project[] = [
   {
     id: "1",
+    slug: "kova",
+    title: "Kova: Marketplace for Pre-Owned Goods",
+    image: "/projects/kova.webp",
+    imageSmall: "/projects/kova-sm.webp",
+    imageSize: [867, 4097],
+    category: "Full-Stack Apps",
+    featured: true,
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Express.js", "MongoDB", "Stripe"],
+    shortDescription: "A marketplace for pre-owned goods with buyer, seller and admin dashboards, test-mode payments and an AI shopping concierge.",
+    fullDescription: "Kova is a marketplace for buying and selling pre-owned goods. Buyers browse and filter listings, sellers manage what they sell and admins oversee the platform, each in their own dashboard. The Next.js client talks to a separate Express and TypeScript REST API with MongoDB, JWT authentication and role-based access. Payments run in Stripe test mode. The server is hosted on a free plan, so the first request can take about a minute.",
+    liveLink: "https://kova-lamiakajal-client.vercel.app",
+    githubLink: "https://github.com/lamiakajal/kova-client",
+    challenges: ["Giving buyers, sellers and admins different permissions.", "Keeping the client and the REST API as two separate deployments.", "Handling a sleeping free-tier server with loading states and retries."],
+    futurePlans: ["Move the API to hosting that does not sleep.", "Add end-to-end tests for checkout and roles."],
+    caseStudy: { problem: "Second-hand buying needs trust: who is selling, what condition the item is in, and a safe way to pay.", solution: "Listings with condition and filters, seller profiles, role-based dashboards and a Stripe test-mode checkout, served by a separate REST API." },
+  },
+  {
+    id: "2",
     slug: "pizzahub",
     title: "PizzaHub: Full-Stack Pizza Ordering & Delivery Platform",
     image: "/projects/pizzahub.webp",
@@ -132,7 +150,7 @@ export const projectsData: Project[] = [
     },
   },
   {
-    id: "2",
+    id: "3",
     slug: "mewazar",
     title: "Mewazar: Raw Honey, Nuts & Dry Fruits Store",
     image: "/projects/mewazar.webp",
@@ -169,15 +187,77 @@ export const projectsData: Project[] = [
     },
   },
   {
-    id: "3",
+    id: "4",
+    slug: "dinevale",
+    title: "DineVale: Restaurant Ordering & Table Booking",
+    image: "",
+    category: "Full-Stack Apps",
+    featured: false,
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Express.js", "MongoDB", "Better Auth", "Stripe"],
+    shortDescription: "Order delivery or pickup, or reserve a table, from one platform of local restaurants, with customer, vendor and admin dashboards.",
+    fullDescription: "DineVale is a multi-restaurant food platform. Customers browse and filter menus, build a cart, order for delivery or pickup and book tables. Restaurants manage menus, orders, tables and reservations, and admins review menu items and manage users. Vendor Premium subscriptions use Stripe and are activated only after a verified webhook. The Next.js web app talks to a separate REST API.",
+    liveLink: "https://dinevale-lamiakajal.vercel.app",
+    githubLink: "https://github.com/lamiakajal/dinevale-client",
+    challenges: ["Keeping one cart tied to one restaurant.", "Moving orders through clear status steps.", "Activating subscriptions only from a verified webhook."],
+    futurePlans: ["Add automated end-to-end tests.", "Add online payment for customer orders."],
+    caseStudy: { problem: "Small restaurants need ordering and table booking in one place, and control over their own menu.", solution: "Three roles (customer, vendor, admin) with their own dashboards, order status tracking and table reservations." },
+  },
+  {
+    id: "5",
+    slug: "minimo-journal",
+    title: "Minimo: A Full-Stack Online Magazine",
+    image: "/projects/minimo-journal.webp",
+    imageSmall: "/projects/minimo-journal-sm.webp",
+    imageSize: [1400, 875],
+    category: "Full-Stack Apps",
+    featured: false,
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "Mongoose", "JWT"],
+    shortDescription: "A black-and-white magazine about lifestyle, photography, music and travel, with day and night editions and reader accounts.",
+    fullDescription: "Minimo is a full-stack editorial site built with Next.js, TypeScript and MongoDB. Readers can sign up, like, save and comment on stories. It has a day and a night edition, careful motion and layouts for phones, tablets and desktops.",
+    liveLink: "https://minimo-journal-lamiakajal.vercel.app",
+    githubLink: "https://github.com/lamiakajal/minimo-journal",
+    challenges: ["Signing readers in with JWT sessions.", "Switching editions without a flash.", "Keeping rich motion comfortable on phones."],
+    futurePlans: ["Add a writer dashboard for publishing stories."],
+    caseStudy: { problem: "A magazine should feel calm to read and still let readers take part.", solution: "An editorial layout with two themes, backed by accounts, likes, saves and comments in MongoDB." },
+  },
+  {
+    id: "6",
+    slug: "codenest-academy",
+    title: "CodeNest Academy: Full-Stack Coding Academy Platform",
+    image: "/projects/codenest-academy.webp",
+    imageSmall: "/projects/codenest-academy-sm.webp",
+    imageSize: [1177, 8000],
+    category: "Full-Stack Apps",
+    featured: false,
+    techStack: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "MongoDB Atlas"],
+    shortDescription:
+      "A production-grade platform for a coding academy: tracks, a 16-week learning path, mentors, student projects, FAQ and enrolment.",
+    fullDescription:
+      "CodeNest Academy is a full-stack website and platform for a coding academy, engineered with Next.js 16, TypeScript, Tailwind CSS v4 and MongoDB Atlas. Visitors compare learning tracks (Frontend Engineering, Full-Stack with Next.js, Backend APIs and DevOps), follow a 16-week path from beginner to hired, meet the mentors, see student projects and graduate stories, read the FAQ and book a campus visit or enrol. The interface is dark, animated and fully responsive, with a technology ticker and clear calls to action on every screen size.",
+    liveLink: "https://codenest-academy-lamiakajal.vercel.app",
+    githubLink: "https://github.com/lamiakajal/codenest-academy",
+    challenges: [
+      "Structuring a long, content-rich landing experience so it stays fast and easy to scan.",
+      "Storing and serving course, enrolment and campus-visit data with MongoDB Atlas.",
+      "Keeping the animated layout polished on phones, tablets and large screens.",
+    ],
+    futurePlans: [
+      "Add student accounts with a progress dashboard.",
+      "Accept online payments for course enrolment.",
+      "Add an admin area to manage batches, mentors and applications.",
+    ],
+    caseStudy: { problem: "A coding academy has to explain its tracks and collect enrolments in one place.", solution: "A Next.js site with track comparison, a learning path and enrolment and campus-visit forms stored in MongoDB." },
+  },
+  {
+    id: "7",
     slug: "unitypulse",
     title: "UnityPulse: Civic Action & Community Welfare Hub",
     image: "/projects/unitypulse.webp",
     imageSmall: "/projects/unitypulse-sm.webp",
     imageSize: [1400, 4079],
     category: "Full-Stack Apps",
-    featured: true,
-    techStack: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "DaisyUI", "REST API", "OAuth"],
+    featured: false,
+    techStack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "DaisyUI", "REST API", "OAuth"],
     shortDescription:
       "A civic engagement platform where people create, discover and join community drives across Bangladesh, with one-click RSVP.",
     fullDescription:
@@ -206,41 +286,74 @@ export const projectsData: Project[] = [
     },
   },
   {
-    id: "4",
-    slug: "codenest-academy",
-    title: "CodeNest Academy: Full-Stack Coding Academy Platform",
-    image: "/projects/codenest-academy.webp",
-    imageSmall: "/projects/codenest-academy-sm.webp",
-    imageSize: [1177, 8000],
-    category: "Full-Stack Apps",
-    featured: true,
-    techStack: ["Next.js 15", "TypeScript", "Tailwind CSS v4", "MongoDB Atlas"],
-    shortDescription:
-      "A production-grade platform for a coding academy: tracks, a 16-week learning path, mentors, student projects, FAQ and enrolment.",
-    fullDescription:
-      "CodeNest Academy is a full-stack website and platform for a coding academy, engineered with Next.js 15, TypeScript, Tailwind CSS v4 and MongoDB Atlas. Visitors compare learning tracks (Frontend Engineering, Full-Stack with Next.js, Backend APIs and DevOps), follow a 16-week path from beginner to hired, meet the mentors, see student projects and graduate stories, read the FAQ and book a campus visit or enrol. The interface is dark, animated and fully responsive, with a technology ticker and clear calls to action on every screen size.",
-    liveLink: "https://codenest-academy-lamiakajal.vercel.app",
-    githubLink: "https://github.com/lamiakajal/codenest-academy",
-    challenges: [
-      "Structuring a long, content-rich landing experience so it stays fast and easy to scan.",
-      "Storing and serving course, enrolment and campus-visit data with MongoDB Atlas.",
-      "Keeping the animated layout polished on phones, tablets and large screens.",
-    ],
-    futurePlans: [
-      "Add student accounts with a progress dashboard.",
-      "Accept online payments for course enrolment.",
-      "Add an admin area to manage batches, mentors and applications.",
-    ],
+    id: "8",
+    slug: "lamina",
+    title: "Lamina: A 3D Dive Through the Ocean",
+    image: "/projects/lamina.webp",
+    imageSmall: "/projects/lamina-sm.webp",
+    imageSize: [1440, 780],
+    category: "Web Apps",
+    featured: false,
+    techStack: ["Next.js", "TypeScript", "Three.js"],
+    shortDescription: "A scroll-driven 3D descent through the five layers of the ocean, with a field guide, a quiz and seven languages.",
+    fullDescription: "Lamina is a concept project: scroll and the camera sinks from the sunlit surface to 11,000 metres while light, colour and animals change. It has a searchable field guide, a quiz, sound, a submarine mode and versions in seven languages. The brand and expedition are fictional.",
+    liveLink: "https://lamina-lamiakajal.vercel.app",
+    githubLink: "https://github.com/lamiakajal/lamina",
+    challenges: ["Keeping a 3D scene smooth while scrolling.", "Updating the depth display without React re-renders.", "Building each language at its own address."],
+    futurePlans: ["Reduce the media size for slow networks."],
+    caseStudy: { problem: "Ocean depth is hard to imagine from a table of numbers.", solution: "One continuous 3D scene turns scrolling into diving, with facts that can be tapped and collected." },
   },
   {
-    id: "5",
+    id: "9",
+    slug: "lucid-fullstack-landing-page",
+    title: "Lucid: Full-Stack SaaS Landing Page",
+    image: "/projects/lucid-fullstack-landing-page.webp",
+    imageSmall: "/projects/lucid-fullstack-landing-page-sm.webp",
+    imageSize: [1400, 4958],
+    category: "Landing Pages",
+    featured: false,
+    techStack: ["Next.js", "React", "Tailwind CSS"],
+    shortDescription:
+      "The updated full-stack version of my Lucid SaaS landing page: dark hero, features, device showcase, pricing, testimonials and a contact section with a map.",
+    fullDescription:
+      "Lucid is a one-page SaaS landing page rebuilt as a full-stack project. It has a dark hero with phone mock-ups, a feature list, device showcases, a testimonials slider, pricing plans with a most-popular highlight, a contact section with an embedded map, a newsletter signup and a sticky navigation bar. The contact and newsletter forms post to the app's own REST API routes.",
+    liveLink: "https://lucid-fullstack-landing-page-lamiakajal.vercel.app",
+    githubLink: "https://github.com/lamiakajal/lucid-fullstack-landing-page",
+    challenges: [
+      "Keeping a long one-page layout smooth and responsive on every screen size.",
+    ],
+    futurePlans: [
+      "Store form submissions in a durable database and send email notifications.",
+    ],
+    caseStudy: { problem: "A SaaS landing page needs working forms, not only a design.", solution: "A responsive one-page site with API routes for the contact and newsletter forms." },
+  },
+  {
+    id: "10",
+    slug: "quick-digital-studio",
+    title: "Quick. Digital Studio",
+    image: "/projects/quick-digital-studio.webp",
+    imageSmall: "/projects/quick-digital-studio-sm.webp",
+    imageSize: [1200, 630],
+    category: "Landing Pages",
+    featured: false,
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB"],
+    shortDescription: "An animated studio website with light and dark mode, a contact form, a newsletter and protected admin endpoints.",
+    fullDescription: "Quick. is an animated, responsive studio website built with Next.js, TypeScript and Tailwind CSS. Its own API routes handle the contact form, newsletter and protected admin data, with MongoDB storage, input validation and rate limiting.",
+    liveLink: "https://quick-digital-studio-lamiakajal.vercel.app",
+    githubLink: "https://github.com/lamiakajal/quick-digital-studio",
+    challenges: ["Protecting public forms from spam.", "Keeping many animations calm for visitors who prefer less motion."],
+    futurePlans: ["Add a small admin screen for received messages."],
+    caseStudy: { problem: "A studio site has to make a good first impression and still collect enquiries safely.", solution: "Animated sections on the front, validated and rate-limited API routes behind the forms." },
+  },
+  {
+    id: "11",
     slug: "fit-log",
     title: "FitLog: Workout Library & Daily Lift Tracker",
     image: "/projects/fit-log.webp",
     imageSize: [1327, 3298],
     imageSmall: "/projects/fit-log-sm.webp",
     category: "Web Apps",
-    featured: true,
+    featured: false,
     techStack: [
       "Next.js",
       "TypeScript",
@@ -265,16 +378,17 @@ export const projectsData: Project[] = [
       "Add progress charts and personal records over time.",
       "Let users create their own custom workouts.",
     ],
+    caseStudy: { problem: "People want to plan a workout quickly without creating an account.", solution: "An exercise library with filters and a daily plan that is saved in the browser." },
   },
   {
-    id: "6",
+    id: "12",
     slug: "devstack",
     title: "DevStack: Build Your Ideal Dev Stack",
     image: "/projects/devstack.webp",
     imageSize: [1400, 2509],
     imageSmall: "/projects/devstack-sm.webp",
     category: "Web Apps",
-    featured: true,
+    featured: false,
     techStack: [
       "React",
       "TypeScript",
@@ -286,7 +400,7 @@ export const projectsData: Project[] = [
     shortDescription:
       "An interactive web app to explore, compare and build your ideal development stack for modern software projects.",
     fullDescription:
-      'DevStack is a curated platform where developers explore frontend, backend, database and tooling technologies side by side and assemble their own development stack. Visitors browse technology cards such as React, Vue.js, Svelte, Next.js, Node.js, PostgreSQL, Redis, TypeScript, Tailwind CSS and Docker, each with a category, difficulty level and rating, and add their favourites to a live "Your Stack" sidebar. The app blocks duplicate choices with friendly toast warnings, lets users remove a single technology or clear the whole stack, loads its technology data from a JSON file with a smooth loading state, and stays fully responsive on mobile, tablet and desktop.',
+      'DevStack is a curated platform where developers explore frontend, backend, database and tooling technologies side by side and assemble their own development stack. Visitors browse technology cards such as React, Vue.js, Svelte, Next.js, Node.js, PostgreSQL, Redis, TypeScript, Tailwind CSS and Docker, each with a category, difficulty level and rating, and add technologies to a live "Your Stack" sidebar. The app blocks duplicate choices with friendly toast warnings, lets users remove a single technology or clear the whole stack, loads its technology data from a JSON file with a smooth loading state, and stays fully responsive on mobile, tablet and desktop.',
     liveLink: "https://dev-stack-peach-chi.vercel.app",
     githubLink: "https://github.com/lamiakajal/DevStack",
     challenges: [
@@ -300,9 +414,10 @@ export const projectsData: Project[] = [
       "Add a side-by-side comparison view for selected technologies.",
       "Move the data to a database or API and add more categories.",
     ],
+    caseStudy: { problem: "Choosing tools for a new project means comparing many options.", solution: "A catalogue with level and rating that builds a stack in a live sidebar and blocks duplicates." },
   },
   {
-    id: "7",
+    id: "13",
     slug: "bazar-dor",
     title: "BazarDor (বাজার দর)",
     image: "/projects/bazar-dor.webp",
@@ -334,32 +449,26 @@ export const projectsData: Project[] = [
       "Send price-drop alerts for favourite items.",
       "Cover more markets and cities beyond Dhaka.",
     ],
+    caseStudy: { problem: "Grocery prices change often and are hard to compare.", solution: "A Bengali-first price list with categories, sorting and sign-in protected detail pages." },
   },
   {
-    id: "8",
-    slug: "lucid-fullstack-landing-page",
-    title: "Lucid: Full-Stack SaaS Landing Page",
-    image: "/projects/lucid-fullstack-landing-page.webp",
-    imageSmall: "/projects/lucid-fullstack-landing-page-sm.webp",
-    imageSize: [1400, 4958],
+    id: "14",
+    slug: "coding-school",
+    title: "Coding School: EdTech Landing Platform",
+    image: "",
     category: "Landing Pages",
     featured: false,
-    techStack: ["Next.js", "React", "Tailwind CSS"],
-    shortDescription:
-      "The updated full-stack version of my Lucid SaaS landing page: dark hero, features, device showcase, pricing, testimonials and a contact section with a map.",
-    fullDescription:
-      "Lucid is a one-page SaaS landing page rebuilt as a full-stack project. It has a dark hero with phone mock-ups, a feature list, device showcases, a testimonials slider, pricing plans with a most-popular highlight, a contact section with an embedded map, a newsletter signup and a sticky navigation bar.",
-    liveLink: "https://lucid-fullstack-landing-page-lamiakajal.vercel.app",
-    githubLink: "https://github.com/lamiakajal/lucid-fullstack-landing-page",
-    challenges: [
-      "Keeping a long one-page layout smooth and responsive on every screen size.",
-    ],
-    futurePlans: [
-      "Connect the contact and newsletter forms to a real backend and email service.",
-    ],
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    shortDescription: "A responsive coding-school website with career tracks, a filterable tech directory, mentors and FAQ. Sample content.",
+    fullDescription: "Coding School is a front-end project for a fictional edtech brand: hero, filterable tech stack, career tracks, mentor roster, roadmap, FAQ and a canvas particle layer. The figures and stories on it are sample content.",
+    liveLink: "https://lamiakajal.github.io/coding-school/",
+    githubLink: "https://github.com/lamiakajal/coding-school",
+    challenges: ["Drawing a smooth particle layer on canvas without blocking clicks."],
+    futurePlans: ["Connect enrolment to a real backend."],
+    caseStudy: { problem: "A course website has many kinds of information that need to stay easy to scan.", solution: "Modular sections with category filtering and an accordion, on a static export." },
   },
   {
-    id: "9",
+    id: "15",
     slug: "axit-landing-page",
     title: "AXIT: Modern Responsive SaaS Landing Page",
     image: "/projects/axit-landing-page.webp",
@@ -369,7 +478,7 @@ export const projectsData: Project[] = [
     featured: false,
     techStack: ["Next.js", "React", "Tailwind CSS v4", "React Icons", "Vercel"],
     shortDescription:
-      "A production-ready SaaS landing page with scroll animations in both directions and smooth micro-interactions, built without animation libraries.",
+      "A SaaS landing page with scroll animations in both directions and smooth micro-interactions, built without animation libraries.",
     fullDescription:
       "AXIT is a modern SaaS landing page built with the Next.js App Router and Tailwind CSS v4. Every entrance animation is powered by the native IntersectionObserver, so sections animate in on scroll and reset when they leave the screen, ready to play again. It uses hardware-accelerated CSS for shimmer sweeps, floating buttons and hover effects, with no third-party animation library. The page includes a sticky navbar with a mobile drawer, hero with a lead form, tabs, feature grids, pricing tiers, testimonials, a contact form, footer and a floating scroll-to-top button, and it is fully responsive from phones to ultra-wide screens.",
     liveLink: "https://axit-lamiakajal.vercel.app/",
@@ -384,8 +493,26 @@ export const projectsData: Project[] = [
       "Add dark/light theme switching.",
       "Add multi-language support.",
     ],
+    caseStudy: { problem: "Scroll animations often need heavy libraries.", solution: "A landing page whose animations use only IntersectionObserver and CSS." },
   },
-  // ------------------------------------------------------ MORE (View All Projects),
+  {
+    id: "16",
+    slug: "fragments-of-glory",
+    title: "Fragments of Glory: A Journey Through Babylon",
+    image: "/projects/fragments-of-glory.webp",
+    imageSmall: "/projects/fragments-of-glory-sm.webp",
+    imageSize: [893, 768],
+    category: "Web Apps",
+    featured: false,
+    techStack: ["Next.js", "TypeScript", "GSAP", "Express.js"],
+    shortDescription: "A cinematic, chapter-by-chapter web experience about ancient Babylon with zoom, hotspots and keyboard controls.",
+    fullDescription: "Fragments of Glory is an interactive experience built around original historical-inspired artwork. Visitors travel through scenes, zoom, open points of interest and move between chapters. Some chapters are still in progress.",
+    liveLink: "https://fragments-of-glory-client.vercel.app",
+    githubLink: "https://github.com/lamiakajal/fragments-of-glory-client",
+    challenges: ["Zooming around the pointer on large artwork.", "Making the journey usable with a keyboard."],
+    futurePlans: ["Finish the remaining chapters."],
+    caseStudy: { problem: "History pages are often a wall of text.", solution: "A guided visual journey with details that open where the visitor is looking." },
+  },
 ];
 
 /** Projects shown on the home page */
@@ -572,12 +699,6 @@ export interface Testimonial {
   /** Picture of the person, for example "/testimonials/zain-hanif.webp" (file goes in /public/testimonials/) */
   image?: string;
   url?: string;
-  /**
-   * true = shown at the very BACK: the review is not in the first view; it appears at the end
-   * only after the visitor presses "Show more reviews". Used for the reviews that are about
-   * WordPress (in the text or in the reviewer's job title).
-   */
-  atBack?: boolean;
 }
 
 export const testimonials: Testimonial[] = [
@@ -618,65 +739,6 @@ export const testimonials: Testimonial[] = [
     image: "/testimonials/reviewer-06.webp",
     text: "Lamia Kajal is an outstanding web developer! Her expertise and professionalism shine through in her flawless work, and she truly goes ABOVE AND BEYOND to deliver on time with a polite and positive attitude. Highly recommended!",
     source: "linkedin",
-    date: "June 2025",
-  },
-  {
-    name: "Sumon Babu",
-    atBack: true,
-    image: "/testimonials/reviewer-04.webp",
-    role: "Professional Web Designer And WordPress Developer",
-    text: "Lamia Kajal did an excellent job revamping my website! The communication was great. She always responded quickly and made all changes and updates. She is a pleasure to work with, and she is professional, and I look forward to working with him again on future projects!",
-    source: "linkedin",
-    date: "June 2025",
-  },
-  {
-    name: "Ahmed Emtiaz",
-    atBack: true,
-    image: "/testimonials/reviewer-03.webp",
-    role: "Aspiring Web Designer & WordPress Developer",
-    text: "She is a wonderful person with strong skills. She has assisted me with many things.",
-    source: "linkedin",
-    url: "https://www.linkedin.com/in/ahmed-emtiaz/",
-    date: "June 2025",
-  },
-  // ---- Reviews that mention WordPress are kept at the END on purpose (the text is unchanged) ----
-  {
-    name: "Abul Bassar",
-    atBack: true,
-    image: "/testimonials/reviewer-01.webp",
-    role: "Professional Web Developer & WordPress Expert",
-    text: "I've had the pleasure of working with Lamia Kajal on multiple web development projects, and let me tell you \u2014 she's the real deal. Lamia brings a rare blend of technical skill, creative design thinking, and a \"get-it-done\" attitude that sets her apart in today's digital space.\n\nWhether it's building responsive WordPress sites, fine-tuning UI/UX details, or turning complex Figma designs into pixel-perfect pages, she handles it all with professionalism and precision.",
-    source: "linkedin",
-    url: "https://www.linkedin.com/in/abul-bassar/",
-    date: "June 2025",
-  },
-  {
-    name: "Riyadul Islam",
-    atBack: true,
-    image: "/testimonials/reviewer-02.webp",
-    role: "Professional WordPress WooCommerce Developer",
-    text: "I've had the pleasure of working with Lamia Kajal, and she's an outstanding full-stack developer and WordPress designer. Her front-end work is clean and user-friendly, while her back-end skills ensure strong and reliable performance. Lamia is a quick learner, a great problem-solver, and always delivers high-quality work on time. Highly recommended.",
-    source: "linkedin",
-    date: "June 2025",
-  },
-  {
-    name: "Md Habibur Rahman",
-    atBack: true,
-    image: "/testimonials/reviewer-07.webp",
-    role: "WordPress, eCommerce Developer",
-    text: "Lamia Kajal is a talented and dedicated web developer with strong skills in WordPress, front-end, back-end, and e-commerce. As a classmate, I've seen her consistently produce smart, user-friendly designs and solve problems with ease. She's reliable, creative, and always willing to help others. I'm happy to recommend her to anyone looking for a skilled developer.",
-    source: "linkedin",
-    url: "https://www.linkedin.com/in/hrkhobaev/",
-    date: "June 2025",
-  },
-  {
-    name: "Shihab UA",
-    atBack: true,
-    image: "/testimonials/reviewer-05.webp",
-    role: "Professional Web Developer & SEO Expert",
-    text: "Lamia Kajal is a dedicated and skilled web developer with strong expertise in WordPress, proven through his successful work on Fiverr. He's detail-oriented, a great problem solver, and a reliable team player\u2014an asset to any team",
-    source: "linkedin",
-    url: "https://www.linkedin.com/in/shihabua/",
     date: "June 2025",
   },
 ];

@@ -61,7 +61,7 @@ const mail = (subject: string) => `mailto:${contactInfo.email}?subject=${encodeU
 
 export default function HirePage() {
   const h2 = `text-2xl sm:text-3xl font-extrabold text-strong mb-5 ${outfit.className}`;
-  const certificates = achievements.filter((a) => a.category !== "Design" && a.slug !== "wordpress-ecommerce").slice(0, 3);
+  const certificates = achievements.filter((a) => a.category !== "Design").slice(0, 3);
   const work = WORK.flatMap((w) => {
     const project = projectsData.find((p) => p.slug === w.slug);
     return project ? [{ ...w, project }] : [];

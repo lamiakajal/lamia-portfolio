@@ -496,12 +496,7 @@ export default function Testimonials() {
   const [view, setView] = useState<"flow" | "wall">("flow");
   const [open, setOpen] = useState<Testimonial | null>(null);
 
-  // Reviews flagged atBack (the WordPress ones) stay hidden until "Show more reviews" is pressed,
-  // and then they come at the very end.
-  const [showBack, setShowBack] = useState(false);
-  const front = testimonials.filter((t) => !t.atBack);
-  const back = testimonials.filter((t) => t.atBack);
-  const list = showBack ? [...front, ...back] : front;
+  const list = testimonials;
 
   const total = testimonials.length; // all reviews (for the sentence under the title)
   const count = list.length; // reviews shown now
@@ -582,18 +577,6 @@ export default function Testimonials() {
         </div>
       )}
 
-      {back.length > 0 && count > 0 && (
-        <div className="relative z-10 flex justify-center px-4 -mt-6 sm:-mt-8 mb-14">
-          <button
-            type="button"
-            aria-expanded={showBack}
-            onClick={() => setShowBack((v) => !v)}
-            className="inline-flex min-h-11 items-center gap-2 px-6 rounded-full border border-pink-500/50 bg-pink-500/10 text-sm font-semibold text-strong hover:bg-pink-500/20 active:scale-95 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-400"
-          >
-            {showBack ? "Show fewer reviews" : `Show ${back.length} more review${back.length === 1 ? "" : "s"}`}
-          </button>
-        </div>
-      )}
 
       {/* Where the reviews live */}
       <div className="w-full max-w-6xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
