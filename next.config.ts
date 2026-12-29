@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
   },
   // Browsers keep the pictures for 30 days (instead of re-checking often).
   // If you replace a picture, give the new file a NEW name so visitors get the new one.
+  // The old certificates page now lives inside /education
+  async redirects() {
+    return [{ source: "/achievements", destination: "/education#certificates", permanent: true }];
+  },
+
   async headers() {
     const cache = [
       {

@@ -33,13 +33,13 @@ export default function Home() {
       <Hero />
       <Projects />
       {/* What I can build: a thin looping band */}
-      <ServicesMarquee />
-      <About />
-      <Skills />
+      <ServicesMarquee preview />
+      <About preview />
+      <Skills preview />
       {/* Client reviews */}
       <Testimonials />
       {/* Education and certificates */}
-      <Education />
+      <Education preview />
       {/* GitHub activity: the snake card */}
       <Proof />
       {/* Latest blog posts, moving by themselves */}

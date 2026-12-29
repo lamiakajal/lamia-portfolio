@@ -1,6 +1,6 @@
 // ==========================================
 // Component: ServicesMarquee  (the "Services" section on the home page)
-// Description: Two looping rows of service chips, four service cards (each linking to a real project as
+// Description: A looping row of service chips, four service cards (each linking to a real project as
 //              proof) and a short "How I work" strip. A ribbon pauses on hover and stays
 //              still for visitors who asked for reduced motion (see globals.css).
 //              To change the words, edit SERVICES, CARDS and STEPS below.
@@ -9,6 +9,7 @@
 
 import React from "react";
 import Link from "next/link";
+import ViewMore from "@/components/ui/ViewMore";
 import { Outfit } from "next/font/google";
 import {
   ArrowRight,
@@ -142,21 +143,21 @@ function Card({ card }: { card: (typeof CARDS)[number] }) {
 }
 
 // Same card style as the "My everyday toolkit" band in the About section
-function Row({ items, reverse = false }: { items: typeof SERVICES; reverse?: boolean }) {
+function Row({ items }: { items: typeof SERVICES }) {
   return (
     <div className="service-marquee marquee-wrap overflow-hidden mask-[linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
       <div
         className="marquee-track py-2"
-        style={{ animationDuration: "46s", animationDirection: reverse ? "reverse" : "normal" }}
+        style={{ animationDuration: "46s" }}
       >
         {/* Four copies, so the loop is seamless even on very wide screens (-50% needs an even number) */}
         {[0, 1, 2, 3].flatMap((copy) =>
           items.map(({ label, icon: Icon, color }) => (
             <span
               key={`${copy}-${label}`}
-              // the second row repeats the first one, so screen readers hear each service once
-              aria-hidden={copy > 0 || reverse || undefined}
-              data-dup={copy > 0 || reverse || undefined}
+              // only the first copy is read by screen readers
+              aria-hidden={copy > 0 || undefined}
+              data-dup={copy > 0 || undefined}
               className="mr-4 shrink-0 inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-card border border-line text-sm sm:text-base font-semibold text-slate-300 shadow-sm hover:text-pink-400 hover:border-pink-500/50 hover:-translate-y-0.5 transition-all duration-300"
             >
               <Icon size={24} aria-hidden style={{ color }} />
@@ -169,7 +170,8 @@ function Row({ items, reverse = false }: { items: typeof SERVICES; reverse?: boo
   );
 }
 
-export default function ServicesMarquee() {
+export default function ServicesMarquee({ preview = false }: { preview?: boolean }) {
+  const Title = preview ? "h2" : "h1";
   return (
     <section
       id="services"
@@ -185,7 +187,7 @@ export default function ServicesMarquee() {
               <Briefcase size={16} aria-hidden />
               <span>Services</span>
             </div>
-            <h2
+            <Title
               id="services-title"
               className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-strong leading-tight text-balance ${outfit.className}`}
             >
@@ -193,7 +195,7 @@ export default function ServicesMarquee() {
               <span className="animate-gradient-flow bg-linear-to-r from-pink-400 via-pink-200 to-fuchsia-400 bg-clip-text text-transparent">
                 for You
               </span>
-            </h2>
+            </Title>
             <p className="max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed text-pretty">
               From the first idea to a live product: a clean interface, a secure login, a solid
               API and a database that keeps everything remembered.
@@ -205,7 +207,6 @@ export default function ServicesMarquee() {
       <Reveal direction="up">
         <div className="flex flex-col gap-2">
           <Row items={SERVICES} />
-          <Row items={[...SERVICES].reverse()} reverse />
         </div>
       </Reveal>
 
@@ -223,6 +224,9 @@ export default function ServicesMarquee() {
           ))}
         </div>
 
+        {preview ? (
+          <ViewMore href="/services" label="Services and how I work" />
+        ) : (
         <Reveal direction="up">
           <h3 className={`mt-12 sm:mt-16 mb-5 text-center text-xl font-bold text-strong ${outfit.className}`}>
             How I Work
@@ -245,12 +249,14 @@ export default function ServicesMarquee() {
             </ol>
           </div>
         </Reveal>
+        )}
 
+        {!preview && (
         <Reveal direction="up" delay={100}>
           <div className="mt-10 sm:mt-12 flex flex-col items-center gap-4 text-center">
             <p className="text-sm sm:text-base text-slate-300">Have a project in mind?</p>
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className="group inline-flex min-h-12 items-center gap-2.5 px-7 py-2.5 rounded-full border border-pink-500/50 bg-pink-500/10 text-sm font-semibold text-strong hover:bg-pink-500/20 hover:scale-105 active:scale-95 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-400"
             >
               Start a project
@@ -259,9 +265,10 @@ export default function ServicesMarquee() {
                 aria-hidden
                 className="text-pink-400 transition-transform duration-300 group-hover:translate-x-1"
               />
-            </a>
+            </Link>
           </div>
         </Reveal>
+        )}
       </div>
     </section>
   );

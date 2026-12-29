@@ -17,6 +17,7 @@
 
 "use client";
 
+import ViewMore from "@/components/ui/ViewMore";
 import React, { useEffect, useRef, useState } from "react";
 import { Outfit } from "next/font/google";
 import {
@@ -425,7 +426,9 @@ function EducationTabs({
    MAIN COMPONENT
    ========================================================================== */
 
-export default function Education() {
+export default function Education({ preview = false }: { preview?: boolean }) {
+  // short version on the home page, full version (with an h1) on its own page
+  const Title = preview ? "h2" : "h1";
   return (
     <section
       id="education"
@@ -445,14 +448,14 @@ export default function Education() {
               <GraduationCap size={16} />
               <span>Academic Journey</span>
             </div>
-            <h2
+            <Title
               className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-strong leading-tight ${outfit.className}`}
             >
               Education &amp;{" "}
               <span className="animate-gradient-flow bg-linear-to-r from-pink-400 via-pink-200 to-fuchsia-400 bg-clip-text text-transparent">
                 Learning
               </span>
-            </h2>
+            </Title>
             <p className="max-w-xl text-sm sm:text-base text-slate-400">
               Where I studied, what I have completed and how I keep growing as a
               developer.
@@ -551,11 +554,12 @@ export default function Education() {
           </Reveal>
           <AchievementsGrid
             items={achievements}
-            limit={HOME_ACHIEVEMENT_LIMIT}
-            viewAllHref="/achievements"
-            headingLevel="h4"
+            limit={preview ? HOME_ACHIEVEMENT_LIMIT : undefined}
+            showFilters={!preview}
+            headingLevel={preview ? "h4" : "h3"}
             columns={3}
           />
+          {preview && <ViewMore href="/education" label="All education and certificates" />}
         </div>
       </div>
 

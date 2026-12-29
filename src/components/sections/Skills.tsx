@@ -9,6 +9,7 @@
 
 "use client";
 
+import ViewMore from "@/components/ui/ViewMore";
 import React, { useId, useState } from "react";
 import { Outfit } from "next/font/google";
 import {
@@ -129,7 +130,9 @@ const categoryLabel: Record<CategoryId, string> = {
    MAIN COMPONENT
    ========================================================================== */
 
-export default function Skills() {
+export default function Skills({ preview = false }: { preview?: boolean }) {
+  // short version on the home page, full version (with an h1) on its own page
+  const Title = preview ? "h2" : "h1";
   const [active, setActive] = useState<CategoryId | "all">("all");
   // Phones: the "All Skills" tab shows the main skills only, until "Show all" is pressed
   const [expanded, setExpanded] = useState(false);
@@ -146,6 +149,8 @@ export default function Skills() {
 
   const visible =
     active === "all" ? skills : skills.filter((s) => s.category === active);
+  // home page: main skills only, the rest live on /skills
+  const cards = preview && active === "all" ? visible.filter((s) => s.main) : visible;
 
   const countFor = (id: CategoryId | "all") =>
     id === "all" ? skills.length : skills.filter((s) => s.category === id).length;
@@ -169,14 +174,14 @@ export default function Skills() {
               <Wrench size={16} />
               <span>My Skills</span>
             </div>
-            <h2
+            <Title
               className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-strong leading-tight ${outfit.className}`}
             >
               Skills &amp;{" "}
               <span className="animate-gradient-flow bg-linear-to-r from-pink-400 via-pink-200 to-fuchsia-400 bg-clip-text text-transparent">
                 Technologies
               </span>
-            </h2>
+            </Title>
             <p className="max-w-xl text-sm sm:text-base text-slate-400">
               The tools I use to design, build and ship complete web products,
               from the first pixel to the database.
@@ -254,7 +259,7 @@ export default function Skills() {
             id={gridId}
             className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"
           >
-            {visible.map((skill, i) => {
+            {cards.map((skill, i) => {
               const Icon = skill.icon;
               // Tinted tile + glow use the technology's own brand colour
               const tileStyle: React.CSSProperties = {
@@ -267,7 +272,7 @@ export default function Skills() {
                   key={skill.name}
                   // not a main skill and the list is collapsed: hidden on phones only
                   data-skill-extra={!skill.main ? "" : undefined}
-                  className={`skill-pop ${!skill.main && collapsed ? "max-sm:hidden" : ""}`}
+                  className={`skill-pop ${!preview && !skill.main && collapsed ? "max-sm:hidden" : ""}`}
                   style={{ "--i": i } as React.CSSProperties}
                 >
                   <div
@@ -324,7 +329,7 @@ export default function Skills() {
           </div>
         </Reveal>
 
-        {active === "all" && (
+        {!preview && active === "all" && (
           <div className="sm:hidden mt-6 flex justify-center">
             <button
               type="button"
@@ -351,9 +356,9 @@ export default function Skills() {
           <style>{`[data-skill-extra]{display:block!important}.skills-toggle{display:none!important}`}</style>
         </noscript>
 
-        {/* ------------------------------------------------------------------
-            ALWAYS LEARNING (typewriter)
-        ------------------------------------------------------------------ */}
+        {preview ? (
+          <ViewMore href="/skills" label={`View all ${skills.length} skills`} />
+        ) : (
         <Reveal direction="zoom" delay={100}>
           <div className="mt-12 sm:mt-14 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 px-5 py-4 rounded-2xl bg-card border border-line text-center sm:text-left">
             <span className="relative flex h-2.5 w-2.5 shrink-0">
@@ -365,6 +370,7 @@ export default function Skills() {
             </p>
           </div>
         </Reveal>
+        )}
       </div>
     </section>
   );
