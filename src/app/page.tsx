@@ -42,9 +42,9 @@ export default function Home() {
       <Education preview />
       {/* GitHub activity: the snake card */}
       <Proof />
-      {/* Latest blog posts, moving by themselves */}
-      <BlogCarousel />
       <Contact />
+      {/* Latest blog posts, moving by themselves: last, right above the footer */}
+      <BlogCarousel />
     </div>
   );
 }
