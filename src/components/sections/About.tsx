@@ -348,8 +348,6 @@ export default function About({ preview = false }: { preview?: boolean }) {
                     everything remembered.
                   </p>
                 </Reveal>
-                {!preview && (
-                  <>
                 <Reveal direction="left" delay={100}>
                   <p>
                     My story began with a simple question: how does a web page
@@ -372,8 +370,6 @@ export default function About({ preview = false }: { preview?: boolean }) {
                     architecture, details and quality.
                   </p>
                 </Reveal>
-                  </>
-                )}
                 <Reveal direction="up" delay={250}>
                   <blockquote className="relative pl-5 py-1 border-l-2 border-pink-500/70 text-strong font-medium italic">
                     My goal: build software that feels effortless to use and
@@ -446,7 +442,6 @@ export default function About({ preview = false }: { preview?: boolean }) {
           </div>
           {/* Personality chips, counters and buttons: full-width row under the bio + photo */}
           <div className="mt-12 sm:mt-14 space-y-8">
-            {!preview && (
             <Reveal direction="up" delay={100}>
               <div className="flex flex-wrap gap-2.5 justify-center">
                 {traits.map((t) => (
@@ -459,7 +454,6 @@ export default function About({ preview = false }: { preview?: boolean }) {
                 ))}
               </div>
             </Reveal>
-            )}
 
             {/* Animated counters */}
             <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto">
@@ -484,9 +478,6 @@ export default function About({ preview = false }: { preview?: boolean }) {
               ))}
             </div>
 
-            {preview ? (
-              <ViewMore href="/about" label="More about me" />
-            ) : (
                         <Reveal direction="up" delay={150}>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <Link
@@ -519,7 +510,7 @@ export default function About({ preview = false }: { preview?: boolean }) {
                 </a>
               </div>
             </Reveal>
-            )}
+            {preview && <ViewMore href="/about" label="Read my full journey" />}
           </div>
         </div>
 
@@ -721,7 +712,6 @@ export default function About({ preview = false }: { preview?: boolean }) {
           MY EVERYDAY TOOLKIT: a full-width band (edge to edge) with the logos
           The list is `coreToolkit` in src/data/portfolioData.ts
       ------------------------------------------------------------------ */}
-      {!preview && (
       <div className="relative z-10 mt-20 sm:mt-28">
         <Reveal direction="up">
           <p className="text-center text-xs sm:text-sm font-medium uppercase tracking-[0.25em] text-slate-400 mb-8">
@@ -753,7 +743,6 @@ export default function About({ preview = false }: { preview?: boolean }) {
           </div>
         </Reveal>
       </div>
-      )}
     </section>
   );
 }
