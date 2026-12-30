@@ -113,13 +113,4 @@ export const achievements: Achievement[] = [
     image: "/certificates/shikhbe-shobai-graphic-ui-design.webp",
     imageSmall: "/certificates/shikhbe-shobai-graphic-ui-design-sm.webp",
   },
-  {
-    slug: "wordpress-ecommerce",
-    title: "WordPress & eCommerce (Course 318)",
-    issuer: "Codemanbd",
-    date: "2025",
-    category: "Development",
-    image: "/certificates/codemanbd-wordpress-ecommerce.webp",
-    imageSmall: "/certificates/codemanbd-wordpress-ecommerce-sm.webp",
-  },
 ];

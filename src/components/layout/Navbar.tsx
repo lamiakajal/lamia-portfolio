@@ -38,6 +38,7 @@ interface SubLink {
   id: string;
   label: string;
   hint: string;
+  href: string;
   icon: LucideIcon;
 }
 interface NavLink {
@@ -49,15 +50,16 @@ interface NavLink {
 
 const links: NavLink[] = [
   { id: "home", label: "Home" },
-  { id: "projects", label: "Projects" },
-  { id: "about", label: "About" },
+  { id: "projects", label: "Projects", href: "/projects" },
+  { id: "about", label: "About", href: "/about" },
+  { id: "services", label: "Services", href: "/services" },
   {
     id: "skills",
     label: "Skills",
     children: [
-      { id: "skills", label: "Tech Skills", hint: "Tools and technologies I use", icon: Wrench },
-      { id: "education", label: "Education", hint: "Learning and academic journey", icon: GraduationCap },
-      { id: "certificates", label: "Achievements", hint: "Certificates and completed courses", icon: Award },
+      { id: "skills", href: "/skills", label: "Tech Skills", hint: "Tools and technologies I use", icon: Wrench },
+      { id: "education", href: "/education", label: "Education", hint: "Learning and academic journey", icon: GraduationCap },
+      { id: "certificates", href: "/education#certificates", label: "Certificates", hint: "Certificates and completed courses", icon: Award },
     ],
   },
   { id: "contact", label: "Contact" },
@@ -118,7 +120,7 @@ function NavDropdown({ link, active }: { link: NavLink; active: string }) {
             return (
               <Link
                 key={c.id}
-                href={`/#${c.id}`}
+                href={c.href}
                 tabIndex={open ? 0 : -1}
                 onClick={() => setOpen(false)}
                 className={`group/item flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 transition-colors hover:bg-pink-500/10 ${
@@ -151,18 +153,14 @@ export default function Navbar() {
   const [skillsOpen, setSkillsOpen] = useState(false);
   const pathname = usePathname();
 
-  // Multi-page site: on any page except the landing page, links go to "/#section".
   // - On the home page the scroll-spy decides which link is highlighted.
-  // - Project pages highlight "Projects"; certificate pages highlight "Skills".
-  // - Other pages (blog, privacy, login ...) highlight nothing here (the Blog button
-  //   marks itself when you are in the blog).
-  const active = pathname.startsWith("/projects")
-    ? "projects"
-    : pathname.startsWith("/certificates") || pathname.startsWith("/achievements")
-      ? "certificates"
-      : pathname === "/"
-        ? spyActive
-        : "";
+  // - Every other page highlights its own link (certificate pages belong to "Certificates").
+  const active =
+    pathname === "/"
+      ? spyActive
+      : pathname.startsWith("/certificates")
+        ? "certificates"
+        : (["projects", "about", "services", "skills", "education"].find((id) => pathname.startsWith(`/${id}`)) ?? "");
 
   const toggleMenu = () => setIsOpen((v) => !v);
   const closeMenu = () => setIsOpen(false);
@@ -397,7 +395,7 @@ export default function Navbar() {
                           return (
                             <Link
                               key={c.id}
-                              href={`/#${c.id}`}
+                              href={c.href}
                               onClick={closeMenu}
                               tabIndex={isOpen && skillsOpen ? 0 : -1}
                               className={`ml-4 flex min-h-11 items-center gap-3 border-l-2 py-2 pl-4 transition-colors ${

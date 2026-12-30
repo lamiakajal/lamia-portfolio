@@ -10,6 +10,8 @@
 
 "use client";
 
+import Link from "next/link";
+import ViewMore from "@/components/ui/ViewMore";
 import React, { useRef } from "react";
 import Image from "next/image";
 import { Outfit } from "next/font/google";
@@ -35,7 +37,6 @@ import {
 import Reveal from "@/components/ui/Reveal";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import Typewriter from "@/components/ui/Typewriter";
-import ReadMore from "@/components/ui/ReadMore";
 import {
   SiExpress,
   SiMongodb,
@@ -51,7 +52,7 @@ import {
   techStack,
   coreToolkit,
   siteImages,
-  featuredProjects,
+  projectsData,
   completedCourses,
 } from "@/data/portfolioData";
 
@@ -87,7 +88,7 @@ const outfit = Outfit({
 // So when you add a project, a technology or a course there, these numbers update by themselves.
 const stats = [
   { value: techStack.length, suffix: "", label: "Technologies in my stack" },
-  { value: featuredProjects.length, suffix: "", label: "Featured projects" },
+  { value: projectsData.length, suffix: "", label: "Projects" },
   {
     value: completedCourses.length,
     suffix: "",
@@ -271,7 +272,9 @@ const codeLines: React.ReactNode[] = [
    MAIN COMPONENT
    ========================================================================== */
 
-export default function About() {
+export default function About({ preview = false }: { preview?: boolean }) {
+  // short version on the home page, full version (with an h1) on its own page
+  const Title = preview ? "h2" : "h1";
   const tiltRef = useRef<HTMLDivElement>(null);
 
   // 3D tilt + moving glare for the profile card
@@ -317,14 +320,14 @@ export default function About() {
                 <User size={16} />
                 <span>Get to know me</span>
               </div>
-              <h2
+              <Title
                 className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-strong leading-tight ${outfit.className}`}
               >
                 About{" "}
                 <span className="animate-gradient-flow bg-linear-to-r from-pink-400 via-pink-200 to-fuchsia-400 bg-clip-text text-transparent">
                   Me
                 </span>
-              </h2>
+              </Title>
               <p className="max-w-xl min-h-6 text-sm sm:text-base text-slate-400">
                 <Typewriter words={taglines} />
               </p>
@@ -345,6 +348,8 @@ export default function About() {
                     everything remembered.
                   </p>
                 </Reveal>
+                {!preview && (
+                  <>
                 <Reveal direction="left" delay={100}>
                   <p>
                     My story began with a simple question: how does a web page
@@ -367,6 +372,8 @@ export default function About() {
                     architecture, details and quality.
                   </p>
                 </Reveal>
+                  </>
+                )}
                 <Reveal direction="up" delay={250}>
                   <blockquote className="relative pl-5 py-1 border-l-2 border-pink-500/70 text-strong font-medium italic">
                     My goal: build software that feels effortless to use and
@@ -439,7 +446,7 @@ export default function About() {
           </div>
           {/* Personality chips, counters and buttons: full-width row under the bio + photo */}
           <div className="mt-12 sm:mt-14 space-y-8">
-            {/* Personality chips */}
+            {!preview && (
             <Reveal direction="up" delay={100}>
               <div className="flex flex-wrap gap-2.5 justify-center">
                 {traits.map((t) => (
@@ -452,6 +459,7 @@ export default function About() {
                 ))}
               </div>
             </Reveal>
+            )}
 
             {/* Animated counters */}
             <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto">
@@ -476,11 +484,13 @@ export default function About() {
               ))}
             </div>
 
-            {/* Call to action buttons */}
-            <Reveal direction="up" delay={150}>
+            {preview ? (
+              <ViewMore href="/about" label="More about me" />
+            ) : (
+                        <Reveal direction="up" delay={150}>
               <div className="flex flex-wrap items-center justify-center gap-4">
-                <a
-                  href="#contact"
+                <Link
+                  href="/#contact"
                   className="btn-shine group relative overflow-hidden inline-flex items-center gap-2.5 min-h-12 border border-transparent px-6 py-2.5 rounded-full bg-linear-to-r from-pink-600 via-fuchsia-500 to-pink-500 text-white font-semibold text-sm shadow-[0_0_25px_rgba(236,72,153,0.5)] hover:shadow-[0_0_35px_rgba(236,72,153,0.8)] hover:scale-105 active:scale-95 transition-all duration-300"
                 >
                   <span className="relative z-10">
@@ -490,9 +500,9 @@ export default function About() {
                     size={16}
                     className="relative z-10 transition-transform duration-300 group-hover:translate-x-1"
                   />
-                </a>
-                <a
-                  href="#projects"
+                </Link>
+                <Link
+                  href="/projects"
                   className="group inline-flex items-center gap-2 min-h-12 px-6 py-2.5 rounded-full border border-pink-500/50 bg-pink-500/10 text-strong font-semibold text-sm hover:bg-pink-500/20 hover:scale-105 active:scale-95 transition-all duration-300"
                 >
                   View My Projects
@@ -500,7 +510,7 @@ export default function About() {
                     size={16}
                     className="text-pink-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
-                </a>
+                </Link>
                 <a
                   href="/hire"
                   className="group inline-flex items-center gap-2 min-h-12 px-6 py-2.5 rounded-full border border-pink-500/50 bg-pink-500/10 text-strong font-semibold text-sm hover:bg-pink-500/20 hover:scale-105 active:scale-95 transition-all duration-300"
@@ -509,9 +519,12 @@ export default function About() {
                 </a>
               </div>
             </Reveal>
+            )}
           </div>
         </div>
 
+        {!preview && (
+          <>
         {/* ------------------------------------------------------------------
             2. JOURNEY TIMELINE + DEVELOPER CODE CARD
         ------------------------------------------------------------------ */}
@@ -607,14 +620,7 @@ export default function About() {
             MORE ABOUT ME: "The Work I Love" and "Beyond the Code" stay in this page,
             behind a "View more" button that sits right under "My Programming Journey".
         ------------------------------------------------------------------ */}
-        <ReadMore
-          moreLabel="View more"
-          lessLabel="View less"
-          srContext="about me: the work I love and beyond the code"
-          variant="pill"
-          className="space-y-20 sm:space-y-28"
-          buttonWrapperClassName="flex justify-center -mt-10 sm:-mt-16"
-        >
+        <div className="space-y-20 sm:space-y-28">
         {/* ------------------------------------------------------------------
             3. WHAT I LOVE BUILDING
         ------------------------------------------------------------------ */}
@@ -706,13 +712,16 @@ export default function About() {
             })}
           </div>
         </div>
-        </ReadMore>
+        </div>
+          </>
+        )}
       </div>
 
       {/* ------------------------------------------------------------------
           MY EVERYDAY TOOLKIT: a full-width band (edge to edge) with the logos
           The list is `coreToolkit` in src/data/portfolioData.ts
       ------------------------------------------------------------------ */}
+      {!preview && (
       <div className="relative z-10 mt-20 sm:mt-28">
         <Reveal direction="up">
           <p className="text-center text-xs sm:text-sm font-medium uppercase tracking-[0.25em] text-slate-400 mb-8">
@@ -744,6 +753,7 @@ export default function About() {
           </div>
         </Reveal>
       </div>
+      )}
     </section>
   );
 }

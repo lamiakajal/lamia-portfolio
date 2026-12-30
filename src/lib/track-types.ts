@@ -45,7 +45,10 @@ export function friendlyPath(path: string): string {
   if (path.startsWith("/blog/")) return `Blog post: ${path.slice(6)}`;
   if (path === "/projects") return "All projects";
   if (path === "/hire") return "Hire me page";
-  if (path === "/achievements") return "Achievements";
+  if (path === "/achievements" || path === "/education") return "Education and certificates";
+  if (path === "/about") return "About";
+  if (path === "/services") return "Services";
+  if (path === "/skills") return "Skills";
   if (path.startsWith("/projects/")) return `Project: ${path.slice(10)}`;
   if (path === "/login") return "Login page";
   if (path === "/profile") return "Profile";

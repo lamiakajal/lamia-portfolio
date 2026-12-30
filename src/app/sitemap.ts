@@ -22,7 +22,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     { url: `${base}/projects`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${base}/achievements`, lastModified: now, changeFrequency: "monthly", priority: 0.5,
+    { url: `${base}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/skills`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/education`, lastModified: now, changeFrequency: "monthly", priority: 0.5,
       images: achievements.map((a) => `${base}${a.image}`),
     },
     ...achievements.map((a) => ({

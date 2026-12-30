@@ -38,10 +38,10 @@ const FIT = [
 ];
 
 const WORK = [
+  { slug: "kova", proof: ["Buyer, seller and admin dashboards", "Separate Express and TypeScript REST API", "Stripe test-mode checkout"] },
   { slug: "pizzahub", proof: ["Next.js client with a separate Express REST API", "Vendors accept or reject order requests", "Stripe test-mode vendor subscriptions"] },
   { slug: "mewazar", proof: ["E-commerce store with Cash on Delivery", "No-code admin panel for products and orders", "Sign-in with NextAuth"] },
   { slug: "codenest-academy", proof: ["Full-stack academy platform", "Built with Next.js 15 and TypeScript", "Data stored in MongoDB Atlas"] },
-  { slug: "unitypulse", proof: ["Create, discover and join community drives", "Signed-in user dashboard", "One-click RSVP"] },
 ];
 
 const STACK = [
@@ -61,7 +61,7 @@ const mail = (subject: string) => `mailto:${contactInfo.email}?subject=${encodeU
 
 export default function HirePage() {
   const h2 = `text-2xl sm:text-3xl font-extrabold text-strong mb-5 ${outfit.className}`;
-  const certificates = achievements.filter((a) => a.category !== "Design" && a.slug !== "wordpress-ecommerce").slice(0, 3);
+  const certificates = achievements.filter((a) => a.category !== "Design").slice(0, 3);
   const work = WORK.flatMap((w) => {
     const project = projectsData.find((p) => p.slug === w.slug);
     return project ? [{ ...w, project }] : [];

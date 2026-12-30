@@ -79,7 +79,7 @@ export default async function CertificatePage({ params }: PageProps) {
       <div className="w-full max-w-5xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10">
         <Reveal direction="right">
           <Link
-            href="/achievements"
+            href="/education#certificates"
             className="group inline-flex items-center gap-2 min-h-11 text-sm font-medium text-slate-300 hover:text-pink-400 transition-colors mb-6 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-400"
           >
             <ArrowLeft size={16} aria-hidden className="transition-transform duration-300 group-hover:-translate-x-1" />
