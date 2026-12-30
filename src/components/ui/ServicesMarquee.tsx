@@ -213,14 +213,26 @@ export default function ServicesMarquee({ preview = false }: { preview?: boolean
       <div className="w-full max-w-6xl mx-auto px-4 xs:px-5 sm:px-6 relative z-10">
         <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {CARDS.map((card, i) => (
+            <React.Fragment key={card.title}>
             <Reveal
-              key={card.title}
               direction="up"
               delay={i * 90}
               className={card.lead ? "md:col-span-2 lg:col-span-3" : i === CARDS.length - 1 ? "md:col-span-2 lg:col-span-1" : ""}
             >
               <Card card={card} />
             </Reveal>
+            {preview && card.lead && (
+              <div className="md:col-span-2 lg:col-span-3 flex justify-center">
+                <Link
+                  href="/#contact"
+                  className="btn-shine group relative overflow-hidden inline-flex min-h-12 items-center gap-2.5 px-8 rounded-full bg-linear-to-r from-pink-600 to-fuchsia-600 text-white font-semibold text-sm shadow-[0_0_25px_rgba(236,72,153,0.45)] hover:scale-105 active:scale-95 transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-400"
+                >
+                  <span className="relative z-10">Start a project</span>
+                  <ArrowRight size={16} aria-hidden className="relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </div>
+            )}
+            </React.Fragment>
           ))}
         </div>
 
