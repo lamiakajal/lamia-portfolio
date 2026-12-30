@@ -12,18 +12,7 @@
 import ViewMore from "@/components/ui/ViewMore";
 import React, { useId, useState } from "react";
 import { Outfit } from "next/font/google";
-import {
-  Wrench,
-  LayoutGrid,
-  Server,
-  Brain,
-  Bot,
-  Monitor,
-  ChevronDown,
-  Network,
-  KeyRound,
-  type LucideIcon,
-} from "lucide-react";
+import { Wrench, LayoutGrid, Server, Brain, Bot, Monitor, ChevronDown, Network, KeyRound, type LucideIcon, ChartColumn, FlaskConical, Mail } from "lucide-react";
 // Original brand logos (Simple Icons + Font Awesome via react-icons)
 import {
   SiHtml5,
@@ -41,6 +30,17 @@ import {
   SiBetterauth,
   SiGit,
   SiGithub,
+  SiVite,
+  SiDaisyui,
+  SiBootstrap,
+  SiFramer,
+  SiGsap,
+  SiThreedotjs,
+  SiJsonwebtokens,
+  SiZod,
+  SiCloudinary,
+  SiGooglegemini,
+  SiVitest,
 } from "react-icons/si";
 import { FaCss3Alt } from "react-icons/fa";
 import Reveal from "@/components/ui/Reveal";
@@ -97,6 +97,13 @@ const skills: Skill[] = [
   { name: "React", icon: SiReact, color: "#61DAFB", category: "frontend", main: true, text: "Component-driven, reusable user interfaces." },
   { name: "Next.js", icon: SiNextdotjs, color: ADAPTIVE, category: "frontend", main: true, text: "App Router, server rendering and fast full-stack apps." },
   { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", category: "frontend", main: true, text: "Rapid, consistent and responsive styling." },
+  { name: "Vite", icon: SiVite, color: "#646CFF", category: "frontend", text: "Fast dev server and builds for React apps." },
+  { name: "DaisyUI", icon: SiDaisyui, color: "#1AD1A5", category: "frontend", text: "Ready-made components on top of Tailwind CSS." },
+  { name: "Bootstrap", icon: SiBootstrap, color: "#7952B3", category: "frontend", text: "Responsive layouts from Figma designs." },
+  { name: "Framer Motion", icon: SiFramer, color: "#BB4BFF", category: "frontend", text: "Animations and transitions in React." },
+  { name: "GSAP", icon: SiGsap, color: "#88CE02", category: "frontend", text: "Timeline and scroll animations." },
+  { name: "Three.js", icon: SiThreedotjs, color: ADAPTIVE, category: "frontend", text: "3D scenes in the browser." },
+  { name: "Recharts", icon: ChartColumn, color: "#22B5BF", category: "frontend", text: "Charts for dashboards." },
   // Backend & data
   { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E", category: "backend", main: true, text: "Fast, scalable server-side JavaScript." },
   { name: "Express.js", icon: SiExpress, color: ADAPTIVE, category: "backend", main: true, text: "Lightweight REST API servers with clean routing." },
@@ -106,10 +113,17 @@ const skills: Skill[] = [
   { name: "BetterAuth", icon: SiBetterauth, color: ADAPTIVE, category: "backend", text: "Secure authentication and user sessions." },
   { name: "NextAuth", icon: KeyRound, color: "#A855F7", category: "backend", text: "Sign-in and session management for Next.js apps." },
   { name: "Stripe", icon: SiStripe, color: "#635BFF", category: "backend", text: "Online payment flows, tested in Stripe test mode." },
+  { name: "JWT", icon: SiJsonwebtokens, color: "#D63AFF", category: "backend", text: "Signed tokens for protecting API routes." },
+  { name: "Zod", icon: SiZod, color: "#408AFF", category: "backend", text: "Validation of input with TypeScript types." },
+  { name: "Cloudinary", icon: SiCloudinary, color: "#3448C5", category: "backend", text: "Image and file uploads and delivery." },
+  { name: "Nodemailer", icon: Mail, color: "#22B573", category: "backend", text: "Sending email from the server." },
+  { name: "Gemini API", icon: SiGooglegemini, color: "#8E75B2", category: "backend", text: "AI features such as a shopping concierge." },
   // Tools & AI
   { name: "Git", icon: SiGit, color: "#F05032", category: "tools", text: "Version control, branches and clean history." },
   { name: "GitHub", icon: SiGithub, color: ADAPTIVE, category: "tools", text: "Collaboration, pull requests and code hosting." },
   { name: "Vercel", icon: SiVercel, color: ADAPTIVE, category: "tools", text: "Fast deployments, previews and hosting for Next.js apps." },
+  { name: "Vitest", icon: SiVitest, color: "#6E9F18", category: "tools", text: "Unit and component tests." },
+  { name: "Playwright", icon: FlaskConical, color: "#2EAD33", category: "tools", text: "End-to-end browser tests." },
   { name: "AI Mindset & Engineering", icon: Brain, color: "#F472B6", category: "tools", text: "Planning and building with AI as a partner." },
   { name: "AI-Assisted Coding", icon: Bot, color: "#D946EF", category: "tools", main: true, text: "Shipping faster while owning the quality." },
 ];

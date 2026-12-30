@@ -46,9 +46,9 @@ const WORK = [
 
 const STACK = [
   { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "CSS"] },
-  { group: "Backend and data", items: ["Node.js", "Express.js", "REST APIs", "MongoDB", "Mongoose"] },
-  { group: "Auth and payments", items: ["BetterAuth", "NextAuth", "Stripe (test mode)"] },
-  { group: "Tools", items: ["Git", "GitHub", "Vercel", "AI-Assisted Coding"] },
+  { group: "Backend and data", items: ["Node.js", "Express.js", "REST APIs", "MongoDB", "Mongoose", "Zod", "Cloudinary"] },
+  { group: "Auth and payments", items: ["BetterAuth", "NextAuth", "JWT", "Stripe (test mode)"] },
+  { group: "Tools", items: ["Git", "GitHub", "Vercel", "Vitest", "Playwright", "AI-Assisted Coding"] },
 ];
 
 const primary =
