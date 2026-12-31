@@ -109,9 +109,13 @@ export default function SiteTracker() {
       if (document.visibilityState === "visible") since = Date.now();
       else report();
     };
+    // The last report on leaving can get lost, so also report while the page is open:
+    // every 5 seconds in the first half minute, then every 15 seconds
+    let ticks = 0;
     const timer = setInterval(() => {
-      if (document.visibilityState === "visible") report();
-    }, 30_000);
+      ticks += 1;
+      if (document.visibilityState === "visible" && (ticks <= 6 || ticks % 3 === 0)) report();
+    }, 5_000);
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pagehide", report);
     return () => {
