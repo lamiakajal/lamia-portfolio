@@ -42,21 +42,40 @@ function companyRef(): string | undefined {
   return fromUrl || undefined;
 }
 
+/** The link this visit started with: page plus the campaign words only, never other query values */
+function entryLink(): string {
+  const all = new URLSearchParams(window.location.search);
+  const kept = new URLSearchParams();
+  for (const key of ["ref", "utm_source", "utm_medium", "utm_campaign"]) {
+    const value = all.get(key);
+    if (value) kept.set(key, value.slice(0, 60));
+  }
+  // Facebook adds a long click id: keep only the fact that it was there
+  if (all.has("fbclid")) kept.set("fbclid", "1");
+  const query = kept.toString();
+  return window.location.pathname + (query ? `?${query}` : "");
+}
+
+function send(data: object) {
+  const body = JSON.stringify(data);
+  // sendBeacon survives page changes; fetch is the fallback
+  if (!navigator.sendBeacon?.("/api/track", new Blob([body], { type: "text/plain" }))) {
+    fetch("/api/track", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
+  }
+}
+
 /** Used by other components (share buttons, login) to log an event */
-export function trackEvent(type: "visit" | "login" | "share", extra: { platform?: string } = {}) {
+export function trackEvent(type: "visit" | "login" | "share", extra: { platform?: string; viewId?: string } = {}) {
   try {
-    const body = JSON.stringify({
+    send({
       type,
       path: window.location.pathname,
       visitorId: visitorId(),
       referrer: document.referrer,
       ref: companyRef(),
+      entry: entryLink(),
       ...extra,
     });
-    // sendBeacon survives page changes; fetch is the fallback
-    if (!navigator.sendBeacon?.("/api/track", new Blob([body], { type: "application/json" }))) {
-      fetch("/api/track", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
-    }
   } catch {
     /* tracking must never break the website */
   }
@@ -67,7 +86,40 @@ export default function SiteTracker() {
 
   useEffect(() => {
     if (pathname.startsWith("/admin")) return;
-    trackEvent("visit");
+    let viewId: string;
+    try {
+      viewId = crypto.randomUUID();
+    } catch {
+      trackEvent("visit");
+      return;
+    }
+    trackEvent("visit", { viewId });
+
+    // Count only the time the page is really on screen, and report it now and then
+    let total = 0;
+    let since = document.visibilityState === "visible" ? Date.now() : 0;
+    const report = () => {
+      if (since) {
+        total += Date.now() - since;
+        since = document.visibilityState === "visible" ? Date.now() : 0;
+      }
+      send({ type: "ping", viewId, visitorId: visitorId(), seconds: Math.round(total / 1000) });
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") since = Date.now();
+      else report();
+    };
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") report();
+    }, 30_000);
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", report);
+    return () => {
+      report();
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", report);
+    };
   }, [pathname]);
 
   return null;

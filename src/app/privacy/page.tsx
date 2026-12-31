@@ -34,7 +34,8 @@ export default function PrivacyPage() {
             number saved in your browser counts how many different people visit. <strong className="text-strong">No IP address is stored</strong> and
             no tracking cookies are used. If you send a message with the contact form or log in, the name you gave is
             shown next to the visits made from the same browser. If you open a link that ends in &quot;?ref=&quot; (for example
-            from a job application), that short tag is saved with your visits and remembered in your browser for 30 days. These records are deleted after 90 days.
+            from a job application), that short tag is saved with your visits and remembered in your browser for 30 days. How long each page stays on screen and the link you arrived with are saved too, and the site owner can be
+            notified of a new visit (by Telegram or email, with the same details). These records are deleted after 90 days.
           </p>
 
           <h2 className={h2}>If you create an account</h2>

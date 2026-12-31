@@ -5,9 +5,11 @@
 // ==========================================
 
 import { clientIp, isRateLimited } from "@/lib/rate-limit";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { notifyVisit } from "@/lib/visit-alerts";
 import { getSession, isAdminUser } from "@/lib/session";
-import { recordEvent } from "@/lib/track";
+import { addTime, isNewVisit, recordEvent } from "@/lib/track";
+import { sourceOf } from "@/lib/track-types";
 import { isDbConfigured } from "@/lib/mongodb";
 import { SHARE_PLATFORMS, type EventType } from "@/lib/track-types";
 
@@ -53,8 +55,26 @@ export async function POST(request: Request) {
     referrer?: unknown;
     platform?: unknown;
     ref?: unknown;
+    entry?: unknown;
+    viewId?: unknown;
+    seconds?: unknown;
   } | null;
   if (!body) return ok();
+
+  const viewId = typeof body.viewId === "string" && /^[a-z0-9-]{8,64}$/i.test(body.viewId) ? body.viewId : null;
+
+  // "ping": how long a page has been open
+  if (String(body.type) === "ping") {
+    const seconds = typeof body.seconds === "number" ? Math.min(Math.max(Math.round(body.seconds), 0), 3600) : 0;
+    const who = typeof body.visitorId === "string" ? body.visitorId.slice(0, 64) : "";
+    if (!viewId || !who || (await isRateLimited("ping", clientIp(request), 120, 60_000))) return ok();
+    try {
+      await addTime(who, viewId, seconds);
+    } catch {
+      /* statistics only */
+    }
+    return ok();
+  }
 
   const type = body.type as EventType;
   if (!["visit", "login", "share"].includes(type)) return ok();
@@ -94,9 +114,12 @@ export async function POST(request: Request) {
   const tag = typeof body.ref === "string" ? body.ref.trim().toLowerCase() : "";
   const ref = /^[a-z0-9][a-z0-9_-]{0,39}$/.test(tag) ? tag : null;
 
+  const entry = typeof body.entry === "string" && body.entry.startsWith("/") ? body.entry.slice(0, 300) : path;
+
   const city = request.headers.get("x-vercel-ip-city");
   try {
-    await recordEvent({
+    const arriving = finalType === "visit" && (await isNewVisit(visitorId));
+    const event = {
       type: finalType,
       path,
       visitorId,
@@ -110,7 +133,12 @@ export async function POST(request: Request) {
       referrer,
       platform,
       ref,
-    });
+      entry,
+      viewId,
+    };
+    await recordEvent(event);
+    // tell Lamia after the answer has been sent, so the visitor never waits for it
+    if (arriving) after(() => notifyVisit({ ...event, source: sourceOf(event) }));
   } catch {
     /* tracking must never break the website */
   }

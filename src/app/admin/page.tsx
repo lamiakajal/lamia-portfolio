@@ -22,6 +22,10 @@ import {
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import NotAdmin from "@/components/blog/NotAdmin";
 import CompanyLink from "@/components/admin/CompanyLink";
+import Alerts from "@/components/admin/Alerts";
+import { notifyChannels } from "@/lib/visit-alerts";
+import { getVisitorReport } from "@/lib/visitors";
+import { duration, type VisitorReport } from "@/lib/track-types";
 import { getSession, isAdminEmail, isAdminUser } from "@/lib/session";
 import { getDashboardStats } from "@/lib/stats";
 
@@ -66,6 +70,13 @@ export default async function AdminDashboardPage() {
     stats = null;
   }
 
+  let today: VisitorReport | null = null;
+  try {
+    today = await getVisitorReport(1);
+  } catch {
+    today = null;
+  }
+
   const cards: { icon: LucideIcon; label: string; value: number }[] = stats
     ? [
         { icon: Users, label: "Registered people", value: stats.totalUsers },
@@ -106,6 +117,31 @@ export default async function AdminDashboardPage() {
             </Link>
           ))}
         </div>
+        {today && (
+          <div className="rounded-3xl border border-line bg-card p-5">
+            <h2 className={`text-lg font-bold text-strong ${outfit.className}`}>Last 24 hours</h2>
+            <p className="mt-1 text-sm text-slate-300">
+              {today.totals.online} online now, {today.totals.visitors} visitors, {today.totals.visits} visits, average time{" "}
+              {duration(today.totals.averageSeconds)}
+            </p>
+            <ul className="mt-3 divide-y divide-line">
+              {today.visitors.slice(0, 5).map((v) => (
+                <li key={v.id} className="flex flex-wrap justify-between gap-x-4 py-2 text-xs">
+                  <span className="font-semibold text-strong">
+                    {v.name ?? "Visitor"}, {[v.city, v.country].filter(Boolean).join(", ") || "unknown place"}
+                  </span>
+                  <span className="text-slate-400">
+                    {v.source}, {new Date(v.lastSeen).toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Dhaka" })}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <Link href="/admin/activity" className="mt-2 inline-block text-sm font-semibold text-pink-400 hover:underline">
+              Full visitor history
+            </Link>
+          </div>
+        )}
+        <Alerts {...notifyChannels()} />
         <CompanyLink />
 
         {!stats ? (

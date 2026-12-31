@@ -36,6 +36,62 @@ export interface VisitorSummary {
   firstSeen: string;
   lastSeen: string;
   returning: boolean; // seen on more than one day
+  source: string; // where the latest visit came from
+  visits: VisitSession[]; // newest first
+  visitCount: number;
+  seconds: number; // total time on the site
+  online: boolean; // a page of theirs is open right now
+}
+
+/** One sitting: page views with no pause longer than 30 minutes */
+export interface VisitSession {
+  start: string;
+  seconds: number;
+  source: string;
+  entry: string;
+  pages: { path: string; at: string; seconds: number }[];
+}
+
+export interface VisitorReport {
+  visitors: VisitorSummary[];
+  totals: { visitors: number; visits: number; online: number; averageSeconds: number };
+  countries: { name: string; visitors: number; visits: number; last: string }[];
+  sources: { name: string; visits: number }[];
+}
+
+/** Where a visit came from, in words */
+export function sourceOf(e: { ref?: string | null; referrer: string | null; entry?: string }): string {
+  if (e.ref) return `Company link: ${e.ref}`;
+  const query = new URLSearchParams(e.entry?.split("?")[1] ?? "");
+  const campaign = query.get("utm_source");
+  if (campaign) return `Campaign: ${campaign}`;
+  const host = e.referrer ?? "";
+  const known: [RegExp, string][] = [
+    [/google\./, "Google search"],
+    [/bing\.com/, "Bing search"],
+    [/linkedin\.|lnkd\.in/, "LinkedIn"],
+    [/facebook\.|fb\.|messenger\./, "Facebook"],
+    [/github\./, "GitHub"],
+    [/(^|\.)t\.co$|twitter\.|(^|\.)x\.com$/, "X (Twitter)"],
+    [/instagram\./, "Instagram"],
+    [/youtube\.|youtu\.be/, "YouTube"],
+    [/whatsapp\.|wa\.me/, "WhatsApp"],
+    [/fiverr\./, "Fiverr"],
+    [/upwork\./, "Upwork"],
+  ];
+  const match = known.find(([pattern]) => pattern.test(host));
+  if (match) return match[1];
+  if (host) return host;
+  if (query.has("fbclid")) return "Facebook";
+  return "Direct link or unknown";
+}
+
+export function duration(seconds: number): string {
+  if (seconds < 1) return "under 1 sec";
+  if (seconds < 60) return `${seconds} sec`;
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes} min ${seconds % 60} sec`;
+  return `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
 }
 
 /** "/blog/my-post" -> "Blog post: my-post" */
