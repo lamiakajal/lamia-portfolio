@@ -22,6 +22,10 @@ interface EventDoc {
   referrer: string | null;
   platform: string | null;
   ref?: string | null;
+  entry?: string; // the link the page was opened with
+  viewId?: string | null; // one opened page, so its time can be added later
+  seconds?: number; // time the page was on screen
+  lastPingAt?: Date;
   createdAt: Date;
 }
 
@@ -33,6 +37,7 @@ function ensureIndexes() {
     events().createIndex({ createdAt: -1 }),
     events().createIndex({ type: 1, createdAt: -1 }),
     events().createIndex({ visitorId: 1, createdAt: -1 }),
+    events().createIndex({ viewId: 1 }),
     // delete events older than 90 days automatically
     events().createIndex({ createdAt: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 }),
   ]).catch(() => {
@@ -53,6 +58,20 @@ export async function recordEvent(input: Omit<EventDoc, "createdAt">) {
     userName = known?.userName ?? null;
   }
   await events().insertOne({ ...input, userName, createdAt: new Date() });
+}
+
+/** True when this browser has not opened a page in the last 30 minutes */
+export async function isNewVisit(visitorId: string) {
+  if (visitorId === "anonymous") return false;
+  const recent = await events().findOne(
+    { visitorId, createdAt: { $gte: new Date(Date.now() - 30 * 60_000) } },
+    { projection: { _id: 1 } },
+  );
+  return !recent;
+}
+
+export async function addTime(visitorId: string, viewId: string, seconds: number) {
+  await events().updateOne({ viewId, visitorId }, { $max: { seconds }, $set: { lastPingAt: new Date() } });
 }
 
 /** After a contact message: show the sender's name on this browser's earlier visits too */

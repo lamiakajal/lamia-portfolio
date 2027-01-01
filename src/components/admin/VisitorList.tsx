@@ -6,7 +6,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { Download, RefreshCw, Search } from "lucide-react";
-import { friendlyPath, type VisitorSummary } from "@/lib/track-types";
+import { duration, friendlyPath, type VisitorReport, type VisitorSummary } from "@/lib/track-types";
 
 const RANGES = [
   { days: 1, label: "24 hours" },
@@ -17,6 +17,7 @@ const RANGES = [
 
 const FILTERS: { id: string; label: string; test: (v: VisitorSummary) => boolean }[] = [
   { id: "all", label: "Everyone", test: () => true },
+  { id: "online", label: "Online now", test: (v) => v.online },
   { id: "named", label: "With a name", test: (v) => Boolean(v.name) },
   { id: "company", label: "Company link", test: (v) => Boolean(v.ref) },
   { id: "returning", label: "Returning", test: (v) => v.returning },
@@ -41,7 +42,7 @@ const cell = (value: string | number) => {
 };
 
 function exportCsv(list: VisitorSummary[]) {
-  const head = ["Name", "Country", "Region", "City", "Device", "Browser", "Referrer", "Company", "Pages", "Views", "First seen (BD)", "Last seen (BD)", "Status"];
+  const head = ["Name", "Country", "Region", "City", "Device", "Browser", "Came from", "Company", "Pages", "Views", "Visits", "Seconds on site", "First seen (BD)", "Last seen (BD)", "Status"];
   const rows = list.map((v) => [
     v.name ?? "Visitor",
     v.country ?? "",
@@ -49,10 +50,12 @@ function exportCsv(list: VisitorSummary[]) {
     v.city ?? "",
     v.device,
     v.browser,
-    v.referrer ?? "",
+    v.source,
     v.ref ?? "",
     v.pages.map((p) => p.path).join(" "),
     v.views,
+    v.visitCount,
+    v.seconds,
     time(v.firstSeen),
     time(v.lastSeen),
     v.returning ? "Returning" : "New",
@@ -81,15 +84,16 @@ export default function VisitorList() {
   const [days, setDays] = useState(30);
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
-  const [data, setData] = useState<{ days: number; list: VisitorSummary[] } | null>(null);
+  const [data, setData] = useState<{ days: number; report: VisitorReport } | null>(null);
+  const [country, setCountry] = useState("");
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
     try {
       const res = await fetch(`/api/admin/visitors?days=${days}`, { cache: "no-store" });
-      const body = (await res.json()) as { ok?: boolean; visitors?: VisitorSummary[]; error?: string };
-      if (!body.ok || !body.visitors) throw new Error(body.error);
-      setData({ days, list: body.visitors });
+      const body = (await res.json()) as { ok?: boolean; report?: VisitorReport; error?: string };
+      if (!body.ok || !body.report) throw new Error(body.error);
+      setData({ days, report: body.report });
       setError("");
     } catch {
       setError("Could not load visitors. Try again.");
@@ -108,11 +112,13 @@ export default function VisitorList() {
   const needle = query.trim().toLowerCase();
   const loading = data?.days !== days;
   const test = FILTERS.find((f) => f.id === filter)!.test;
-  const shown = (data?.list ?? []).filter(
+  const report = data?.report;
+  const shown = (report?.visitors ?? []).filter(
     (v) =>
       test(v) &&
+      (!country || (v.country ?? "Unknown") === country) &&
       (!needle ||
-        [v.name, place(v), v.device, v.browser, v.referrer, v.ref, ...v.pages.map((p) => friendlyPath(p.path))]
+        [v.name, place(v), v.device, v.browser, v.source, v.ref, ...v.pages.map((p) => friendlyPath(p.path))]
           .join(" ")
           .toLowerCase()
           .includes(needle)),
@@ -120,6 +126,57 @@ export default function VisitorList() {
 
   return (
     <div className="space-y-4">
+      {report && (
+        <>
+          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              ["Online now", report.totals.online],
+              ["Visitors", report.totals.visitors],
+              ["Visits", report.totals.visits],
+              ["Average time", duration(report.totals.averageSeconds)],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-2xl border border-line bg-card p-4">
+                <dt className="text-xs text-slate-400">{label}</dt>
+                <dd className="mt-1 text-2xl font-extrabold text-strong tabular-nums">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="grid gap-3 md:grid-cols-2">
+            <div className="rounded-2xl border border-line bg-card p-4">
+              <h2 className="text-sm font-bold text-strong">Countries</h2>
+              <p className="text-xs text-slate-400">Tap a country to see only its visitors.</p>
+              <ul className="mt-2 max-h-72 overflow-y-auto divide-y divide-line">
+                {report.countries.map((c) => (
+                  <li key={c.name}>
+                    <button
+                      type="button"
+                      aria-pressed={country === c.name}
+                      onClick={() => setCountry(country === c.name ? "" : c.name)}
+                      className={`flex w-full min-h-11 items-center justify-between gap-3 px-2 text-left text-xs ${country === c.name ? "bg-pink-500/10" : ""}`}
+                    >
+                      <span className="font-semibold text-strong">{c.name}</span>
+                      <span className="text-slate-400 tabular-nums">
+                        {c.visitors} visitors, {c.visits} visits, last {time(c.last)}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-line bg-card p-4">
+              <h2 className="text-sm font-bold text-strong">Where visits came from</h2>
+              <ul className="mt-2 max-h-72 overflow-y-auto divide-y divide-line">
+                {report.sources.map((s) => (
+                  <li key={s.name} className="flex min-h-11 items-center justify-between gap-3 px-2 text-xs">
+                    <span className="text-strong break-all">{s.name}</span>
+                    <span className="text-slate-400 tabular-nums">{s.visits}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </>
+      )}
       <div className="flex flex-wrap gap-2">
         <label className="relative min-w-0 flex-1 basis-60">
           <span className="sr-only">Search visitors</span>
@@ -168,14 +225,17 @@ export default function VisitorList() {
                 <Badge>{v.returning ? "Returning" : "New"}</Badge>
                 {v.name && <Badge>{v.signedIn ? "Signed in" : "From contact form"}</Badge>}
                 {v.ref && <Badge>ref: {v.ref}</Badge>}
+                {v.online && <Badge>Online now</Badge>}
                 <p className="ml-auto text-xs text-slate-400">{time(v.lastSeen)}</p>
               </div>
               <dl className="mt-3 grid gap-x-4 gap-y-2 text-xs sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   ["Location", place(v)],
                   ["Device", `${v.device}, ${v.browser}`],
-                  ["Came from", v.referrer ?? "Direct or unknown"],
+                  ["Came from", v.source],
                   ["First seen", time(v.firstSeen)],
+                  ["Visits", String(v.visitCount)],
+                  ["Time on site", duration(v.seconds)],
                 ].map(([label, value]) => (
                   <div key={label} className="min-w-0">
                     <dt className="text-slate-400">{label}</dt>
@@ -183,18 +243,30 @@ export default function VisitorList() {
                   </div>
                 ))}
               </dl>
-              {v.pages.length > 0 && (
+              {v.visits.length > 0 && (
                 <details className="mt-3 text-xs">
                   <summary className="cursor-pointer py-1 font-semibold text-pink-400">
-                    {v.pages.length} {v.pages.length === 1 ? "page" : "pages"}, {v.views} views
+                    Visit history: {v.visitCount} {v.visitCount === 1 ? "visit" : "visits"}, {v.views} page views
                   </summary>
-                  <ul className="mt-2 space-y-1 text-slate-300">
-                    {v.pages.map((p) => (
-                      <li key={p.path} className="break-all">
-                        {friendlyPath(p.path)} ({p.count})
+                  <ol className="mt-2 space-y-3">
+                    {v.visits.map((s) => (
+                      <li key={s.start} className="border-l-2 border-pink-500/40 pl-3">
+                        <p className="font-semibold text-strong">
+                          {time(s.start)}, stayed {duration(s.seconds)}
+                        </p>
+                        <p className="text-slate-400 break-all">
+                          From {s.source}. Entry link: {s.entry}
+                        </p>
+                        <ul className="mt-1 space-y-0.5 text-slate-300">
+                          {s.pages.map((p, i) => (
+                            <li key={`${p.at}-${i}`} className="break-all">
+                              {friendlyPath(p.path)}: {duration(p.seconds)}
+                            </li>
+                          ))}
+                        </ul>
                       </li>
                     ))}
-                  </ul>
+                  </ol>
                 </details>
               )}
             </li>
